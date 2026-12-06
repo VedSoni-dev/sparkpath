@@ -1,0 +1,142 @@
+import type { Band, Course, Subject } from "@/lib/types";
+
+export const SUBJECTS: Subject[] = [
+  { id: "kids", name: "Kids", color: "#f2553a", who: "Ages 5–17, in four age bands" },
+  { id: "fluency", name: "AI Fluency", color: "#2457e6", who: "Everyone, no tech needed" },
+  { id: "work", name: "AI at Work", color: "#0f9fa8", who: "Office, freelance and small business" },
+  { id: "creative", name: "Creative Studio", color: "#e0457b", who: "Artists, creators, anyone making things" },
+  { id: "life", name: "AI for Life", color: "#e8890c", who: "Everyday life, every age" },
+  { id: "edu", name: "Educators and Parents", color: "#7a4fd6", who: "Teachers, schools and families" },
+  { id: "build", name: "Builders", color: "#15183a", who: "Coding with AI: IDEs, agents, MCP" },
+  { id: "how", name: "How AI Works", color: "#c99a00", who: "Curious people, no math" },
+  { id: "society", name: "AI and Society", color: "#5b6478", who: "Ethics, safety and the future" },
+];
+
+export const BANDS: { id: Band; name: string; ages: string; color: string; how: string }[] = [
+  { id: "sprouts", name: "Sprouts", ages: "Ages 5–7", color: "#f2553a", how: "Tap, talk and look. Everything can be read aloud, and a grown-up plays along." },
+  { id: "explorers", name: "Explorers", ages: "Ages 8–10", color: "#2457e6", how: "Short typing, big buttons, a live chat buddy and a picture maker." },
+  { id: "makers", name: "Makers", ages: "Ages 11–13", color: "#178f63", how: "Build bots, games, comics and first agents." },
+  { id: "teens", name: "Teens", ages: "Ages 13–17", color: "#b5338a", how: "Real tools and real stakes: school, creating, coding, careers." },
+];
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const c = (title: string, subject: string, level: string, units: string, widget: string, band?: Band): Course => ({
+  slug: slugify(title),
+  title,
+  subject,
+  level,
+  units: units.split("|"),
+  widget,
+  band,
+});
+
+export const COURSES: Course[] = [
+  // Kids: Sprouts
+  c("Hello, AI!", "kids", "Sprouts", "AI is a helper tool|Talking to AI with your voice|AI is not alive|Saying please and thank you", "Voice Chat", "sprouts"),
+  c("Robot Says", "kids", "Sprouts", "Give a robot steps|Oops! Too unclear|Step by step wins|Make the robot dance", "Robot Says game", "sprouts"),
+  c("Draw with Words", "kids", "Sprouts", "Say a thing, see a picture|Add a colour|Add a place|Silly vs serious", "Picture Maker", "sprouts"),
+  c("Real or Pretend?", "kids", "Sprouts", "Pictures can be made up|AI can be wrong|Ask a grown-up to check", "Real or AI?", "sprouts"),
+  c("Kind and Safe", "kids", "Sprouts", "Keep secrets secret|Tell a grown-up|Screens-off time", "Safe or Not?", "sprouts"),
+  // Kids: Explorers
+  c("Talking to Chatbots", "kids", "Explorers", "What is a chatbot?|Ask clear questions|Add details: who, what, how long|Ask follow-ups|Pretend you're a… roles|When the bot is wrong|A bot is not a person", "Chat Buddy", "explorers"),
+  c("Draw with Words 2", "kids", "Explorers", "Who + where + when|Pick a style|Colours and moods|Fix it with edits|Make a sticker|Who made it? AI art and credit", "Picture Maker", "explorers"),
+  c("Story Studio", "kids", "Explorers", "Story starters|Make characters|Choose-your-path stories|Ask for ideas, not the whole story|Illustrate your scenes|Read it aloud", "Story Branches", "explorers"),
+  c("Spot the Fake", "kids", "Explorers", "AI can make things up|Check a second source|Real or AI photo game|Fake voices|Tricky ads", "Real or AI?", "explorers"),
+  c("How AI Learns", "kids", "Explorers", "Learning from examples|Teach a sorter: cats vs dogs|Bad examples, bad AI|Is it fair?", "Teach-a-Sorter", "explorers"),
+  c("Homework Helper, the Right Way", "kids", "Explorers", "Explain it like I'm 10|Quiz me|Check my work, don't do it|Make flashcards|What your teacher allows", "Tutor Mode", "explorers"),
+  c("Stay Safe with AI", "kids", "Explorers", "Private info stays private|Bots aren't friends|Feeling weird? Tell someone|Healthy screen time", "Safe or Not?", "explorers"),
+  // Kids: Makers
+  c("Build a Bot", "kids", "Makers", "Name and personality|Rules: always and never|Give it knowledge|Test it with friends|Fix what breaks", "Block Bot", "makers"),
+  c("Make a Game with AI", "kids", "Makers", "Describe your game|Watch the AI build it|Change one thing at a time|Squash bugs by explaining|Publish to the class arcade", "Code Lab (kids)", "makers"),
+  c("My First Agent", "kids", "Makers", "Plans and steps|Tools: calculator, map, paint|Agent maze race|When agents get stuck|Agents need permission", "Agent Maze", "makers"),
+  c("Comic Creator", "kids", "Makers", "Plan your panels|Keep a character the same|Speech bubbles|Print your comic", "Picture Maker", "makers"),
+  c("AI Music and Voices", "kids", "Makers", "Describe a beat|Write lyrics together|Voice clones need permission", "Beat Describer", "makers"),
+  c("AI Detective", "kids", "Makers", "Is this bot fair?|Test it like a scientist|Report what you find", "Teach-a-Sorter", "makers"),
+  // Kids: Teens
+  c("AI for School, Honestly", "kids", "Teens", "Tutor and quiz modes|Research with citations|Essay feedback without cheating|Exam plans and schedules", "Tutor Mode", "teens"),
+  c("Create with AI", "kids", "Teens", "Video, thumbnails and edits|Music and voice|Build a portfolio|Credit and copyright", "Picture Maker", "teens"),
+  c("Code an App with an Agent", "kids", "Teens", "Idea to plan|Build with a coding agent|Read what it changed|Ship it to friends", "Code Lab", "teens"),
+  c("AI and Your Future", "kids", "Teens", "Jobs that are changing|Skills that matter|Projects for college apps|Using AI on applications honestly", "Chat Buddy", "teens"),
+  c("Deepfakes, Scams and You", "kids", "Teens", "Spotting fakes|Blackmail and scam scripts|What to do and who to tell", "Real or AI?", "teens"),
+  c("AI and Your Mind", "kids", "Teens", "Companion bots|When to talk to a real person|Healthy habits|Don't outsource your thinking", "Debate Mode", "teens"),
+  // Fluency
+  c("AI 101", "fluency", "Beginner", "What AI actually is|Chatbots vs assistants vs agents|What AI is great and bad at|Tour of the big tools|Free vs paid plans|Your first 10 minutes", "Chat Buddy"),
+  c("Prompting Essentials", "fluency", "Beginner", "Say the task clearly|Give context: who, why, for whom|Show an example|Ask for a format|Set limits: length, tone, reading level|Iterate: closer, but…|Build your own templates", "Prompt Makeover"),
+  c("Getting Great Output", "fluency", "Beginner", "Draft, critique, redraft|Ask for 3 options, then mix|Let it interview you first|Long documents|Projects, memory and custom instructions|When to start a fresh chat", "Chat Buddy"),
+  c("Research and Fact-Checking", "fluency", "Intermediate", "Why AI makes things up|AI with web search|Reading citations|The two-source rule|Checking numbers and quotes|Deep research tools", "Spot the Hallucination"),
+  c("Files, Screenshots and Voice", "fluency", "Beginner", "Ask questions about a PDF|Explain a screenshot|Turn data into a chart|Voice conversations|Translate anything", "File Drop"),
+  c("Assistants with Superpowers", "fluency", "Intermediate", "Connectors in plain English|What MCP means for you|Memory: what it remembers|Artifacts: little apps from a chat|Agents that browse and click|Staying in control: approvals", "Tool-Call Viewer"),
+  c("Privacy and Safety", "fluency", "Beginner", "What never to paste|Privacy settings that matter|AI scams and voice clones|Sharing chats safely|Family settings", "Safe or Not?"),
+  c("Thinking with AI, Not Instead of It", "fluency", "Intermediate", "Over-reliance traps|Make it argue back|Spotting bias|Keeping your own voice|When not to use AI", "Debate Mode"),
+  // Work
+  c("Core Work Skills", "work", "Beginner", "Emails and messages|Meeting notes and action items|Docs and reports|Spreadsheets and formulas|Slides from an outline|Plans and project tracking|Research briefs", "Office Sim"),
+  c("Monday at Acme", "work", "Beginner", "Triage 30 emails before 10am|Prep for the client call|Fix the broken budget sheet|Turn notes into a deck|Write the weekly update", "Office Sim"),
+  c("Connectors and MCP for Non-Coders", "work", "Intermediate", "Connect mail, drive, calendar and chat|What the AI can see: permissions|Ask across all your tools|Approving actions safely|Disconnecting and checking history", "MCP Lab"),
+  c("Automations Without Code", "work", "Intermediate", "Spot repeatable work|Scheduled AI tasks|Trigger, AI step, action|Zapier, Make and n8n style tools|Test before you trust", "Flow Builder"),
+  c("Bringing AI to Your Team", "work", "Advanced", "Writing an AI policy|Reviewing AI work|Measuring time saved|Training coworkers|Shadow-AI risks", "Policy Builder"),
+  // Creative
+  c("Image Generation", "creative", "Beginner", "Subject, style, light, framing|Editing part of a picture|Keeping a character consistent|Logos, stickers and posters|Copyright and credit", "Picture Maker"),
+  c("Video Generation", "creative", "Intermediate", "Thinking in shots|Describing motion and camera|Storyboard to clip|Editing AI clips together|Deepfake rules", "Shot Planner"),
+  c("Music, Voice and Podcasts", "creative", "Intermediate", "Describing a song|Lyrics with AI help|AI voices and consent|Podcast scripts and edits", "Beat Describer"),
+  c("Writing with AI", "creative", "Beginner", "Brainstorm without losing your voice|Outlines and drafts|Editing passes|Feedback like an editor|Disclosing AI use", "Prompt Makeover"),
+  c("Design and Presentations", "creative", "Intermediate", "Decks from an outline|Mockups and wireframes|Brand kits|Making it not look AI-made", "Slide Studio"),
+  c("Creator Workflows", "creative", "Intermediate", "Content calendars|One idea, ten formats|Thumbnails and captions|Staying authentic", "Chat Buddy"),
+  // Life
+  c("Plan Anything", "life", "Beginner", "Trips and itineraries|Meals and grocery lists|Events and parties|Weekly schedules", "Chat Buddy"),
+  c("Money Basics with AI", "life", "Beginner", "Building a budget|Bills and fine print explained|Comparing options|Why AI isn't a financial advisor", "Chat Buddy"),
+  c("Health Info, Carefully", "life", "Beginner", "A diagnosis in plain words|Questions for your doctor|Red flags: when to get help|Never a replacement for a professional", "Chat Buddy"),
+  c("Learn Anything", "life", "Beginner", "Personal tutor mode|Language practice with role-play|Flashcards and quizzes|Explanations at your level", "Tutor Mode"),
+  c("Job Hunting", "life", "Intermediate", "Resume and cover letter|Mock interviews by voice|Researching companies|Negotiation practice", "Interview Coach"),
+  c("AI for Seniors", "life", "Beginner", "Getting started gently|Scams and voice clones|Health and appointments|Staying connected with family", "Safe or Not?"),
+  c("Accessibility and AI", "life", "Beginner", "Reading help and dyslexia tools|Describing images|Focus and planning for ADHD|Voice control", "File Drop"),
+  // Educators
+  c("Teaching with AI", "edu", "Beginner", "Lesson plans in minutes|Differentiating for every student|Rubrics and feedback|Quizzes and activities", "Chat Buddy"),
+  c("Designing for the AI Era", "edu", "Intermediate", "Assignments AI can't shortcut|Teaching students to use AI well|Detection myths|Classroom AI policies", "Policy Builder"),
+  c("Running Sparkpath in Class", "edu", "Beginner", "Classes and join codes|Assigning paths|Reading the dashboard|Tutor and safety settings", "Teacher Dashboard"),
+  c("Parents' Guide to AI", "edu", "Beginner", "Talking to kids about AI|Family controls|Homework rules at home|Companion bots and wellbeing", "Safe or Not?"),
+  // Builders
+  c("Vibe Coding 101", "build", "Beginner", "Describe an app, watch it build|Change one thing at a time|Fix bugs by describing them|Make it look good|Deploy to a real link", "Code Lab"),
+  c("AI Coding IDEs", "build", "Beginner", "Editor, files and terminal tour|Autocomplete vs chat vs agent|Git in 15 minutes|How Cursor, Copilot and Claude Code work|Picking your tool", "Code Lab"),
+  c("Working with Coding Agents", "build", "Intermediate", "Plan before code|Small tasks win|Reading diffs|Tests as guardrails|Steering when it's stuck|Context files: CLAUDE.md, AGENTS.md|Subagents and parallel agents|Reviewing agent pull requests", "Code Lab + Agent Trace"),
+  c("MCP Deep Dive", "build", "Intermediate", "Tools, resources and prompts|Connecting servers|Permissions and trust|Build your own MCP server|Test it in the inspector|Publish and share", "MCP Lab"),
+  c("Build with the API", "build", "Intermediate", "Your first API call|System prompts|Streaming|Tool use|Structured output|Images in, text out|Caching and cost", "Code Lab"),
+  c("RAG: Chat with Your Docs", "build", "Intermediate", "Embeddings in plain terms|Chunking|Search and ranking|Citing sources|When RAG fails", "Code Lab"),
+  c("Building Agents", "build", "Advanced", "The agent loop|Designing tools|Memory|Planning multi-step tasks|Multi-agent setups|Human approval steps", "Agent Builder"),
+  c("Evals: Does It Actually Work?", "build", "Advanced", "Test sets|Code graders|AI graders and rubrics|Regression checks|Comparing models", "Eval Runner"),
+  c("AI Security", "build", "Advanced", "Prompt injection|Data leaks|Tool permissions|Sandboxing agents|Red-teaming your app", "Injection Game"),
+  c("Ship It", "build", "Intermediate", "Deploying|Environment variables and keys|Rate limits and costs|Monitoring|Getting users", "Code Lab"),
+  // How AI works
+  c("How Chatbots Think", "how", "Beginner", "Tokens|Predicting the next word|Training vs using|Why it sounds so sure|Context windows", "Token Slicer"),
+  c("Models and Modes", "how", "Beginner", "Big vs small models|Reasoning models|Images, audio and video|Open vs closed models|AI on your own device", "Model Compare"),
+  c("How Machines Learn", "how", "Intermediate", "Learning from examples|Fine-tuning|Feedback from people|Where bias sneaks in", "Teach-a-Sorter"),
+  c("What's New in AI", "how", "All levels", "This month's releases|What changed for you|Try it now|Hype vs real", "Chat Buddy"),
+  // Society
+  c("AI and the World", "society", "Beginner", "Jobs and the future of work|Copyright and creators|Energy and environment|Laws around the world", "Debate Mode"),
+  c("Fairness and Bias", "society", "Intermediate", "Where bias comes from|Testing for it|Real cases|What fair even means", "Teach-a-Sorter"),
+  c("Deepfakes and Truth", "society", "Beginner", "How fakes are made|Spotting them|Elections and news|If you're targeted", "Real or AI?"),
+  c("AI Safety Basics", "society", "Intermediate", "What alignment means|How AI can be misused|How labs test models|Your role", "Debate Mode"),
+];
+
+export const ROLES: [string, string][] = [
+  ["Marketing", "Campaign briefs · ad variants · audience research"],
+  ["Sales", "Account research · outreach drafts · call prep"],
+  ["Customer support", "Reply drafts · help articles · ticket triage"],
+  ["HR and recruiting", "Job posts · interview kits · onboarding docs"],
+  ["Finance and accounting", "Spreadsheet formulas · variance notes · invoice checks"],
+  ["Operations", "Process docs · checklists · vendor comparisons"],
+  ["Project managers", "Plans · status updates · risk logs"],
+  ["Managers and leaders", "1:1 prep · feedback drafts · team updates"],
+  ["Small business owners", "Website copy · social posts · simple bookkeeping"],
+  ["Teachers", "Lesson plans · rubrics · parent emails"],
+  ["Healthcare admin", "Scheduling · patient letters · policy summaries"],
+  ["Legal and compliance", "Contract summaries · policy checks · plain-language rewrites"],
+];
+
+export const courseBySlug = (slug: string) => COURSES.find((x) => x.slug === slug);
+export const subjectById = (id: string) => SUBJECTS.find((s) => s.id === id)!;
+export const bandById = (id: Band) => BANDS.find((b) => b.id === id)!;
+export const courseColor = (course: Course) =>
+  course.band ? bandById(course.band).color : subjectById(course.subject).color;
+export const isKids = (course: Course) => course.subject === "kids" && course.band !== "teens";

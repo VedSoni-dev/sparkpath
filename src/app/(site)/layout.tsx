@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { TopNav } from "@/components/TopNav";
+
+export default function SiteLayout({ children }: LayoutProps<"/">) {
+  return (
+    <>
+      <TopNav />
+      {children}
+      <footer className="band" style={{ background: "var(--navy)", color: "#c9d3ea" }}>
+        <div className="wrap" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", fontSize: 14 }}>
+          <div>
+            <b style={{ color: "#fff", fontSize: 18 }}>Sparkpath</b>
+            <p style={{ marginTop: 6 }}>Free lessons on using AI, from age 5 to the office. Everything runs in your browser.</p>
+          </div>
+          {[
+            ["Learn", [["/learn", "All courses"], ["/learn?s=kids", "Kids"], ["/start", "Find my path"], ["/me", "My progress"]]],
+            ["Labs", [["/labs/office", "Office Sim"], ["/labs/mcp", "MCP Lab"], ["/labs/code", "Code Lab"], ["/labs/agent", "Agent Builder"]]],
+            ["Adults", [["/teach", "Teachers"], ["/parents", "Parents"], ["/create", "Make a lesson"]]],
+          ].map(([h, links]) => (
+            <div key={h as string} style={{ display: "grid", gap: 6, alignContent: "start" }}>
+              <b style={{ color: "#fff" }}>{h as string}</b>
+              {(links as string[][]).map(([href, label]) => (
+                <Link key={href} href={href} style={{ textDecoration: "none" }}>{label}</Link>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p className="wrap" style={{ marginTop: 24, fontSize: 13 }}>AI features run on publik API. Progress is saved in this browser only.</p>
+      </footer>
+    </>
+  );
+}

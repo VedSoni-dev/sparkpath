@@ -1,0 +1,51 @@
+# Sparkpath
+
+Free, hands-on lessons on using AI: chatbots, image makers, agents, MCP and AI at work, for ages 5 to grown-up. Every lesson has something live to try, and everything runs in the browser. AI features run on [publik API](https://publikhq.com/developers).
+
+Live: https://sparkpath-flax.vercel.app
+
+## What's in it
+
+- **72 courses, 250 lessons** across 9 subjects: Kids (Sprouts 5–7, Explorers 8–10, Makers 11–13, Teens), AI Fluency, AI at Work, Creative Studio, AI for Life, Educators and Parents, Builders, How AI Works, AI and Society.
+- **Lesson widgets** (`src/components/steps.tsx`, `steps2.tsx`): cards, quizzes, live chat with an AI grader, side-by-side compare, Prompt Makeover, Picture Maker, sort games, Token Slicer, lab missions and a robot maze with a repeat block.
+- **Labs** (`src/components/labs/`), all on pretend data:
+  - **Office Sim (Acme Co.):** inbox, calendar, docs and drafts, with an assistant that uses 11 tools.
+  - **MCP Lab:** connect Calendar, Drive, Chat and Files servers, watch the protocol log, approve or deny risky calls.
+  - **Code Lab:** a tiny web page with a sandboxed live preview and a coding agent whose edits arrive as diffs to accept or reject.
+  - **Agent Builder:** pick a goal, tools and rules, then replay the agent's plan step by step and review what went wrong.
+  - Ten missions (`src/content/missions.ts`) are embedded in lessons and checked against the lab's state.
+- **Teachers** (`/teach`): class, join code, assignments, progress grid (sample learners are labelled), join link that carries the assigned courses.
+- **Parents** (`/parents`): live chat and Picture Maker switches, a daily time limit, an age-band filter and a PIN.
+- **Lesson creator** (`/create`): build a lesson, preview it in the real player, copy the JSON.
+- **Certificates** on `/me` when every lesson in a course is done (print or save as PDF).
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env.local   # add PUBLIK_API_KEY for real AI; leave it empty for practice mode
+npm run dev
+```
+
+With no key, chat, grading, pictures and the lab assistants use scripted practice answers, so everything still works end to end.
+
+## How the AI parts work
+
+- `src/lib/server/publik.ts` calls publik's OpenAI-compatible API with tier models (`publik-fast`, `publik-balanced`), and turns `402` into a "Get a plan" link.
+- `/api/chat` and `/api/check` power live chat and grading; `/api/image` makes pictures; `/api/agent` relays tool-calling turns for the labs. The labs' tools run in the browser on pretend data (`src/lib/agent.ts`).
+- Kids' safety (`src/lib/server/safety.ts`): a locked kid-safe system prompt, personal-info redaction, a word list plus a model check before any kids' picture, and per-IP rate limits.
+
+## Add lessons
+
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Lessons are typed data in `src/content/lessons/`. Check them with:
+
+```bash
+npx tsx scripts/validate-content.ts
+npx tsc --noEmit
+```
+
+## Still to do
+
+- Finish the publik setup (listing, Sign in with publik, usage counting) by following https://publikhq.com/skills/setup.md.
+- Decide how kids sign in: under-13s need parent-made accounts (COPPA) and shouldn't see plan offers.
+- Move rate limits to Redis, and progress, classes and parent settings to real accounts.
