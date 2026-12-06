@@ -617,7 +617,7 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
       ),
       cel("Flow Thinker", 30, "You can design an automation on paper."),
     ]),
-    lesson("no-code-automation-tools", "No-code automation tools", 3, 7, [
+    lesson("no-code-automation-tools", "Zapier, Make and n8n style tools", 3, 7, [
       card(
         "Connecting tools without code",
         [
@@ -1209,7 +1209,7 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
       ),
       cel("Steady Steerer", 30, "You can get an agent back on track."),
     ]),
-    lesson("context-files", "Context files: CLAUDE.md and AGENTS.md", 5, 8, [
+    lesson("context-files", "Context files: CLAUDE.md, AGENTS.md", 5, 8, [
       card(
         "Teach the agent your project once",
         [
@@ -1636,7 +1636,7 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
       ),
       cel("Tool Maker", 30, "You can design tools agents use well."),
     ]),
-    lesson("human-approval-steps", "Human approval steps", 2, 8, [
+    lesson("human-approval-steps", "Human approval steps", 5, 8, [
       card(
         "Know when to ask",
         [

@@ -51,7 +51,27 @@ export type Step =
   | { type: "tokens"; title: string; sample: string; body: string }
   | { type: "mission"; mission: MissionId }
   | { type: "maze"; level: 1 | 2 | 3 | 4 | 5 }
+  | {
+      type: "trace";
+      title: string;
+      intro?: string;
+      events: { kind: TraceKind; text: string; note?: string }[];
+      /** Pause before events[at] and ask what happens next. */
+      ask?: { at: number; question: string; options: string[]; answer: number; explain: string };
+    }
+  | {
+      type: "graph";
+      title: string;
+      intro?: string;
+      nodes: { id: string; label: string; kind?: NodeKind; col: number; row: number }[];
+      edges: { from: string; to: string; label?: string }[];
+      /** Each run is one input walked through the graph: node ids in order, with a state line per node. */
+      runs: { label: string; path: string[]; state?: string[]; result: string }[];
+    }
   | { type: "celebrate"; badge: string; xp: number; line: string };
+
+export type TraceKind = "user" | "think" | "call" | "result" | "guard" | "error" | "human" | "final";
+export type NodeKind = "start" | "end" | "llm" | "tool" | "router" | "human" | "guard" | "state";
 
 export type Lesson = {
   slug: string;

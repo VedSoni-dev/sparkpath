@@ -6,8 +6,8 @@ Live: https://sparkpath-flax.vercel.app
 
 ## What's in it
 
-- **72 courses, 250 lessons** across 9 subjects: Kids (Sprouts 5–7, Explorers 8–10, Makers 11–13, Teens), AI Fluency, AI at Work, Creative Studio, AI for Life, Educators and Parents, Builders, How AI Works, AI and Society.
-- **Lesson widgets** (`src/components/steps.tsx`, `steps2.tsx`): cards, quizzes, live chat with an AI grader, side-by-side compare, Prompt Makeover, Picture Maker, sort games, Token Slicer, lab missions and a robot maze with a repeat block.
+- **84 courses, 400 lessons, every unit playable** across 10 subjects: Kids (Sprouts 5–7, Explorers 8–10, Makers 11–13, Teens), AI Fluency, AI at Work, Creative Studio, AI for Life, Educators and Parents, Builders, **Agent Engineering** (context, tools, loop engineering, graph engineering, memory, sandboxes, guardrails, multi-agent, evals and observability, computer use, protocols, production), How AI Works, AI and Society.
+- **Lesson widgets** (`src/components/steps.tsx`, `steps2.tsx`): cards, quizzes, live chat with an AI grader, side-by-side compare, Prompt Makeover, Picture Maker, sort games, Token Slicer, lab missions, a robot maze with a repeat block, **Agent Trace** (step through a real-looking agent run with "what happens next?" checks) and **Graph Runner** (an agent workflow drawn as nodes and edges; run inputs and watch the path, including parallel fan-out) in `src/components/steps3.tsx`.
 - **Labs** (`src/components/labs/`), all on pretend data:
   - **Office Sim (Acme Co.):** inbox, calendar, docs and drafts, with an assistant that uses 11 tools.
   - **MCP Lab:** connect Calendar, Drive, Chat and Files servers, watch the protocol log, approve or deny risky calls.
@@ -40,7 +40,8 @@ With no key, chat, grading, pictures and the lab assistants use scripted practic
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Lessons are typed data in `src/content/lessons/`. Check them with:
 
 ```bash
-npx tsx scripts/validate-content.ts
+npx tsx scripts/validate-content.ts          # everything
+npx tsx scripts/check-file.ts <lesson file>  # one file, before wiring it into index.ts
 npx tsc --noEmit
 ```
 

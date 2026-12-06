@@ -8,6 +8,7 @@ import { parentStore, usageStore } from "@/lib/store";
 import { Confetti } from "./Confetti";
 import { Sparky } from "./Sparky";
 import { MazeStep, MissionStep } from "./steps2";
+import { GraphStep, TraceStep } from "./steps3";
 import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, SortStep, TokensStep, type Report } from "./steps";
 
 type Status = { state: "good" | "bad" | "pending"; feedback?: string };
@@ -90,7 +91,7 @@ export function LessonPlayer({
         </span>
       </div>
 
-      <main className={`stage${step.type === "mission" ? " wide" : ""}`}>
+      <main className={`stage${step.type === "mission" || step.type === "graph" ? " wide" : ""}`}>
         <p className="sub" style={{ marginBottom: 14 }}>
           {courseTitle} · {lesson.title}
         </p>
@@ -115,6 +116,8 @@ export function LessonPlayer({
           {step.type === "tokens" && <TokensStep step={step} {...props} />}
           {step.type === "mission" && <MissionStep step={step} {...props} />}
           {step.type === "maze" && <MazeStep step={step} {...props} />}
+          {step.type === "trace" && <TraceStep step={step} {...props} />}
+          {step.type === "graph" && <GraphStep step={step} {...props} />}
           {step.type === "celebrate" && (
             <div className="celebrate">
               <Confetti />

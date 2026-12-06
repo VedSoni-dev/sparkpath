@@ -8,6 +8,7 @@ export const SUBJECTS: Subject[] = [
   { id: "life", name: "AI for Life", color: "#e8890c", who: "Everyday life, every age" },
   { id: "edu", name: "Educators and Parents", color: "#7a4fd6", who: "Teachers, schools and families" },
   { id: "build", name: "Builders", color: "#15183a", who: "Coding with AI: IDEs, agents, MCP" },
+  { id: "eng", name: "Agent Engineering", color: "#0b7a5c", who: "Developers shipping agents: loops, graphs, sandboxes, guardrails" },
   { id: "how", name: "How AI Works", color: "#c99a00", who: "Curious people, no math" },
   { id: "society", name: "AI and Society", color: "#5b6478", who: "Ethics, safety and the future" },
 ];
@@ -112,6 +113,19 @@ export const COURSES: Course[] = [
   c("Models and Modes", "how", "Beginner", "Big vs small models|Reasoning models|Images, audio and video|Open vs closed models|AI on your own device", "Model Compare"),
   c("How Machines Learn", "how", "Intermediate", "Learning from examples|Fine-tuning|Feedback from people|Where bias sneaks in", "Teach-a-Sorter"),
   c("What's New in AI", "how", "All levels", "This month's releases|What changed for you|Try it now|Hype vs real", "Chat Buddy"),
+  // Agent Engineering
+  c("Context Engineering", "eng", "Intermediate", "What the model actually sees|Budgeting the context window|Just-in-time retrieval vs stuffing|Compaction and summaries|Prompt caching and stable prefixes", "Agent Trace"),
+  c("Tool Design for Agents", "eng", "Intermediate", "Tools are an interface for models|Names, descriptions and schemas|Errors the model can fix|Safe and idempotent tools|Too many tools: search and load on demand", "Agent Trace"),
+  c("Loop Engineering", "eng", "Advanced", "Anatomy of an agent loop|Stop conditions and budgets|Errors as feedback|Plan, act, reflect|Long-running agents and checkpoints|Humans in the loop", "Agent Trace"),
+  c("Graph Engineering", "eng", "Advanced", "Workflows vs agents|Nodes, edges and state|Routing and branches|Fan-out and fan-in|Loops with exits|Durable, resumable runs", "Graph Runner"),
+  c("Agent Memory", "eng", "Intermediate", "Short-term vs long-term memory|Memory files and notes|Retrieval memory|What to forget", "Agent Trace"),
+  c("Agent Sandboxes", "eng", "Advanced", "Why agents need a sandbox|Containers, VMs and microVMs|Filesystem and network rules|Secrets the agent never sees|Browser and computer-use sandboxes", "Agent Trace"),
+  c("Guardrails", "eng", "Advanced", "Layers of defense|Input checks and prompt-injection defense|Output checks and validation|Permissions and approvals|Classifiers and monitors|Red-teaming your guardrails", "Agent Trace"),
+  c("Multi-Agent Systems", "eng", "Advanced", "When one agent isn't enough|Orchestrator and workers|Subagents and context isolation|Handoffs and shared state|Verifiers and judges|Cost and failure modes", "Graph Runner"),
+  c("Agent Evals and Observability", "eng", "Advanced", "Traces and spans|Task-level evals for agents|Grading trajectories|Regression suites in CI|Watching agents in production", "Agent Trace"),
+  c("Computer-Use and Browser Agents", "eng", "Advanced", "How computer-use agents see and click|Browser agents vs APIs|Making them reliable|Safety on the open web", "Agent Trace"),
+  c("Agent Protocols", "eng", "Intermediate", "MCP in production|Remote MCP servers and OAuth|Agent-to-agent protocols|Skills and plugins|Choosing what to use", "MCP Lab"),
+  c("Agents in Production", "eng", "Advanced", "Model routing and fallbacks|Latency and streaming|Cost control|Rate limits and queues|Incidents and rollbacks", "Agent Trace"),
   // Society
   c("AI and the World", "society", "Beginner", "Jobs and the future of work|Copyright and creators|Energy and environment|Laws around the world", "Debate Mode"),
   c("Fairness and Bias", "society", "Intermediate", "Where bias comes from|Testing for it|Real cases|What fair even means", "Teach-a-Sorter"),
