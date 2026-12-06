@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useProgress } from "@/lib/progress";
+import { AccountMenu } from "./AccountMenu";
 import { Sparky } from "./Sparky";
 
 const LINKS = [
@@ -57,6 +58,7 @@ export function TopNav() {
             <i>{p.streak.count}</i> day streak
           </span>
         </div>
+        <AccountMenu />
       </div>
     </header>
   );

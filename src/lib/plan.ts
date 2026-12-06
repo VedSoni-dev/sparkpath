@@ -3,7 +3,7 @@
 /** Get a plan: asks the server for a fresh plans page and shows it in publik's frame over the page (no new tab). */
 type PublikEmbed = { signIn(o: { embedUrl: string }): Promise<unknown> };
 
-function loadEmbed(): Promise<PublikEmbed | null> {
+export function loadEmbed(): Promise<PublikEmbed | null> {
   const w = window as unknown as { Publik?: PublikEmbed };
   if (w.Publik) return Promise.resolve(w.Publik);
   return new Promise((resolve) => {

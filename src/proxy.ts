@@ -1,30 +1,38 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ensureUser, gatePage, trackActive } from "@/lib/server/publik.server";
-import { gateEnabled, withPublik } from "@/lib/server/publik-session";
+import { ensureUser, trackActive } from "@/lib/server/publik.server";
+import { gateEnabled, signedIn, withPublik } from "@/lib/server/publik-session";
 
 /**
- * Sign in with publik: runs before every page. A person who has not signed in with publik gets the
- * gate page (Sign in with publik, or "publik is not reachable" with Retry) and no other way past it.
+ * Sign in with publik. Anyone can look around (home, catalog, course pages, labs list).
+ * Using Sparkpath (lessons, labs, progress, teacher and parent tools) needs a publik account:
+ * those pages send a signed-out person to /signin, which shows publik's sign-in over the page.
+ * Signed-in people are counted (app_opened, then active_session) on every page.
  */
+const MEMBERS_ONLY = /^\/(play|create|teach|me|parents|join)(\/|$)|^\/labs\/[^/]+/;
+
 export async function proxy(req: NextRequest) {
+  const path = req.nextUrl.pathname;
+  const gated = MEMBERS_ONLY.test(path);
   if (!gateEnabled()) {
-    if (process.env.NODE_ENV === "production") return new NextResponse("Sign in with publik is not configured on this server.", { status: 503 });
+    if (gated && process.env.NODE_ENV === "production") return new NextResponse("Sign in with publik is not configured on this server.", { status: 503 });
     return NextResponse.next(); // local development without publik credentials
   }
+  // A signed-out visitor browsing a public page costs no publik call.
+  if (!gated && !signedIn(req.cookies)) return NextResponse.next();
+
   const { result: state, apply } = await withPublik(req.cookies, async (userId) => {
     const s = await ensureUser(userId);
     if (s.state === "claimed") await trackActive(userId);
     return s;
   });
-  if (state.state === "claimed") {
-    const res = NextResponse.next();
-    apply(res.cookies);
-    return res;
+  let res: NextResponse;
+  if (state.state === "claimed" || !gated) res = NextResponse.next();
+  else {
+    const to = new URL("/signin", req.url);
+    to.searchParams.set("next", path + req.nextUrl.search);
+    res = NextResponse.redirect(to);
+    res.headers.set("cache-control", "no-store");
   }
-  const res = new NextResponse(gatePage(state, "/api/publik/status", req.nextUrl.pathname + req.nextUrl.search), {
-    status: 200,
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
-  });
   apply(res.cookies);
   return res;
 }

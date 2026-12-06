@@ -77,3 +77,14 @@ export function personKey(read: CookieReader): string | null {
   const rec = unseal(read.get(REC_COOKIE)?.value);
   return rec?.claimed ? rec.key : null;
 }
+
+/** True when this browser's sealed record says the person signed in with publik (no network call). */
+export function signedIn(read: CookieReader): boolean {
+  return !!unseal(read.get(REC_COOKIE)?.value)?.claimed;
+}
+
+/** Sign out: forget this browser's ID and record. The next sign-in starts a fresh install. */
+export function signOut(out: CookieWriter) {
+  out.delete(REC_COOKIE);
+  out.delete(UID_COOKIE);
+}

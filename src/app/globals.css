@@ -353,3 +353,51 @@ iframe.preview { width: 100%; height: 100%; min-height: 300px; border: 0; backgr
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- account (Sign in with publik) ---------- */
+.acct-ph { width: 36px; height: 36px; }
+.acct-in { white-space: nowrap; }
+.acct { position: relative; }
+.acct-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff3; background: var(--blue); color: #fff;
+  font: 900 16px var(--display); display: grid; place-items: center; cursor: pointer;
+}
+.acct-btn:hover, .acct-btn[aria-expanded="true"] { border-color: #fff; }
+.acct-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); width: min(290px, calc(100vw - 24px)); background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px #0b214933; padding: 6px; display: grid; z-index: 50;
+}
+.acct-head { display: grid; gap: 2px; padding: 10px 10px 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; overflow-wrap: anywhere; }
+.acct-badge { font-size: 12px; font-weight: 700; color: var(--green); }
+.acct-use { display: grid; gap: 6px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; font-size: 14px; }
+.acct-use .bar { flex: none; height: 8px; }
+.acct-pop > a, .acct-pop > button {
+  text-align: left; padding: 10px; border-radius: 6px; font: inherit; font-size: 15px; color: var(--ink); text-decoration: none; background: none; border: 0; cursor: pointer;
+}
+.acct-pop > a:hover, .acct-pop > button:hover { background: var(--blue-l); }
+.acct-pop .acct-out { color: var(--coral); }
+
+.signin-wrap { min-height: calc(100vh - 58px); display: grid; place-items: center; padding: 40px max(3vw, 14px); background: linear-gradient(180deg, var(--navy) 0 220px, var(--panel, #f7f8fa) 220px); }
+.signin-card {
+  width: min(920px, 100%); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px #0b214926;
+  display: grid; grid-template-columns: 1.15fr .85fr; overflow: hidden; min-height: 420px;
+}
+.signin-main { padding: 40px; display: grid; gap: 14px; align-content: center; justify-items: start; }
+.signin-main h1 { font-size: clamp(26px, 4vw, 34px); margin: 4px 0 0; color: var(--navy); }
+.signin-main .sub { margin: 0; max-width: 46ch; }
+.signin-btn { min-height: 52px; padding: 0 22px; font-size: 17px; gap: 10px; margin-top: 6px; }
+.signin-btn .pk { width: 26px; height: 26px; border-radius: 7px; background: #fff; color: var(--blue); display: grid; place-items: center; font: 900 17px var(--display); line-height: 1; }
+.signin-note { margin: 0; color: #a31d0e; font-size: 14px; }
+.signin-fine { margin: 0; font-size: 13px; color: var(--mute); max-width: 48ch; }
+.signin-back { font-size: 14px; font-weight: 700; }
+.signin-perks { list-style: none; margin: 0; padding: 32px 28px; background: var(--blue-l); display: grid; gap: 18px; align-content: center; }
+.signin-perks li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--mute); }
+.signin-perks li > span:first-child { font-size: 22px; line-height: 1; }
+.signin-perks b { display: block; color: var(--ink); font-size: 15px; }
+@media (max-width: 720px) {
+  .signin-wrap { padding: 18px 12px 32px; place-items: start center; }
+  .signin-card { grid-template-columns: 1fr; min-height: 0; }
+  .signin-main { padding: 26px 20px; }
+  .signin-perks { padding: 20px; gap: 14px; }
+  .acct-in { padding: 0 10px; }
+}
