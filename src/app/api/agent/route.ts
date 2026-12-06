@@ -16,7 +16,7 @@ Never invent tool results. If a tool needs approval and is denied, accept that a
 export async function POST(req: Request) {
   if (rateLimited(req, 40)) return Response.json({ error: "slow", message: "Slow down a little and try again in a minute." }, { status: 429 });
   const body = (await req.json().catch(() => ({}))) as Body;
-  if (!isLive()) return Response.json({ demo: true });
+  if (!(await isLive())) return Response.json({ demo: true });
 
   const tools = (body.tools ?? []).slice(0, 24);
   const history = (body.messages ?? []).slice(-30).map((m) => {

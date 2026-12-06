@@ -111,7 +111,7 @@ export class Agent {
       }
       if (data.error) {
         this.history.pop();
-        this.opts.onEvent({ kind: "error", text: data.message || "Something went wrong.", planUrl: data.planUrl });
+        this.opts.onEvent({ kind: "error", text: data.message || "Something went wrong.", planUrl: data.error === "plan" ? (data.planUrl ?? "") : undefined });
         return;
       }
       const calls = data.tool_calls ?? [];

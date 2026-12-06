@@ -1,13 +1,20 @@
 import "server-only";
 
+import { cookies } from "next/headers";
+import { personKey } from "./publik-session";
+
 /**
- * publik API client (https://publikhq.com/developers).
- * OpenAI-compatible. Until the publik server module is added (it gives each
- * signed-in learner their own key), the server uses PUBLIK_API_KEY.
- * With no key the app runs in demo mode with scripted answers.
+ * publik API client (https://publikhq.com/developers). OpenAI-compatible, tier models only.
+ * Key per request: PUBLIK_API_KEY when the server has its own key (own-key path), else the
+ * signed-in person's publik key from Sign in with publik. With neither, demo mode (scripted answers).
  */
 const BASE = process.env.PUBLIK_API_BASE_URL || "https://publikhq.com/api/v1";
-const KEY = process.env.PUBLIK_API_KEY || "";
+const OWN_KEY = process.env.PUBLIK_API_KEY || "";
+
+async function currentKey(): Promise<string> {
+  if (OWN_KEY) return OWN_KEY;
+  return personKey(await cookies()) ?? "";
+}
 
 export const MODELS = {
   kids: process.env.PUBLIK_MODEL_KIDS || "publik-fast",
@@ -16,7 +23,7 @@ export const MODELS = {
   image: process.env.PUBLIK_IMAGE_MODEL || "",
 };
 
-export const isLive = () => KEY.length > 0;
+export const isLive = async () => (await currentKey()).length > 0;
 
 export type ChatMsg = { role: "system" | "user" | "assistant"; content: string };
 
@@ -24,13 +31,14 @@ export class PublikError extends Error {
   constructor(
     public status: number,
     message: string,
-    public extra: { plan_embed_url?: string; embed_url?: string; top_up_url?: string } = {},
+    public extra: { plan_embed_url?: string; embed_url?: string; top_up_url?: string; why?: string; features?: string[] } = {},
   ) {
     super(message);
   }
 }
 
 async function call(path: string, body: unknown): Promise<unknown> {
+  const KEY = await currentKey();
   const res = await fetch(`${BASE}${path}`, {
     method: "POST",
     headers: { authorization: `Bearer ${KEY}`, "content-type": "application/json" },
@@ -38,7 +46,7 @@ async function call(path: string, body: unknown): Promise<unknown> {
     signal: AbortSignal.timeout(60_000),
   });
   const data = (await res.json().catch(() => ({}))) as {
-    error?: { message?: string; plan_embed_url?: string; embed_url?: string; top_up_url?: string };
+    error?: { message?: string; plan_embed_url?: string; embed_url?: string; top_up_url?: string; why?: string; features?: string[] };
   };
   if (!res.ok) {
     const e = data.error ?? {};
@@ -46,6 +54,8 @@ async function call(path: string, body: unknown): Promise<unknown> {
       plan_embed_url: e.plan_embed_url,
       embed_url: e.embed_url,
       top_up_url: e.top_up_url,
+      why: e.why,
+      features: e.features,
     });
   }
   return data;
@@ -73,7 +83,7 @@ export function errorResponse(e: unknown) {
   if (e instanceof PublikError) {
     if (e.status === 402)
       return Response.json(
-        { error: "plan", message: e.message, planUrl: e.extra.plan_embed_url || e.extra.embed_url || e.extra.top_up_url },
+        { error: "plan", message: e.message, planUrl: e.extra.plan_embed_url || e.extra.embed_url || e.extra.top_up_url, why: e.extra.why, features: e.extra.features },
         { status: 402 },
       );
     return Response.json({ error: "upstream", message: e.message }, { status: e.status >= 500 ? 502 : e.status });

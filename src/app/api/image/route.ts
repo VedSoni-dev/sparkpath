@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (kids && blockedWords(prompt).length)
     return Response.json({ error: "unsafe", message: "Let's pick something friendlier to draw. How about an animal on an adventure?" }, { status: 400 });
 
-  if (!isLive()) return Response.json({ demo: true });
+  if (!(await isLive())) return Response.json({ demo: true });
   try {
     if (kids) {
       const verdict = await chat(

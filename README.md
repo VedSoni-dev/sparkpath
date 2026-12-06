@@ -46,6 +46,6 @@ npx tsc --noEmit
 
 ## Still to do
 
-- Finish the publik setup (listing, Sign in with publik, usage counting) by following https://publikhq.com/skills/setup.md.
+- publik listing: https://publikhq.com/sparkpath (in review until the first sign-in). Every page opens with Sign in with publik; each person's AI use runs on their own publik key.
 - Decide how kids sign in: under-13s need parent-made accounts (COPPA) and shouldn't see plan offers.
 - Move rate limits to Redis, and progress, classes and parent settings to real accounts.

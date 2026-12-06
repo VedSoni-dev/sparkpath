@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   });
   const last = messages[messages.length - 1].content;
 
-  if (!isLive()) return Response.json({ reply: demoReply(last, kids), redacted, demo: true });
+  if (!(await isLive())) return Response.json({ reply: demoReply(last, kids), redacted, demo: true });
   try {
     const reply = await chat(kids ? MODELS.kids : MODELS.chat, [{ role: "system", content: kids ? KIDS_SYSTEM : ADULT_SYSTEM }, ...messages], kids ? 300 : 600);
     return Response.json({ reply, redacted });

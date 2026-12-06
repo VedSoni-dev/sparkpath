@@ -15,3 +15,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## publik API
+- Base URL: https://publikhq.com/api/v1 (OpenAI Chat Completions, Responses, Anthropic Messages)
+- Models: publik-fast, publik-balanced, publik-smart or a vendor/model name from GET /models; never a bare model name
+- Sign in with publik: the publik module's gate runs at start-up, before the first screen; it also sends usage telemetry. The sign-in runs inside the app (embed_url), never in a browser
+- Key: per-install `pk_` from POST /installs, stored at the publik credential path; env PUBLIK_API_KEY / PUBLIK_API_BASE_URL override
+- App token: publik-app-token.txt (public by design, committed) or PUBLIK_APP_TOKEN
+- 402: show error.message; Get a plan shows error.plan_embed_url (else error.embed_url) inside the app; error.top_up_url only for a command-line app or when neither is there
+- Show use: GET /wallet used_percent or prepaid_remaining_percent, never money
+- Never print or log a key
+- Docs: https://publikhq.com/llms.txt, https://publikhq.com/developers, https://publikhq.com/skills/api.md
+
+### In Sparkpath
+- Module: `src/lib/server/publik.server.ts` (hosted web app). Gate: `src/proxy.ts` runs `ensureUser` before every page.
+- Each browser's anonymous ID is the user ID; the module's record is a sealed httpOnly cookie (`src/lib/server/publik-session.ts`).
+- Server env: `PUBLIK_APP_TOKEN`, `PUBLIK_INSTALL_SECRET` (never in a browser bundle).

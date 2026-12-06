@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const kids = b.kids !== false;
   if (!attempt.trim()) return Response.json({ pass: false, feedback: "Type something first!" });
 
-  if (!isLive()) return Response.json({ ...demoGrade(attempt, kind, kids), demo: true });
+  if (!(await isLive())) return Response.json({ ...demoGrade(attempt, kind, kids), demo: true });
   try {
     const out = await chat(
       MODELS.grader,

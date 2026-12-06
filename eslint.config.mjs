@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // publik reference module, copied verbatim from publikhq.com/sdk/publik.server.ts.md
+    "src/lib/server/publik.server.ts",
   ]),
 ]);
 

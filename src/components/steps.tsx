@@ -1,5 +1,6 @@
 "use client";
 
+import { openPlan } from "@/lib/plan";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Mood, Step } from "@/lib/types";
 import { Sparky } from "./Sparky";
@@ -56,12 +57,10 @@ function PlanNotice({ message, planUrl }: { message: string; planUrl?: string })
     <div className="bubble" style={{ marginTop: 12 }}>
       <p>{message}</p>
       <div className="row">
-        {planUrl && (
-          <a className="btn small go" href={planUrl} target="_blank" rel="noreferrer">
-            Get a plan
-          </a>
-        )}
-        <span className="sub">Or ask a grown-up to add their own key in settings.</span>
+        <button className="btn small go" onClick={() => openPlan(planUrl)}>
+          Get a plan
+        </button>
+        <span className="sub">Kids: ask a grown-up to help.</span>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import { openPlan } from "@/lib/plan";
 import { Agent, type AgentEvent, type DemoPlanner, type ToolSpec } from "@/lib/agent";
 
 /** Mutable lab world in a ref, plus a re-render trigger. Tools always see the latest state. */
@@ -108,7 +109,8 @@ export function AgentPanel({
           if (e.kind === "error")
             return (
               <div key={i} className="msg bot" style={{ borderColor: "var(--coral)" }}>
-                {e.text} {e.planUrl && <a href={e.planUrl} target="_blank" rel="noreferrer">Open plan</a>}
+                {e.text}{" "}
+                {e.planUrl !== undefined && <button className="btn small go" onClick={() => openPlan(e.planUrl)}>Get a plan</button>}
               </div>
             );
           if (!showTimeline) return null;
