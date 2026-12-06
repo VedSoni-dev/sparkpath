@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { changed, reloaders } from "./local";
 
 export type Profile = { role: string; path: string[] };
 
@@ -37,7 +38,13 @@ function write(next: Progress) {
     /* storage may be unavailable; progress stays in memory */
   }
   listeners.forEach((l) => l());
+  changed(KEY);
 }
+
+reloaders.set(KEY, () => {
+  cache = null;
+  listeners.forEach((l) => l());
+});
 
 const today = () => {
   const d = new Date();

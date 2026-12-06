@@ -25,7 +25,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             </div>
           ))}
         </div>
-        <p className="wrap" style={{ marginTop: 24, fontSize: 13 }}>AI features run on publik API. Sign in with publik to play lessons and use the labs. Progress is saved in this browser.</p>
+        <p className="wrap" style={{ marginTop: 24, fontSize: 13 }}>AI features run on publik API. Sign in with publik to play lessons and use the labs. Your progress is saved to your publik account, so it follows you to any device.</p>
       </footer>
     </>
   );

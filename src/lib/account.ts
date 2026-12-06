@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { forgetDevice, syncNow } from "./sync";
 
 /** The publik account as the header sees it. The key itself never reaches the browser. */
 export type Account = {
@@ -28,7 +29,9 @@ export async function refreshAccount() {
 }
 
 export async function signOutAccount() {
+  const saved = await syncNow().catch(() => false);
   await fetch("/api/publik/signout", { method: "POST", credentials: "same-origin" }).catch(() => null);
+  forgetDevice(saved);
   state = { loaded: true, signedIn: false, configured: true };
   emit();
 }

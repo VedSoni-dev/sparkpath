@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { changed, reloaders } from "./local";
 
 /** Small localStorage-backed store with a React hook. */
 export function makeStore<T>(key: string, empty: T) {
@@ -22,7 +23,12 @@ export function makeStore<T>(key: string, empty: T) {
       localStorage.setItem(key, JSON.stringify(cache));
     } catch {}
     listeners.forEach((l) => l());
+    changed(key);
   };
+  reloaders.set(key, () => {
+    cache = null;
+    listeners.forEach((l) => l());
+  });
   const use = () =>
     useSyncExternalStore(
       (cb) => {

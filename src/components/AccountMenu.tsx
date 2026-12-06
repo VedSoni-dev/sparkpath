@@ -5,9 +5,23 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { signOutAccount, useAccount } from "@/lib/account";
 import { openPlan } from "@/lib/plan";
+import { syncNow, useSync, type SyncState } from "@/lib/sync";
+
+const ago = (t: number) => {
+  const m = Math.round((Date.now() - t) / 60_000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+};
+function syncText(s: SyncState): string {
+  if (s.phase === "syncing") return "Saving to your account…";
+  if (s.phase === "synced") return `Progress saved to your account · ${ago(s.at)}`;
+  if (s.phase === "waiting") return "New progress will save to your account soon";
+  if (s.phase === "paused") return s.message;
+  return "Progress is on this device";
+}
 
 export function AccountMenu() {
   const a = useAccount();
+  const sync = useSync();
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -50,6 +64,12 @@ export function AccountMenu() {
             <span className="acct-badge">Signed in with publik</span>
             <b>{label}</b>
             {a.name && a.email && <span className="sub">{a.email}</span>}
+          </div>
+          <div className={`acct-sync ${sync.phase}`}>
+            <span>{syncText(sync)}</span>
+            {(sync.phase === "waiting" || sync.phase === "paused") && (
+              <button className="btn small" onClick={() => void syncNow()}>Save now</button>
+            )}
           </div>
           {used != null && (
             <div className="acct-use">
