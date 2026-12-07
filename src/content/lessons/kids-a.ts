@@ -186,8 +186,8 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What does a robot need from you?",
-          options: ["Steps to follow", "A nap", "A snack"],
-          answer: 0,
+          options: ["A nap and a cuddle", "Steps to follow", "A snack and a drink"],
+          answer: 1,
           explain: "Robots follow the steps you give them.",
         },
         { type: "celebrate", badge: "Robot Boss", xp: 20, line: "You gave a robot its first steps." },
@@ -271,7 +271,7 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "The robot hits a wall. What do you do?",
-          options: ["Change the steps and try again", "Give up", "Shout at the robot"],
+          options: ["Change the steps and try again", "Give up and play something else", "Tell the robot to try harder"],
           answer: 0,
           explain: "Fix the steps and try again. Everyone does this.",
         },
@@ -515,8 +515,8 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A chat makes you feel upset. What do you do?",
-          options: ["Tell a grown-up you trust", "Keep it secret", "Keep chatting"],
-          answer: 0,
+          options: ["Keep it secret from everyone", "Keep chatting till it passes", "Tell a grown-up you trust"],
+          answer: 2,
           explain: "Telling a grown-up keeps you safe.",
         },
         { type: "celebrate", badge: "Safe Teller", xp: 20, line: "You know to tell a grown-up." },
@@ -592,8 +592,8 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which is a good follow-up?",
-          options: ["Can you tell me more about that?", "Whatever", "Bye"],
-          answer: 0,
+          options: ["Okay, now talk about something else", "Can you tell me more about that?", "Say it again, exactly the same"],
+          answer: 1,
           explain: "A follow-up builds on what the bot just said.",
         },
         { type: "celebrate", badge: "Follow-Up Pro", xp: 25, line: "You know how to keep a chat going." },
@@ -679,8 +679,8 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Something upsets you. Who should you talk to?",
-          options: ["A grown-up you trust", "Only the chatbot", "Nobody"],
-          answer: 0,
+          options: ["Just the chatbot or a game", "Nobody, keep it inside", "A grown-up you trust"],
+          answer: 2,
           explain: "Trusted grown-ups can help in ways a bot cannot.",
         },
         { type: "celebrate", badge: "Bot Aware", xp: 25, line: "You know a bot is a tool, not a person." },
@@ -759,8 +759,8 @@ export const KIDS_A: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Your picture is almost right but the colour is wrong. What now?",
-          options: ["Change the colour word and try again", "Delete everything and quit", "Change every single word"],
-          answer: 0,
+          options: ["Delete it all and start a brand new chat", "Change the colour word and try again", "Change every word in the prompt"],
+          answer: 1,
           explain: "Small edits help you find what works.",
         },
         { type: "celebrate", badge: "Edit Expert", xp: 25, line: "You can fix a picture one edit at a time." },

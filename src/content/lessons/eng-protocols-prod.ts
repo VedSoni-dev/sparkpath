@@ -45,11 +45,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "You rename a tool's argument from `cust` to `customer_id`. What is the safest rollout?",
         [
-          "Change it in place, since models read the schema fresh each time",
-          "Accept both names for a while, log which one is used, then remove the old one",
-          "Keep the old name forever and document the new one in a comment",
+            "Change it in place, since models read the schema fresh each time",
+            "Keep the old name forever and document the new one in a comment",
+            "Accept both names for a while, log which is used, then drop the old one",
         ],
-        1,
+        2,
         "Clients, cached prompts and eval suites may still send the old shape. A deprecation window with logging turns a breaking change into a boring one.",
       ),
       cel("Protocol Pro", 35, "You treat MCP servers like real APIs, because they are."),
@@ -142,9 +142,9 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "What does a remote agent typically hide from you that an MCP tool server does not?",
         [
-          "Its internal reasoning, tools and model: you see tasks, messages and artifacts, not its inner steps",
-          "Its endpoint URL, which is kept secret from clients",
-          "Nothing: A2A agents expose every tool call they make",
+            "Its inner reasoning, tools and model: you see tasks, messages and artifacts only",
+            "Its endpoint URL and skills list, which are kept secret from other clients",
+            "Nothing: an A2A agent exposes each tool call it makes so you can audit them",
         ],
         0,
         "Agents are opaque collaborators. That is the point, and also why you verify their outputs and scope what you share with them.",
@@ -152,9 +152,9 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "A partner's Agent Card says it can 'process refunds'. Before letting your agent delegate refunds to it, what matters most?",
         [
-          "That the card's JSON is well formatted",
-          "Authentication, what data you send it, and a human or policy check on money-moving results",
-          "That it responds faster than your own agent",
+            "That the card lists a refund skill with clear inputs and example requests",
+            "Authentication, what data you share, and a policy check before money moves",
+            "That the agent is hosted by a well-known company with a polished website",
         ],
         1,
         "A card is a claim, not a guarantee. Treat remote agents like any third-party service: authenticate, minimize data shared, and guard risky actions.",
@@ -232,11 +232,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "A startup has one agent and needs to call its own billing API in two places. A teammate proposes building an MCP server first. Your call?",
         [
-          "Build the MCP server now, it is the standard",
-          "Use plain function tools now; wrap them in MCP later if other clients need them",
-          "Write a skill describing the billing API instead of any tool",
+            "Build the MCP server now, since it is the standard and saves a rewrite later",
+            "Write a skill describing the billing API in place of building any tool at all",
+            "Use plain function tools now; add MCP later if other clients need it",
         ],
-        1,
+        2,
         "MCP shines when reuse across clients is real. For one app and two calls, a function tool is less to run and debug, and easy to promote later.",
       ),
       chat(
@@ -326,11 +326,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "What is the best signal for escalating from a small model to a large one?",
         [
-          "The small model saying 'I am confident' in its answer",
-          "A concrete check failing: schema invalid, missing citation, tool error, or low classifier score",
-          "Escalate randomly 20% of the time to be safe",
+            "A computable check failing: invalid schema, missing citation, or tool error",
+            "The small model saying it is not very sure of its own answer",
+            "The question being long, since long questions are nearly always the hard ones",
         ],
-        1,
+        0,
         "Self-reported confidence is unreliable. Use checks you can compute, then measure how often each route escalates.",
       ),
       sort(
@@ -395,9 +395,9 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "Your p50 latency is fine but p99 is terrible. What do you look at first?",
         [
-          "The average token count across all requests",
-          "Traces of the slowest requests: long tool calls, retries, or runaway loops",
-          "Switching the whole app to a smaller model",
+            "The average token count per request, since longer outputs mean slower responses",
+            "Traces of the slowest requests: long tool calls, retries, or runaway loops",
+            "Moving the whole app to a smaller, faster model to cut every request's time",
         ],
         1,
         "Tail latency usually hides in a few bad paths. Look at the slow traces before changing anything global.",
@@ -454,11 +454,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "Which metric best tells you whether cost work is paying off?",
         [
-          "Total monthly spend",
-          "Cost per successful task, alongside its quality score",
-          "Average tokens per request",
+            "Total monthly spend, since it is the bill that finance actually sees",
+            "Average tokens per request, since fewer tokens means a cheaper app",
+            "Cost per successful task, alongside its quality score",
         ],
-        1,
+        2,
         "Spend can drop because usage dropped, and tokens can drop while answers get worse. Cost per successful outcome keeps you honest.",
       ),
       cel("Budget Boss", 40, "You make agents both smart and affordable."),
@@ -513,11 +513,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "Users submit 'research this company' jobs that take 5 to 15 minutes each. Best architecture?",
         [
-          "Keep the HTTP request open until the agent finishes",
-          "Enqueue the job, return a job ID, process with rate-aware workers, and stream or notify progress",
-          "Run every job at once so they finish sooner",
+            "Queue the job, return a job ID, and have workers process it and notify when done",
+            "Keep the HTTP request open until done, with a long timeout and a loading spinner",
+            "Run every job at once on separate threads, so each finishes as fast as possible",
         ],
-        1,
+        0,
         "A queue absorbs bursts, keeps you under limits, survives restarts with checkpoints, and decouples users from provider hiccups.",
       ),
       cel("Queue Master", 40, "Your agents bend under load instead of breaking."),
@@ -570,11 +570,11 @@ export const ENG_PROTOCOLS_PROD: Record<string, Lesson[]> = {
       quiz(
         "Your provider updates the model behind an alias you use, and behavior shifts overnight. How do you prevent this?",
         [
-          "Pin an exact model version in config, and upgrade deliberately through evals and a canary",
-          "Add 'behave like yesterday' to the system prompt",
-          "Switch to a different provider every time behavior changes",
+            "Keep using the alias, but run a nightly script that alerts you when outputs change",
+            "Pin an exact model version, and upgrade deliberately with evals and a canary",
+            "Add 'behave exactly like yesterday' to the system prompt and keep the alias",
         ],
-        0,
+        1,
         "Floating aliases trade control for convenience. In production, pin versions and treat upgrades as releases.",
       ),
       cel("Calm Commander", 45, "When things break, you know exactly how to put them back."),

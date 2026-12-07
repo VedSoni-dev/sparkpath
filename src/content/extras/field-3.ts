@@ -54,13 +54,13 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which prompt will give a marketer the most trustworthy audience insight?",
         options: [
-          "Describe the typical buyer of our hiking boots.",
-          "Here are 80 reviews of our hiking boots. List the top themes with counts and a quote for each.",
-          "What do outdoor shoppers want in 2025?",
-          "Write a persona with a name, age and favorite coffee.",
+          "Act as a market researcher and describe the typical hiking-boot buyer in detail, with sources.",
+          "What do outdoor shoppers want in 2025? Summarise the biggest trends and cite your sources.",
+          "Here are 80 reviews of our boots. List the top themes, with counts and one quote each.",
+          "Write three buyer personas for our boots, each with age, job, hobbies and a favorite quote.",
         ],
-        answer: 1,
-        explain: "Only the second prompt starts from real customer text and asks for quotes and counts you can check.",
+        answer: 2,
+        explain: "Only the prompt that starts from real customer text and asks for counts and quotes gives you something you can check. Sources from memory can be invented.",
       },
     ],
     recap: [
@@ -127,16 +127,24 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this request so the AI gives you variants that each test one different idea.",
+        weak: "Write 10 ad headlines for our new running shoes.",
+        weakReply: "1. Run Faster! 2. Run Faster Today! 3. Run Faster, Run Better! 4. Best Running Shoes Ever! 5. Run Faster Than Ever! (five more that sound the same)",
+        check: "The improved prompt gives the audience, the goal and a real proof point (such as weight or reviews), sets limits (length, no unproven claims), and asks for a small number of variants that each test one different idea, labelled with what each one tests.",
+        hint: "If headline B beats headline A, what would you learn from it?",
+      },
+      {
         type: "quiz",
         question: "An email test sends version A to 400 people and version B to 400 people. B gets 9 clicks and A gets 7. What is the best reading?",
         options: [
-          "B is clearly better, because it got more clicks",
+          "B is ahead by two clicks, so send B to the full list and watch the next result",
           "The difference is tiny on a small sample, so it is not enough to decide",
-          "A is broken and should be stopped",
-          "The test is invalid because no email ever gets clicks",
+          "A and B performed the same, because 9 and 7 clicks are both low numbers",
+          "The test failed, because 400 people per version is too few to ever learn anything",
         ],
         answer: 1,
-        explain: "A 2-click gap on counts this small is well within what chance can produce. Gather more data before choosing.",
+        explain: "A 2-click gap on counts this small is well within what chance can produce. That is not the same as 'equal' or 'failed': gather more data before choosing.",
       },
       {
         type: "sort",
@@ -219,13 +227,13 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which voice instruction is most useful to give an AI?",
         options: [
-          "Be warm and professional.",
-          "Write like a helpful neighbor: short sentences, say 'you', never say 'valued customer'. Here are two sample paragraphs.",
-          "Sound like the best brand in the world.",
-          "Keep it on brand.",
+          "Use a warm, confident, professional tone that is friendly but never casual, like a trusted expert.",
+          "Match the voice of our best-loved brands: modern, human and a little witty, without being pushy.",
+          "Write like a helpful neighbor: short sentences, say 'you', skip 'valued customer'. Samples attached.",
+          "Keep it on brand: follow our brand guidelines document and our usual style as closely as you can.",
         ],
-        answer: 1,
-        explain: "Concrete rules and samples give a model something to copy. Adjectives and 'on brand' mean little without examples.",
+        answer: 2,
+        explain: "Concrete rules and samples give a model something to copy. Strings of adjectives and 'on brand' mean little without examples.",
       },
       {
         type: "sort",
@@ -304,6 +312,13 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Sales rose 18% the week a new ad ran, and a big payday also landed that week. Ask the AI to help you judge how much credit the ad deserves, without asking it to simply confirm that the ad worked.",
+        check: "The message gives the facts (18% rise, ad week, payday), asks for other possible explanations such as payday, season or other campaigns, asks what comparison or test would separate them, and asks what the data cannot show.",
+        placeholder: "Sales were up 18% the week our ad ran. Before I tell my boss it worked, ...",
+        hint: "Ask for reasons the ad might not be the cause, and for a test that would tell them apart.",
+      },
       {
         type: "quiz",
         question: "A display ad campaign had 50,000 impressions and 400 clicks. What is the click-through rate?",
@@ -389,16 +404,24 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this request so the AI helps you market a skincare serum honestly.",
+        weak: "Write 5 customer reviews for our new vitamin C serum so the page looks popular.",
+        weakReply: "\"Changed my skin in 3 days!\" - Sarah M. \"Dermatologist approved, my wrinkles are gone!\" - Amy R. \"The best serum on earth.\" - Jo T. (two more)",
+        check: "The improved prompt does not ask for invented reviews; it asks for honest alternatives such as a request email to real customers or clearly labelled placeholders, limits claims to what the supplied evidence supports, avoids medical or 'approved' claims without proof, and asks the AI to flag any claim that needs review.",
+        hint: "Which parts of that reply are made up, and which claims would you need proof for?",
+      },
+      {
         type: "quiz",
         question: "An AI drafts an ad saying a vitamin gummy 'cures fatigue'. What should the marketer do?",
         options: [
-          "Publish it, because AI wrote it from common knowledge",
+          "Soften it to 'may help fight fatigue' and publish, since hedged claims are allowed",
+          "Keep it, but ask the AI for a study that supports it and cite that in the footer",
+          "Publish it, since the AI drafted it from widely available information",
           "Remove it and get compliance or legal review for any health claim",
-          "Change 'cures' to 'might cure' and publish",
-          "Ask the AI if it is true and trust the answer",
         ],
-        answer: 1,
-        explain: "Health claims are tightly regulated and need evidence and review. Hedging words do not fix an unsupported claim.",
+        answer: 3,
+        explain: "Health claims are tightly regulated and need evidence and review. Hedging words or an AI-supplied citation do not fix an unsupported claim.",
       },
       {
         type: "sort",
@@ -570,13 +593,13 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A team plans to send 2,000 AI-written emails to leads in several countries. What should they do first?",
         options: [
-          "Send all of them today to test the market",
-          "Check company policy and the applicable rules on consent and opt-out, then spot-check drafts for errors",
-          "Remove the unsubscribe line to reduce clutter",
-          "Ask the AI whether the emails are legal and trust the answer",
+          "Send 50 as a pilot to the friendliest leads first, then scale if reply rates look good",
+          "Have the AI personalise each email with details from the lead's public profile before sending",
+          "Check policy and each country's consent and opt-out rules, then spot-check drafts for errors",
+          "Ask the AI to confirm the emails comply with each country's laws, then send them",
         ],
-        answer: 1,
-        explain: "Rules on email consent and opting out vary by country, so involve legal or compliance and check output quality before scaling.",
+        answer: 2,
+        explain: "Rules on email consent and opting out vary by country, so involve legal or compliance and check output quality before scaling. A pilot or the AI's own say-so is not a legal check.",
       },
       {
         type: "sort",
@@ -655,6 +678,13 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "You just finished a call with a customer, Dana. She liked the demo but needs budget approval before March. Ask the AI to draft the follow-up email, giving it only the facts and telling it what it must not make up.",
+        check: "The message states what was actually said (liked the demo, needs budget approval before March), asks for next steps tied to those facts, tells the AI not to promise pricing, features, discounts or dates that were not agreed, and asks it to flag anything unknown for Dana to confirm.",
+        placeholder: "Draft a follow-up email to Dana. On the call she said ...",
+        hint: "List what was really agreed, then say what the AI must leave out.",
+      },
       {
         type: "quiz",
         question: "Which part of an AI call summary deserves the most checking before it goes into the CRM?",
@@ -744,6 +774,14 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this request so the AI's CRM note records what is known and what is not.",
+        weak: "Update the CRM from my call notes and make it look good.",
+        weakReply: "Stage: Closing. Close date: this month. Probability: 90%. Notes: Customer is very excited and ready to buy. Decision maker confirmed.",
+        check: "The improved prompt tells the AI to record only what is in the notes, to write 'unknown' or 'not confirmed' instead of guessing stage, date or probability, to separate facts from the rep's opinion, to list open questions and the next step, and to leave stage and forecast fields for the rep.",
+        hint: "The notes only said she liked it and would ask her boss. What should the note say about the rest?",
+      },
       {
         type: "quiz",
         question: "Which CRM field is the riskiest to let AI change without review?",
@@ -835,15 +873,15 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
     practice: [
       {
         type: "quiz",
-        question: "Which message should a human review before it is sent?",
+        question: "Which message most needs a human to approve it before it is sent?",
         options: [
-          "A calendar invite confirming a meeting time",
+          "A follow-up summarising what was discussed on the call, with the agreed next steps",
           "A reply promising a custom feature by a certain date at a special price",
-          "A thank-you note after a call",
-          "A list of public webinar dates",
+          "A first-touch email to a new lead mentioning their recent funding announcement",
+          "A reschedule request after a prospect cancelled a meeting twice in a row",
         ],
         answer: 1,
-        explain: "Promises about features, dates and prices create commitments the company must keep, so a person must approve them.",
+        explain: "Promises about features, dates and prices create commitments the company must keep, so a person must approve them. Routine summaries and scheduling carry far less risk.",
       },
       {
         type: "sort",

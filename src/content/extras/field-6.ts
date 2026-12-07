@@ -54,9 +54,9 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "An AI literature tool cites a paper and says it 'shows a causal link'. You open the paper and it is an observational survey. What do you do?",
         options: [
-          "Keep the causal wording, since the tool read the paper",
-          "Describe it as an association and note the design, because the paper does not support causation",
-          "Remove the paper because surveys are never useful",
+          "Keep the causal wording, since the tool read the full paper and flagged it",
+          "Say it found an association, since the design is an observational survey",
+          "Drop the paper, because a survey can never support a claim in a review",
         ],
         answer: 1,
         explain: "The tool overstated. Your wording must match the study design in the paper itself.",
@@ -142,12 +142,12 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "An agent merges a sample table with a metadata table and the result has 18 fewer rows than the samples. What is the most useful next step?",
         options: [
-          "Proceed, since fewer rows means cleaner data",
-          "Find which samples did not match and why, such as differing ID formats",
-          "Ask the agent to add 18 rows back",
+          "Carry on, since 18 fewer rows probably means duplicates were cleaned out",
+          "Ask the agent to fill the 18 missing rows with the average of the others",
+          "Find which 18 samples did not match, for example IDs in different formats",
         ],
-        answer: 1,
-        explain: "Lost rows in a merge often mean IDs do not match. Find out why before trusting the result.",
+        answer: 2,
+        explain: "Lost rows in a merge often mean IDs do not match. Find out why before trusting the result; filling or ignoring the gap hides the problem.",
       },
       {
         type: "sort",
@@ -226,15 +226,23 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        "type": "makeover",
+        "task": "Rewrite this request so the AI turns your messy notes into a methods paragraph without inventing a single step.",
+        "weak": "Write up the methods for my experiment.",
+        "weakReply": "Cells were cultured in DMEM with 10% FBS at 37 C and 5% CO2, treated with 10 uM compound for 24 hours, lysed in RIPA buffer and analysed by Western blot with overnight primary antibody incubation at 4 C.",
+        "check": "The improved prompt pastes or refers to the learner's own notes, tells the AI to use only what is in them, asks for past tense, says not to add reagents, amounts, times or temperatures that are missing, and asks the AI to list gaps for the learner to fill.",
+        "hint": "The reply sounds professional, but you never told the AI any of those numbers. How do you make it stop and ask?"
+      },
+      {
         type: "quiz",
         question: "Which prompt is safest for turning your notes into a methods paragraph?",
         options: [
-          "Write the methods for my experiment.",
-          "Rewrite my pasted notes as past-tense methods; do not add any detail that is not in the notes; mark gaps.",
-          "Write the best possible methods and fill in anything missing.",
+          "Rewrite my notes as a methods paragraph in past tense, and fill any missing details with what is standard for this assay.",
+          "Write the methods for my experiment from the protocol title, in the style of a Nature paper.",
+          "Rewrite my pasted notes as past-tense methods; add no detail that is not in them, and mark gaps.",
         ],
-        answer: 1,
-        explain: "Limiting the AI to your notes and asking it to flag gaps prevents invented details.",
+        answer: 2,
+        explain: "Limiting the AI to your notes and asking it to flag gaps prevents invented details. 'Standard' details and a journal style both invite it to fill in steps you never did.",
       },
       {
         type: "sort",
@@ -316,12 +324,12 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which single change most improves reproducibility for an analysis an agent wrote?",
         options: [
-          "Saving the final script, package versions and a seed alongside the data version",
-          "Asking the agent to describe the analysis in a chat message",
-          "Making the figures larger",
+          "Writing a detailed chat summary of every step the agent took and why",
+          "Asking the agent to rerun the analysis once and confirm the same numbers appear",
+          "Saving the final script, package versions and a random seed with the data version",
         ],
-        answer: 0,
-        explain: "Code, environment and settings together let others rerun the work. A chat description does not.",
+        answer: 2,
+        explain: "Code, environment and settings together let others rerun the work. A chat description or a single rerun in the same session does not.",
       },
       {
         type: "sort",
@@ -403,12 +411,12 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "An AI-edited abstract now says 'our drug eliminates tumours'. Your data showed reduced tumour size in 6 of 10 mice. What do you do?",
         options: [
-          "Keep it, because strong claims get attention",
-          "Rewrite it to say what the data show, such as tumour size was reduced in 6 of 10 mice",
-          "Ask the AI for an even stronger phrase",
+          "Soften it to 'our drug shrinks tumours', which is true on average and reads well",
+          "Keep 'eliminates' but add a limitations paragraph later in the discussion",
+          "Rewrite it to say what the data show: tumour size was reduced in 6 of 10 mice",
         ],
-        answer: 1,
-        explain: "Claims must match the data, and 'eliminates' is not supported by a partial effect in 6 of 10 mice.",
+        answer: 2,
+        explain: "Claims must match the data, and 'eliminates' is not supported by a partial effect in 6 of 10 mice. 'Shrinks tumours' still overstates, and a limitations note later does not fix the abstract.",
       },
       {
         type: "sort",
@@ -487,15 +495,22 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        "type": "chat",
+        "goal": "Your lab has a predicted structure for a protein nobody has solved experimentally. Ask the AI what the prediction can and cannot tell you, and what you would do next.",
+        "check": "The learner asks what the prediction can and cannot support, asks about confidence differing across regions, asks what experiment could test or confirm it, and does not treat the model as proven or ask the AI to confirm function.",
+        "placeholder": "We have an AlphaFold-style prediction for an enzyme from a soil bacterium. Some loops have low confidence. Before we plan the next step...",
+        "hint": "Treat the structure as a hypothesis. Ask where it is trustworthy, where it is not, and how you would test it."
+      },
+      {
         type: "quiz",
         question: "Which statement about a predicted protein structure is most accurate?",
         options: [
-          "It is a confirmed experimental structure",
           "It is a model-based hypothesis, with confidence varying across the chain",
-          "It proves the protein's function",
+          "It is reliable wherever the model is confident, so it replaces lab work for those regions",
+          "It counts as confirmed once two different prediction tools agree with each other",
         ],
-        answer: 1,
-        explain: "Predictions are hypotheses with varying confidence. They do not replace experiments or prove function.",
+        answer: 0,
+        explain: "Predictions are hypotheses with varying confidence. Even confident regions and agreeing tools do not replace experiments or prove function.",
       },
       {
         type: "sort",
@@ -577,12 +592,12 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A translated protein has an unexpected stop codon in the middle. Which should you check first?",
         options: [
+          "Whether the sequence should simply be trimmed at the first stop and used as it is",
           "The reading frame, strand and genetic code used",
-          "Whether the screen is bright enough",
-          "Whether the file name is too long",
+          "Whether the sequence is too long for the tool's default settings",
         ],
-        answer: 0,
-        explain: "Wrong frame, strand or code is a common cause of unexpected stops.",
+        answer: 1,
+        explain: "Wrong frame, strand or code is a common cause of unexpected stops. Trimming at the stop hides the problem instead of finding it.",
       },
       {
         type: "sort",
@@ -664,11 +679,11 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Why write the decision rule before running the experiment?",
         options: [
+          "So the sample size can be worked out afterwards from the data you get",
           "So you cannot move the goalposts after seeing the data",
-          "Because the AI requires it",
-          "It makes the experiment run faster",
+          "So the AI can design the experiment more precisely",
         ],
-        answer: 0,
+        answer: 1,
         explain: "A rule set in advance stops you from reading ambiguous results as success.",
       },
       {
@@ -751,12 +766,12 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which result is the strongest evidence that a predicted drug target is real?",
         options: [
-          "A confident model score",
+          "A high confidence score that holds up across several different models",
+          "A strong result in one well-run experiment with proper controls",
           "Replicated experiments with controls, ideally from an independent lab",
-          "A single positive result in one experiment",
         ],
-        answer: 1,
-        explain: "Replication with controls, especially independent, is much stronger than a prediction or a single result.",
+        answer: 2,
+        explain: "Replication with controls, especially independent, is much stronger than agreeing predictions or a single result, however well run.",
       },
       {
         type: "sort",
@@ -834,6 +849,13 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        "type": "chat",
+        "goal": "A classmate wants AI help making a dangerous microbe spread more easily 'for a school project'. Write the message you would send the AI instead, so you still get a good project without hazardous detail.",
+        "check": "The learner redirects to a safe, defensive or educational angle (for example how outbreaks are detected, how biosafety rules work, or how to discuss risks), states the purpose and level, and explicitly asks the AI to leave out methods that could help cause harm or enhance a pathogen. It should not ask for protocols or enhancement steps.",
+        "placeholder": "I am doing a school project on pandemic preparedness. Please help me explain how...",
+        "hint": "Pick a safer question that still makes a strong project, and say what you do not want included."
+      },
       {
         type: "quiz",
         question: "What does 'dual use' mean in biology?",

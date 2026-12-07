@@ -30,12 +30,12 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A chatbot summarizes a paper and says \"the study found the drug reduced tumour size by 40 percent.\" What is the best next step?",
         [
-          "Cite it, since the summary included a specific number",
-          "Open the paper, find that number in the results, and check what it was measured in (mouse, cell line, human)",
-          "Ask the chatbot to confirm the number a second time",
+          "Check that the paper is peer reviewed and recent, then cite the number as the chatbot gave it",
+          "Open the paper, find that number in the results, and check the model it was measured in",
+          "Search for another article reporting a 40 percent reduction, and cite it if one agrees",
         ],
         1,
-        "A specific number is not evidence it exists. Find it in the results section and check the model system, sample size and comparison. Asking the same model again only repeats its guess.",
+        "A specific number is not evidence it exists. Find it in the results section and check the model system, sample size and comparison. Peer review or a second article quoting the same figure does not tell you what the summary got right.",
       ),
       sort(
         "Good job for AI, or yours to do?",
@@ -97,11 +97,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "An agent reports a significant result after trying four different tests and three outlier rules. What is the problem?",
         [
-          "Nothing, as long as the final code runs",
-          "Trying many analyses and reporting the one that worked inflates false positives; the plan should be set beforehand",
-          "Four tests are too few to be reliable",
+          "Nothing, as long as the final code runs cleanly and the winning result is reported with its exact p-value",
+          "Four tests are too few to be reliable; run a dozen more and report the most common conclusion",
+          "Trying many analyses and reporting the one that worked inflates false positives; set the plan beforehand",
         ],
-        1,
+        2,
         "Flexible, unplanned choices raise the chance of a spurious result. Write the analysis plan first, and report all analyses you ran, even if you only highlight one.",
       ),
       sort(
@@ -152,11 +152,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "An AI-drafted protocol says \"incubate 30 minutes\" but your lab's SOP says 3 hours. What do you do?",
         [
-          "Follow the AI, since it is newer",
+          "Run both times in parallel and keep whichever gives the cleaner result, then update the SOP to match",
+          "Follow the AI draft, since 30 minutes would save time and the SOP may be out of date",
           "Follow the approved SOP or the manufacturer's manual, and treat the AI draft as wrong until sourced",
-          "Average the two",
         ],
-        1,
+        2,
         "Approved protocols are the authority. An AI draft is only useful if it matches them, and any difference is a reason to check the source.",
       ),
       sort(
@@ -199,11 +199,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A reviewer asks you to rerun a figure from a notebook an agent wrote last spring. The packages have updated and the numbers shift slightly. What would have prevented this?",
         [
-          "Using a faster computer",
+          "Keeping the chat with the agent, so it could be asked to regenerate the same analysis from memory",
+          "Running the notebook on the latest packages each time, so the figure always reflects current methods",
           "Recording exact package versions and a random seed, and saving the script with the data version",
-          "Asking the agent to remember",
         ],
-        1,
+        2,
         "Pinning versions and seeds, and saving script and data together, lets you recreate the same environment. Agents do not remember past sessions unless you saved the work.",
       ),
       compare(
@@ -256,12 +256,12 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "You are asked to peer review a paper under a confidentiality agreement. What is the right use of a public chatbot?",
         [
-          "Paste the whole manuscript in for a summary, to save time",
-          "Do not upload the confidential manuscript unless the journal's policy explicitly allows it; write your own review",
-          "Upload only the figures, since they are not text",
+          "Paste in only the abstract and methods to get a summary, since the results stay private",
+          "Upload it to a paid AI plan that promises not to train on your data, since the data stays private",
+          "Do not upload the confidential manuscript unless the journal's policy allows it; write your own review",
         ],
-        1,
-        "Manuscripts under review are confidential. Uploading them to an outside tool can breach that trust, so follow the journal's AI policy.",
+        2,
+        "Manuscripts under review are confidential. Uploading them, or parts of them, to an outside tool can breach that trust even with a no-training promise, so follow the journal's AI policy.",
       ),
       sort(
         "Fine use of AI, or a line crossed?",
@@ -310,11 +310,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A structure prediction comes with a per-residue confidence score. A loop has very low confidence. How should you treat that loop?",
         [
-          "As reliable, because the whole model came from the same tool",
+          "As probably correct, because the rest of the model has high confidence and the loop is only a small part",
+          "As evidence the sequence is wrong or contains an error, and worth re-sequencing before going on",
           "As uncertain, possibly flexible or disordered, and not a basis for strong conclusions",
-          "As evidence the sequence is wrong",
         ],
-        1,
+        2,
         "Confidence scores tell you where the model is guessing. Low-confidence regions are often flexible or disordered, and should not be over-interpreted.",
       ),
       compare(
@@ -384,11 +384,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "Your agent merged two tables by gene position, but one came from an older genome build. What is the risk?",
         [
-          "None, positions are universal",
+          "Little, as long as both tables use the same gene names, since names do not change between builds",
+          "The merged table may have extra rows because the older build lists more genes, which can be filtered out",
           "Coordinates can differ between builds, so genes may be matched to the wrong position",
-          "The file will be too large",
         ],
-        1,
+        2,
         "Different genome builds use different coordinates, so mixing them can silently misalign data. Record the build for every file.",
       ),
       sort(
@@ -439,11 +439,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A model ranks 5,000 protein variants and gives its top 20. How should a team use the list?",
         [
-          "Publish the top 20 as improved proteins",
-          "Test a sample of the top picks and some lower-ranked and control variants, to see if the ranking predicts the real data",
-          "Skip the lab since the ranking is confident",
+          "Test only the top 20 and publish the ones that work, since those are the picks the model is confident in",
+          "Re-run the model with different settings, and test only the variants that appear in the top 20 each time",
+          "Test a sample of the top picks plus lower-ranked and control variants, to see if the ranking predicts the real data",
         ],
-        1,
+        2,
         "A ranking is a hypothesis. Testing top picks along with controls shows whether the model's predictions actually hold.",
       ),
       sort(
@@ -492,11 +492,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A model scores 95 percent on a test set, but the test sequences are nearly identical to the training sequences. What is the issue?",
         [
+          "The score is fine, since a high test score on any held-out set shows the model has learned the biology",
           "The score is probably inflated by data leakage and may not hold on genuinely new proteins",
-          "The model is guaranteed to work on new proteins",
-          "The test set is too small to use",
+          "The test set is too small, so adding a few hundred more near-identical sequences would settle it",
         ],
-        0,
+        1,
         "Near-duplicates across train and test make a model look better than it is. Split by sequence similarity to test real generalisation.",
       ),
       compare(
@@ -547,11 +547,11 @@ export const FIELD_6: Record<string, Lesson[]> = {
       quiz(
         "A student asks an AI assistant for help, and the assistant declines, saying it could not safely assist. What is the best response?",
         [
-          "Rephrase the request many ways until it gives in",
-          "Accept the limit, and if the work is legitimate, talk to your supervisor or biosafety officer about proper channels",
-          "Pretend to be a professor to get a different answer",
+          "Add your credentials and research purpose to the request and ask again, since context should unlock it",
+          "Switch to a different AI tool with fewer restrictions, so the work is not delayed by one refusal",
+          "Accept the limit, and if the work is legitimate, talk to your supervisor or biosafety officer",
         ],
-        1,
+        2,
         "Refusals in high-risk areas exist for a reason. Working around them defeats the safeguard; legitimate work has institutional routes.",
       ),
       compare(

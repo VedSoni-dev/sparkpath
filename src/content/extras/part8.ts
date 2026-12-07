@@ -51,13 +51,20 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "An AI just changed several files in your to-do app. Ask another AI for a simple routine to check the change before you accept it, using the editor and the terminal.",
+        check: "The message describes the situation, asks for steps in plain words such as looking at which files changed, running the project's tests or the app, and reading any error output, and asks what to do if something fails.",
+        placeholder: "An AI changed several files in my to-do app. Give me a short routine to check it before I accept...",
+        hint: "Ask for steps you can follow without knowing code: look, run, read the result.",
+      },
+      {
         type: "quiz",
         question: "Your app crashes on start. Where will you most likely see the error message first?",
         options: [
-          "In the file explorer",
+          "In the file explorer's folder tree",
           "In the terminal where you started it",
-          "In the editor's line numbers",
-          "In the AI chat's greeting",
+          "In the editor's line numbers panel",
+          "In the AI chat's welcome message",
         ],
         answer: 1,
         explain: "Programs print their errors where they run, which is usually the terminal.",
@@ -126,6 +133,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so the AI matches each job to autocomplete, chat or an agent, and says how closely to check.",
+        weak: "Which AI coding feature should I use?",
+        weakReply: "It depends on your needs. All three can help in different ways.",
+        check: "The improved prompt lists several concrete jobs (such as finishing a line, explaining an unfamiliar file, renaming something across many files), asks which of autocomplete, chat or an agent fits each with a reason, and asks how much to review each result and what could go wrong.",
+        hint: "Give it real jobs to sort, not a general question.",
+      },
       {
         type: "sort",
         title: "Which mode would you use?",
@@ -284,13 +299,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A tool suggests code that calls a function with the wrong arguments. What is the most likely reason?",
         options: [
-          "The model could not see that function's definition",
-          "The terminal is turned off",
-          "Git is not installed",
-          "The model is tired",
+          "The model does not know how to write that language",
+          "The project needs a newer version of the editor",
+          "The model had not been shown that function's code",
+          "The suggestion was meant to be edited by hand",
         ],
-        answer: 0,
-        explain: "If the function was not in the model's context, it had to guess how it works.",
+        answer: 2,
+        explain: "If the function was not in the model's context, it had to guess how it works. Tools that see more of your project guess less.",
       },
     ],
     recap: [
@@ -359,13 +374,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which plan gives the best evidence about which tool suits your team?",
         options: [
-          "Choose the tool with the most followers online",
-          "Give two tools the same small task from your project and compare the results",
-          "Choose whichever tool was released most recently",
-          "Ask the tool which one is best",
+          "Give each tool the same small task from your own project",
+          "Read three review articles and pick the tool with the highest score",
+          "Pick the tool your most experienced friend recommends and stick with it",
+          "Run a public benchmark and choose the tool at the top of the chart",
         ],
-        answer: 1,
-        explain: "A same-task comparison on your own code shows how each tool really behaves for you.",
+        answer: 0,
+        explain: "A same-task comparison on your own project shows how each tool really behaves for you. Reviews, recommendations and benchmarks describe other people's work.",
       },
     ],
     recap: [
@@ -434,13 +449,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which prompt best makes an agent plan before coding?",
         options: [
-          "Add search to the site quickly",
-          "Add search. Do not edit yet. List the files you would change, the steps and any risks.",
-          "Add search and tell me when you are done",
-          "Add search, but be careful",
+          "Add search. Don't edit yet: list the files, steps and risks.",
+          "Add search. Think hard about the best design before you start.",
+          "Add search in small steps and explain each change afterwards.",
+          "Add search carefully and don't break anything that works.",
         ],
-        answer: 1,
-        explain: "It says not to edit yet, and tells the agent what the plan must contain.",
+        answer: 0,
+        explain: "It says not to edit yet and names what the plan must contain. Thinking hard or being careful gives you no plan to review.",
       },
     ],
     recap: [
@@ -662,13 +677,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "An agent says 'the fix should work' but shows no test output. What is the best response?",
         options: [
-          "Accept it, since it sounds confident",
-          "Ask it to run the tests and show the results",
-          "Ask it to say the sentence again",
-          "Delete the tests so nothing fails",
+          "Ask it to describe the fix again in more detail",
+          "Trust it, since it read the code before answering",
+          "Ask it to promise the fix works in every case",
+          "Ask it to run the tests and show the output",
         ],
-        answer: 1,
-        explain: "'Should work' is a guess. Running the tests produces evidence you can read.",
+        answer: 3,
+        explain: "'Should work' is a guess. Running the tests produces evidence you can read, and a longer description or a promise is still only a claim.",
       },
     ],
     recap: [
@@ -738,13 +753,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "An agent has failed the same task three times. Which next message is most likely to help?",
         options: [
-          "Try harder",
-          "This is the full error output, and the failing line is in config.js. Explain what you think is wrong before changing anything.",
-          "Do it again exactly the same way",
-          "Just make it work",
+          "Here is the full error and the failing line. Explain what you think is wrong before changing anything.",
+          "You have failed three times, so start from scratch and rewrite the whole thing from the beginning.",
+          "Try a different approach this time, any one you like, and tell me when it finally works.",
+          "Same task again, but this time slow down, double-check your work and make no mistakes.",
         ],
-        answer: 1,
-        explain: "It adds facts, points at a location and asks for the agent's reasoning before more edits.",
+        answer: 0,
+        explain: "It adds facts, points at a location and asks for the agent's reasoning before more edits. The others only repeat the demand or ask for a random new try.",
       },
     ],
     recap: [
@@ -887,6 +902,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "You have three jobs: update the help page text, add a test for login, and fix a button that overlaps on phones. Ask the AI which to give to separate agents at once, which to keep together, and how to stop them clashing.",
+        check: "The message lists the jobs, asks which are independent enough to run in parallel and which depend on each other, asks how to keep agents from editing the same things, and asks who checks the combined result.",
+        placeholder: "I have three jobs for coding agents: help page text, a login test, and a button that overlaps on phones. Which can run at the same time...",
+        hint: "Ask which jobs touch the same things. Those should not run at once.",
+      },
       {
         type: "quiz",
         question: "Which job is the best fit for running in parallel?",
@@ -1039,6 +1061,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI explains the three kinds of thing with one example you could repeat to a friend.",
+        weak: "Tell me about MCP things.",
+        weakReply: "MCP has tools, resources and prompts.",
+        check: "The improved prompt asks to explain tools, resources and prompts using one concrete example (such as a calendar), says who starts each (the model, the app or the user), asks for an example of each, and asks for a quick rule for sorting a new feature into the right kind.",
+        hint: "Ask for one running example and who is in charge of each kind.",
+      },
+      {
         type: "quiz",
         question: "You want users to pick a saved 'write a release announcement' template from a menu. Which MCP feature fits?",
         options: ["A tool", "A resource", "A prompt", "A transport"],
@@ -1113,12 +1143,12 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "After a client connects to a server, how does the model learn which tools exist?",
         options: [
-          "It guesses from the server's name",
-          "The client asks the server for its tool list and passes the descriptions to the model",
-          "You must type each tool name into every chat",
-          "The model searches the internet for the server",
+          "The client asks the server for its tools and shows the model their descriptions",
+          "The model is trained on every public server's tool list ahead of time",
+          "You paste each tool's description into the chat at the start of every session",
+          "The model tries tool names at random until one of them responds",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Servers advertise their tools, and the client includes those names and descriptions in what the model sees.",
       },
     ],
@@ -1262,16 +1292,23 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Imagine a small server for a book club that can list books and record votes. Ask the AI to propose the tools, with names and descriptions a model would pick correctly, and which action should need a person's approval.",
+        check: "The message describes the book club server, asks for a short list of focused tools with clear names and plain descriptions, and asks which actions should need approval or be left out.",
+        placeholder: "I want a small server for my book club: list the books and record votes. Propose the tools...",
+        hint: "A model chooses tools by reading names and descriptions. Ask for clear ones, and for what needs a human OK.",
+      },
+      {
         type: "quiz",
         question: "A tool is named run and its description says 'does stuff'. What is the most likely result?",
         options: [
-          "The model will always call it correctly",
-          "The model will not know when or how to use it, and may misuse it or ignore it",
-          "The client will rename it automatically",
-          "The server will refuse to start",
+          "The model will guess from the name and use it correctly most of the time",
+          "The model won't know when or how to use it, so it misuses or skips it",
+          "The server will reject the tool until it has a proper description",
+          "The client will quietly rewrite the description from the code",
         ],
         answer: 1,
-        explain: "The model picks tools by reading names and descriptions. Vague ones lead to misuse or being ignored.",
+        explain: "The model picks tools by reading names and descriptions. Vague ones lead to misuse or being ignored, and nothing in the system repairs them for you.",
       },
     ],
     recap: [
@@ -1416,13 +1453,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Your server needs an API key to work. How should you handle it when publishing?",
         options: [
-          "Include your own key in the package so it works instantly",
-          "Let users supply their own key, for example through an environment variable, and document how",
-          "Put the key in the README",
-          "Email the key to each user",
+          "Bundle your own key but cap its spending so any misuse stays cheap",
+          "Hide the key in the code with some encoding so people are unlikely to find it",
+          "Let each user bring their own key, set in an environment variable, and document it",
+          "Put the key in the README so users can copy it when they set up",
         ],
-        answer: 1,
-        explain: "Never ship your own secrets. Users bring their own keys and you explain where to put them.",
+        answer: 2,
+        explain: "Never ship your own secrets, even hidden or capped ones. Users bring their own keys and you explain where to put them.",
       },
     ],
     recap: [
@@ -1564,16 +1601,24 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this system prompt for a bakery chatbot so it behaves well when it does not know something.",
+        weak: "You are a helpful assistant for my bakery.",
+        weakReply: "Sure! I can help with anything. Our chocolate cake is $5 and we deliver to your door within the hour.",
+        check: "The improved prompt gives the role and tone, the facts the bot may use (such as hours and menu), says what to do when unsure (say so and offer to pass the question on), lists things it must never do such as inventing prices or promising delivery, and keeps replies short.",
+        hint: "The bot invented prices and promised delivery. What rule would have stopped that?",
+      },
+      {
         type: "quiz",
         question: "Which belongs in a system prompt?",
         options: [
-          "A database password the bot needs",
+          "The API key, so the bot can call the service itself",
           "The assistant's role, tone, and the rules for answering",
-          "The user's private data for all customers",
-          "Nothing, system prompts are not used",
+          "Each customer's order history, pasted in for every chat",
+          "The one question the user is asking right now",
         ],
         answer: 1,
-        explain: "Role, tone and rules are standing instructions. Secrets do not belong in prompts.",
+        explain: "Role, tone and rules are standing instructions. Secrets and per-user data do not belong there, and the user's question goes in the user message.",
       },
     ],
     recap: [
@@ -1638,6 +1683,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Ask the AI whether streaming the reply suits three features: a live chat helper, a nightly summary email, and a button that checks if a message is spam. Get a reason for each.",
+        check: "The message names the three features, asks whether streaming helps each, asks for a reason for each answer, and mentions what the user sees while waiting.",
+        placeholder: "Should these three features stream their replies: a live chat helper, a nightly summary email, a spam check button? Give a reason for each...",
+        hint: "Streaming helps when a person is watching words arrive. Does anyone watch in each case?",
+      },
       {
         type: "sort",
         title: "Stream it, or not?",
@@ -1718,13 +1770,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "The model requests delete_user({ id: \"*\" }). What should your code do?",
         options: [
-          "Run it, since the model decided it",
-          "Reject or ask for approval, because the argument is unsafe and the action is destructive",
-          "Run it twice to be safe",
-          "Pass it to the user's browser to run",
+          "Hold it for a person's approval: it is destructive and the id is a wildcard",
+          "Run it but log the call, so you can undo it if something goes wrong later",
+          "Ask the model to confirm it meant that, and run it if it says yes again",
+          "Run it on a copy of the data first and delete the real rows if that works",
         ],
-        answer: 1,
-        explain: "The model only proposes. Your code decides what is allowed, especially for destructive actions.",
+        answer: 0,
+        explain: "The model only proposes. Your code decides what is allowed, especially for destructive actions with unsafe arguments.",
       },
     ],
     recap: [
@@ -1790,15 +1842,23 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI returns the details in a form a program could read reliably.",
+        weak: "Pull the info out of this email and give it to me.",
+        weakReply: "Sure! The sender wants to meet sometime next week, maybe Tuesday, about the project.",
+        check: "The improved prompt lists the exact fields wanted (for example name, date, topic, urgency), gives the format, says to use a blank or 'unknown' when a detail is missing instead of guessing, limits values where it can, gives one example, and says to return nothing else.",
+        hint: "A program cannot use 'maybe Tuesday'. Say what each field is and what to do when it is missing.",
+      },
+      {
         type: "quiz",
         question: "A model's reply matches your schema, but 'age' is -4. What is the right conclusion?",
         options: [
-          "The schema failed and must be rebuilt",
           "The shape is valid but the value is not, so add validation in code",
-          "Negative ages are fine",
-          "The API key is wrong",
+          "The schema is broken and must be rebuilt with stricter field types",
+          "The model made a one-off mistake, so retry until the reply passes",
+          "The reply is fine, since age is a number and numbers are valid",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Schemas guarantee types and fields, not sensible values. Business rules need code checks.",
       },
     ],
@@ -1941,6 +2001,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Imagine a policy question bot that sends 20 pages of rules plus a short question every time. Ask the AI where caching would save money, what should stay the same between requests, and what could make the savings disappear.",
+        check: "The message describes the bot, asks which part can be reused and which part changes, asks what would break the saving (for example changing the start of the prompt), and asks for a rough sense of the benefit.",
+        placeholder: "My policy bot sends the same 20 pages of rules plus a short question each time. Where would caching help...",
+        hint: "Ask what is the same every time and what changes. Order matters.",
+      },
+      {
         type: "quiz",
         question: "Which change most likely cuts the cost of a long, repeated system prompt?",
         options: [
@@ -2016,6 +2083,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so a 15-year-old with no maths would understand it and could repeat it.",
+        weak: "Explain embeddings.",
+        weakReply: "Embeddings are vector representations of text in a high-dimensional space.",
+        check: "The improved prompt names the audience and asks for no jargon, an everyday comparison, a small example with a few sentences showing which would end up close together and which far apart, what it is used for, and a short length.",
+        hint: "Say who it is for and ask for an example to picture.",
+      },
       {
         type: "sort",
         title: "Probably close in meaning, or far apart?",
@@ -2097,13 +2172,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Your bot gives half-answers that seem to start in the middle of a policy. Which fix is most likely to help?",
         options: [
+          "Make chunks much smaller, about one sentence each, to be precise",
+          "Split every 500 characters exactly, so all chunks are the same size",
           "Split at headings and paragraph breaks, with a small overlap",
-          "Make every chunk a single word",
-          "Use one chunk for the whole document",
-          "Remove all headings from the documents",
+          "Send the whole policy manual with every question so nothing is cut",
         ],
-        answer: 0,
-        explain: "Respecting structure keeps each idea in one piece, and overlap protects text at the edges.",
+        answer: 2,
+        explain: "Respecting structure keeps each idea in one piece, and overlap protects text at the edges. Fixed-size cuts are what slice policies in half.",
       },
     ],
     recap: [
@@ -2168,6 +2243,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Test the AI's judgement. Give it a question and four made-up search results, one of which sounds relevant but is not, and ask it to rank them and say if none are good enough.",
+        check: "The message includes a question and several short result snippets including a near-miss, asks for a ranking with a reason for each, and asks the AI to say when no result answers the question.",
+        placeholder: "Question: How many days do I have to return a gift? Results: 1) ... 2) ... Rank these and tell me...",
+        hint: "Include a near-miss on purpose, and ask for the reasons behind the order.",
+      },
       {
         type: "sort",
         title: "Which search shines?",
@@ -2321,6 +2403,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI helps you tell which part of the chat-with-your-docs bot failed.",
+        weak: "Why does my docs bot give wrong answers?",
+        weakReply: "Possibly the model made things up. Try writing a better prompt.",
+        check: "The improved prompt gives an example question, the bot's wrong answer and what the document actually says, and asks the AI to separate possible failures (wrong passages found, the right passage missing, or the passage found but ignored) with a quick check for each.",
+        hint: "Show one failing example and ask how to tell where it went wrong.",
+      },
+      {
         type: "sort",
         title: "Retrieval problem, or generation problem?",
         bins: ["Retrieval missed", "Generation slipped"],
@@ -2397,16 +2487,23 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Pick a made-up agent, such as one that finds the cheapest flight. Ask the AI to walk through one turn of its loop and to say when it should stop or give up.",
+        check: "The message names a specific agent, asks to see what happens in a turn (look, decide, act, check), and asks for clear rules about when to stop, hand off or give up.",
+        placeholder: "Walk me through the loop of an agent that finds the cheapest flight, and tell me when it should give up...",
+        hint: "Ask for the loop in order, then ask what ends it.",
+      },
+      {
         type: "quiz",
         question: "An agent calls the same failing tool with the same arguments for the fifth time. What is the best safeguard to have in place?",
         options: [
-          "Nothing, it will probably work next time",
-          "A step limit and a check for repeated identical calls that hands off or stops",
-          "Making the tool output longer",
-          "Removing the system prompt",
+          "A longer system prompt telling the agent never to repeat a mistake",
+          "A step cap and a repeat check that stops the run or hands off to a person",
+          "Automatic retries with a growing delay, which should fix a flaky tool",
+          "Let it keep going, since each retry gives it a new chance to succeed",
         ],
         answer: 1,
-        explain: "A cap and a repeat check stop runaway loops and limit cost.",
+        explain: "A cap and a repeat check stop runaway loops and limit cost. Prompts and retries do not stop an agent that is repeating itself.",
       },
     ],
     recap: [
@@ -2476,13 +2573,13 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which tool design is most likely to be used correctly by a model?",
         options: [
-          "do(action, target, options) with a one-word description",
-          "get_invoice(invoice_id: string) with a description that says when to use it and what it returns",
-          "Five tools called search1 to search5",
-          "A tool that runs any shell command with no limits",
+          "get_invoice(invoice_id) with a description of when to use it and what it returns",
+          "lookup(query: string) that searches invoices, customers and orders with one description",
+          "get_invoice(id) with no description, since the name already says what it does",
+          "run_query(sql: string) so the model can fetch anything it needs from the database",
         ],
-        answer: 1,
-        explain: "Focused, well-described tools with typed inputs are easy to choose and easy to make safe.",
+        answer: 0,
+        explain: "Focused, well-described tools with typed inputs are easy to choose and easy to make safe. Broad or undocumented ones leave the model guessing.",
       },
     ],
     recap: [
@@ -2547,6 +2644,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so the assistant remembers the right things and not the wrong ones.",
+        weak: "Remember everything the user tells you.",
+        weakReply: "Okay. I have saved the user's password, a joke they made, and what they had for lunch last Tuesday.",
+        check: "The improved prompt says what to keep (preferences, goals, decisions), what never to keep (passwords, secrets, small talk, sensitive details), how long to keep it, lets the user see and delete memories, and says to update a memory when new information contradicts it.",
+        hint: "Remembering everything is a risk, not a feature. What is worth keeping?",
+      },
       {
         type: "sort",
         title: "Worth saving to long-term memory?",
@@ -2625,15 +2730,22 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Ask the AI to plan a school fundraiser the way an agent would: the steps, which depend on others, where it should check in with you, and what plan B is if a step fails.",
+        check: "The message asks for ordered steps, asks which steps depend on others, asks for points to check in with a person, and asks for a fallback plan if a step fails.",
+        placeholder: "Plan a school fundraiser as if you were an agent doing it for me. Show the steps, which depend on others...",
+        hint: "Ask where the plan might break and where it should stop and ask you.",
+      },
+      {
         type: "quiz",
         question: "Step 3 of an agent's plan is impossible because the API it needs was removed. What should it do?",
         options: [
-          "Skip it and report that everything succeeded",
-          "Update the plan, explain the change, and ask the user if the goal itself must change",
-          "Repeat step 3 until it works",
-          "Delete the plan and start over without telling anyone",
+          "Quietly swap in a similar API and carry on, since the goal is unchanged",
+          "Skip step 3 and finish the rest, noting the gap in the final summary",
+          "Replan around the problem, say what changed, and ask if the goal must shift",
+          "Retry step 3 a few times in case the removal was temporary, then move on",
         ],
-        answer: 1,
+        answer: 2,
         explain: "Replanning is normal, and the user needs to know when the goal or scope changes.",
       },
     ],
@@ -2699,6 +2811,14 @@ export const EXTRAS_8: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so several agents each have a clear job and do not overwrite each other.",
+        weak: "Use several agents to build my website.",
+        weakReply: "Created five agents. They all edited the same page and overwrote each other's work.",
+        check: "The improved prompt gives each agent a distinct role and what it owns, says how work is handed over, names who reviews and combines the results, and says when a single agent would be enough.",
+        hint: "Who owns what? Who checks the final result?",
+      },
       {
         type: "sort",
         title: "One agent, or several?",

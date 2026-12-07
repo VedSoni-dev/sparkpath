@@ -50,11 +50,11 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "AI gives you a tidy issue tree with five branches. What is the best first check?",
         [
-          "Whether the branches overlap or leave gaps, and whether each one ties to the client's actual decision",
-          "Whether the tree has the same number of branches as last time",
-          "Whether the wording sounds like a consulting deck",
+          "Whether each branch has enough published data behind it to fill a slide in the final deck",
+          "Whether the branches overlap or leave gaps, and whether each ties to the client's decision",
+          "Whether the branches are in the order the client will want to hear them in the readout",
         ],
-        0,
+        1,
         "Structure only helps if it is mutually exclusive, collectively exhaustive and pointed at the decision. Polish proves nothing.",
       ),
       cel("Sharp Framer", 30, "You start from the decision, and use AI to attack your own thinking."),
@@ -95,11 +95,11 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "You ask AI for the 'top 5 competitors and their revenue' without attaching anything. What is the risk?",
         [
-          "It may return names and revenue figures that sound plausible but are outdated or invented, with no source to check",
-          "It will refuse to answer because it has no documents",
-          "It will give correct, current numbers because they are public",
+          "It will give figures that are correct but a year old, so a footnote with the date is the only fix",
+          "It may return plausible names and revenue figures that are outdated or invented, with no source to check",
+          "It will refuse to give figures, since it has no documents and cannot know the competitors",
         ],
-        0,
+        1,
         "Without sources in front of it, a model can produce confident but unfounded figures. Use a research tool with cited sources, or supply the filings yourself.",
       ),
       makeover(
@@ -151,12 +151,12 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "Which slide title follows the one-point rule?",
         [
-          "Q3 results overview",
+          "Q3 margin improved, driven by operational efficiency and cost discipline across plants",
+          "Margin, volume and overtime at our four plants in Q3, with a comparison to Q2",
           "Q3 margin recovered 0.9 points because two plants cut overtime",
-          "Operations and finance updates for the quarter",
         ],
-        1,
-        "The best title is a full sentence with the conclusion and the reason. Topic labels like 'overview' make the reader do the work.",
+        2,
+        "The best title is a full sentence with the conclusion and the reason. Topic labels make the reader do the work, and a vague verb like 'improved' hides the size and the cause.",
       ),
       makeover(
         "Rewrite this prompt so AI helps you build a one-point slide from your findings.",
@@ -229,9 +229,9 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "AI cites 'Industry Outlook 2024, p. 18' for a statistic. You cannot find that report. What does that mean?",
         [
-          "The citation is probably fine, reports are hard to find",
+          "The report probably exists under a slightly different title, so use the statistic and fix the citation later",
           "The citation may be fabricated; do not use the statistic until you find a real source",
-          "The report exists but is paywalled, so the figure is safe",
+          "The statistic is probably real even if the citation is off, so keep it and cite the report generally",
         ],
         1,
         "Models can produce realistic-looking citations for sources that do not exist. If you cannot open it, you cannot rely on it.",
@@ -291,12 +291,12 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "A client's NDA is silent on AI tools. What is the safest approach?",
         [
-          "Assume it is allowed, because it is not forbidden",
+          "Use the firm's approved tools on client data, since silence means the firm's normal policy applies",
+          "Use AI on the non-sensitive parts of the client data only and keep a note of what you used",
           "Ask the engagement manager or legal, and use anonymized or public data in the meantime",
-          "Use a personal AI account so the firm is not involved",
         ],
-        1,
-        "Silence is not permission. Check with your manager or legal, and avoid confidential data until you get an answer. Personal accounts add risk, not safety.",
+        2,
+        "Silence is not permission, and even a firm-approved tool is a third party. Check with your manager or legal, and avoid confidential data until you get an answer.",
       ),
       cel("Trusted Advisor", 35, "You keep client information safe, so clients keep trusting you."),
     ]),
@@ -349,11 +349,11 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "AI says 'onboarding is confusing' is the top theme with 45 of 300 comments. What should you do next?",
         [
-          "Treat it as proven and start redesigning onboarding",
-          "Read a sample of those 45 and a sample of unlabelled ones, and check which users said it",
-          "Ask the AI to rerun it until the number is higher",
+          "Ask the AI for the 45 comments word for word and, if they match the theme, start the redesign",
+          "Treat 15 percent as too small to act on, and wait for the next batch of comments",
+          "Read a sample of the 45 and of the unlabelled ones, and check which users said it",
         ],
-        1,
+        2,
         "Themes are hypotheses. Check the quotes, check who said it (new users, enterprise, churned?), and only then decide.",
       ),
       cel("Signal Spotter", 30, "You turn a feedback pile into themes, then check the themes."),
@@ -385,11 +385,11 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "Which acceptance criterion is testable?",
         [
-          "The page loads quickly and feels responsive",
-          "Given a list of 1,000 invoices, the page renders the first 50 in under 2 seconds on the standard test device",
-          "The experience is delightful for approvers",
+          "The page loads fast enough that approvers do not complain about waiting when they open large lists",
+          "The page shows the first 50 invoices quickly, and approvers can find the one they need easily",
+          "Given 1,000 invoices, the page shows the first 50 in under 2 seconds on the standard test device",
         ],
-        1,
+        2,
         "A testable criterion has a condition, a measurable outcome and a threshold. Vague adjectives cannot be tested.",
       ),
       makeover(
@@ -519,12 +519,12 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "Two features have RICE scores of 2,240 and 2,180. What does that tell you?",
         [
-          "The first one wins, because the score is higher",
-          "They are effectively tied given how rough the inputs are; decide on other factors like strategy and risk",
-          "The scores must be wrong and need recalculating",
+          "The first wins; the gap is small but the scoring method is consistent, so the ranking holds",
+          "They are effectively tied given how rough the inputs are; decide on strategy and risk",
+          "The scores are suspiciously close, so rescore both with more precise inputs before deciding",
         ],
         1,
-        "A 3% gap on guessed inputs is noise. Use scores to find clear leaders and clear losers, and discuss the middle.",
+        "A 3% gap on guessed inputs is noise. Rescoring with equally guessed inputs will not break the tie. Use scores to find clear leaders and clear losers, and discuss the middle.",
       ),
       makeover(
         "Rewrite this prompt so AI helps prioritize honestly, with evidence and uncertainty.",
@@ -571,11 +571,11 @@ export const FIELD_4: Record<string, Lesson[]> = {
       quiz(
         "Which feature most needs a human approving the output before it takes effect?",
         [
-          "A suggested subject line for an internal newsletter",
+          "A suggested reply to a customer asking where their package is, sent automatically",
+          "A summary of an internal meeting sent to attendees, which includes the action items",
           "An AI-generated message that tells a customer their loan application is denied",
-          "A summary of a meeting for the attendees",
         ],
-        1,
+        2,
         "Decisions that affect people's money, health or rights need human review and clear accountability. Low-stakes drafts can move faster.",
       ),
       sort(

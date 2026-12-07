@@ -43,9 +43,9 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "The AI's draft map shows the AP team approving invoices in 1 day, but the team lead says it takes 4. What do you do?",
         [
-          "Trust the AI's number, since it summarised the documents",
+          "Go with the team lead's number of 4 days, since the people doing the work know it best",
           "Check timestamps in the system, because the draft only reflects what the notes said",
-          "Average the two numbers and move on",
+          "Ask the AI to re-read the documents more carefully and see whether it corrects the number",
         ],
         1,
         "A draft map repeats whatever its sources said. Real cycle times come from system timestamps or direct observation, not from memory or a summary.",
@@ -92,11 +92,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "A model forecasts 50 units for an item that sold 5, then 100 for one that sold 98. Its MAPE looks terrible but MAE is small. What is going on?",
         [
+          "The model is overfitting the small items, so retrain it with more history on those products",
+          "MAPE is the stricter measure, so trust it and rebuild the forecast for the low-volume items",
           "Percent error explodes on tiny-volume items, so check MAE or weighted error as well",
-          "The model is broken and should be replaced immediately",
-          "MAE is always the better metric, so ignore MAPE entirely",
         ],
-        0,
+        2,
         "Percent error is distorted when actual sales are tiny. Look at several measures and weight by volume or value instead of trusting one.",
       ),
       cel("Forecast Checker", 35, "You treat a forecast as a range, test it against a baseline, and turn it into a decision."),
@@ -140,12 +140,12 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "The AI says a contract 'has no auto-renewal clause'. What is the strongest next step?",
         [
-          "Accept it, since the AI read the whole document",
+          "Accept it if the AI also summarises the term length correctly, since it clearly read the document",
+          "Ask a second AI tool the same question and accept the answer if both agree there is no clause",
           "Ask for the exact clause text on term and renewal, or search the PDF for 'renew' yourself",
-          "Ask the AI the same question again and see if it agrees",
         ],
-        1,
-        "A claim that something is absent is the hardest to trust. Verify against the source text, and a repeated answer from the same model is not an independent check.",
+        2,
+        "A claim that something is absent is the hardest to trust. Verify against the source text. A repeated answer, or a second model agreeing, is not an independent check.",
       ),
       cel("Contract Reader", 30, "You use AI to read faster and keep people in charge of what gets signed."),
     ]),
@@ -206,11 +206,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "Your new email-to-tracker automation is ready. What is the best way to launch it?",
         [
-          "Switch it on for all shipments and fix problems as people complain",
+          "Switch it on for one carrier's shipments and fix problems as staff report them",
+          "Test it on 20 sample emails, and if it gets them right, switch it on for everything",
           "Run it in shadow mode, compare with what staff actually did, then widen its authority",
-          "Launch it only on weekends when nobody is watching",
         ],
-        1,
+        2,
         "Shadow mode gives you real accuracy numbers with no customer impact. Expand only when the comparison is good.",
       ),
       cel("Handoff Builder", 35, "You wrap AI reading in rules, humans and logs so handoffs stop dropping the ball."),
@@ -311,11 +311,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "The AI's draft mentions 'a short walk to top-rated schools'. You never gave it that. What do you do?",
         [
-          "Keep it, since nearby schools are always a plus",
+          "Keep it but add 'according to publicly available ratings' so the claim is attributed",
+          "Replace it with the actual school names and distances, since specifics are safer than ratings",
           "Remove it unless you can verify the claim and your brokerage says such wording is acceptable",
-          "Replace 'top-rated' with 'great' to soften it",
         ],
-        1,
+        2,
         "Unverified claims should go, and school-quality statements are an area where fair housing and truthfulness rules apply. Ask your broker for guidance.",
       ),
       cel("Honest Lister", 30, "You turn a fact sheet into a listing without adding anything that is not true."),
@@ -360,11 +360,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "Your client asks: 'Is $412,000 the exact value, since the AI calculated it?' How should you respond?",
         [
-          "Yes, since the calculation used real sales",
+          "Say yes, since the figure comes from real recent sales and will be close to what the home sells for",
+          "Tell them it is approximate, but give them $412,000 as the number to use in their offer",
           "Explain that it is a likely range from comps, not an appraisal, and say what could move it",
-          "Round up to $430,000 so the client is happy",
         ],
-        1,
+        2,
         "A CMA is an informed opinion with a range. Be clear about what it is and what could move it, and avoid giving a number to please anyone.",
       ),
       cel("Comp Detective", 35, "You let AI do the arithmetic and keep the judgment about the market for yourself."),
@@ -408,9 +408,9 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "You want an AI to summarise a client's signed purchase agreement. What is the best practice?",
         [
-          "Paste the whole thing, names and all, into any free chatbot",
-          "Use only a tool your brokerage approves for client documents, remove personal identifiers when possible, and keep a professional in the loop",
-          "Skip reading it yourself since the AI will catch everything",
+          "Paste the agreement into a free chatbot, then check the summary against the document line by line afterwards",
+          "Use a brokerage-approved tool, remove personal identifiers where possible, and keep a professional in the loop",
+          "Use any paid AI tool with a privacy promise, remove only the names, and review the summary yourself afterwards",
         ],
         1,
         "Client documents are confidential. Follow the brokerage's approved tools, minimise personal data, and never replace your own review.",
@@ -456,11 +456,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "A client's message contains their loan pre-approval amount and bank statement details. You want help replying. What should you do?",
         [
-          "Paste everything into a public chatbot to save time",
+          "Paste in the message but leave out the bank statement lines, since the client already knows the pre-approval amount",
+          "Describe the message to the AI in your own words, including the amount, and let it draft the reply",
           "Remove or replace the sensitive details and use only an approved tool, or write the reply yourself",
-          "Forward the message to the AI and let it reply directly to the client",
         ],
-        1,
+        2,
         "Financial details are sensitive. Redact them, use approved tools, and review every message before it goes out.",
       ),
       cel("Trusted Voice", 30, "You use AI to draft faster and keep every promise honest."),
@@ -504,9 +504,9 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "An AI tool suggests different home lists for two clients with the same budget and needs, based on their names. What is the right response?",
         [
-          "Accept it; the tool knows each client better",
+          "Ask the tool why it differed, and keep using it if the explanation sounds reasonable and consistent",
           "Treat it as a red flag, use the same criteria for both clients, and report it to your compliance contact",
-          "Show both lists and let the clients choose",
+          "Show both clients the longer list, so neither misses an option, and keep notes on why the lists differed",
         ],
         1,
         "Different treatment based on name or background is a classic steering risk. Use consistent criteria and escalate the tool problem.",
@@ -514,11 +514,11 @@ export const FIELD_9: Record<string, Lesson[]> = {
       quiz(
         "The AI says a home has 2,100 sq ft but your MLS record says 1,840. What do you publish?",
         [
-          "The AI's larger number, since bigger sells",
+          "The smaller MLS figure, 1,840, with 'approximately' added, since the MLS is always correct",
+          "An average of the two, about 1,970 sq ft, marked as approximate so it covers both sources",
           "The verified figure from a reliable source, and note where it came from",
-          "An average of the two",
         ],
-        1,
+        2,
         "Published facts must be verified. Use an authoritative source and fix the draft instead of splitting the difference.",
       ),
       cel("Fair and Accurate", 40, "You describe homes, treat every client the same, and check facts before they go public."),

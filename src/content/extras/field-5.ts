@@ -51,6 +51,14 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this question so you get a safer, checkable answer to a legal issue.",
+        weak: "What cases say a landlord can keep a deposit for normal wear and tear?",
+        weakReply: "In Harrison v. Calloway Properties (2011), the court held that landlords may keep a deposit for normal wear and tear.",
+        check: "The improved prompt gives the jurisdiction and basic facts, asks for the general rule and the issues to research rather than case citations, says to mark anything it is unsure of, and asks what to look up in the statute or other primary sources and what a lawyer must confirm.",
+        hint: "Which parts of an answer could you check in a statute, and which would you have to take on trust?",
+      },
+      {
         type: "sort",
         title: "AI first pass, or lawyer decision?",
         bins: ["AI first pass is reasonable", "Lawyer decides"],
@@ -67,12 +75,12 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Why do fake legal citations look so convincing?",
         options: [
-          "The AI deliberately lies to lawyers",
-          "Language models generate plausible text, and case names, courts and quotes are easy to make plausible",
-          "Courts publish fake cases to test lawyers",
+          "Legal databases feed the AI their own citation formats, so its output always matches real ones",
+          "Models produce likely-looking text, and case names and quotes are easy to make look real",
+          "The AI copies real citations but gets the year or court wrong, so only the details are fake",
         ],
         answer: 1,
-        explain: "Models predict likely-looking text. They are not checking a database, so realistic but nonexistent citations can appear.",
+        explain: "Models predict likely-looking text. They are not checking a database, so realistic but nonexistent citations can appear, including whole invented cases and not just wrong details.",
       },
     ],
     recap: [
@@ -141,12 +149,12 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Two different AI tools both suggest the same case. What does that prove?",
         options: [
-          "That the case is real, since two tools agree",
+          "That it is probably real, though both tools may describe what it held incorrectly",
           "Nothing about whether it exists; you still have to find and read the opinion",
-          "That the case is good law",
+          "That it exists, but it needs a citator check to confirm it is still good law",
         ],
         answer: 1,
-        explain: "Models can share the same mistakes. Existence and meaning are checked in the source, not by agreement.",
+        explain: "Models can share the same mistakes. Existence and meaning are checked by finding and reading the opinion itself, and only then does a citator check on good law make sense.",
       },
       {
         type: "sort",
@@ -228,12 +236,13 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Why ask the AI to quote the clause text next to each finding?",
         options: [
-          "It makes the answer longer",
+          "It forces the AI to read the whole contract instead of skimming the first pages",
+          "Quoted clauses are what the other side's lawyers expect to see in any redline",
           "A human can verify each finding quickly against the exact words",
-          "Quotes make the AI more accurate in general",
+          "It makes the AI's analysis more accurate, since it must justify each point",
         ],
-        answer: 1,
-        explain: "Quoted text turns an unverifiable claim into one you can check in seconds.",
+        answer: 2,
+        explain: "Quoted text turns an unverifiable claim into one you can check in seconds. It does not guarantee the AI read everything or reasoned well.",
       },
       {
         type: "sort",
@@ -311,15 +320,23 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "A lawyer wants an approved AI tool to tidy a messy intake note about a client's workplace dispute. Write the message you would send, using made-up placeholders instead of real names, and say exactly what you want done.",
+        check: "The message replaces identifying details with placeholders (such as Client A or Employer), includes only the facts the task needs, states one narrow job (for example turn the note into a dated timeline), and says the output will be reviewed by the lawyer.",
+        placeholder: "Here is an intake note about [Client A] and [Employer]. Please turn it into ...",
+        hint: "Share the minimum the task needs, and nothing that points to a real person.",
+      },
+      {
         type: "quiz",
         question: "A lawyer wants to use an AI tool with client documents. What is the best first step?",
         options: [
-          "Try it on one document to see if it works",
-          "Check the firm's policy and the tool's terms about storage, access and training, and get it approved",
-          "Ask the tool whether it is confidential",
+          "Use the tool on a few client documents with names removed and watch what comes back",
+          "Read the tool's marketing page for a promise that client data stays private, then proceed",
+          "Check the firm's policy and the tool's terms on storage and training, and get approval",
+          "Ask the tool's vendor by chat whether client documents are kept confidential, then proceed",
         ],
-        answer: 1,
-        explain: "Approval and terms come before use. The tool's own assurances are not a substitute for a contract and policy.",
+        answer: 2,
+        explain: "Approval and terms come before use. A marketing promise, a chat answer or a trial with redacted files is not a substitute for a contract and policy.",
       },
       {
         type: "sort",
@@ -484,15 +501,23 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "A hospital uses three AI tools: a visiting-hours reminder, a scan flagger and a drug-dose suggester. Ask the AI to rank them by harm if wrong and say where a clinician must stay in the loop.",
+        check: "The message names all three tools, asks for a ranking by what happens to a patient if each is wrong, asks where a clinician must review or sign off, and asks for the reasoning behind each rank rather than just labels.",
+        placeholder: "Our hospital uses three AI tools: a visiting-hours reminder, ...",
+        hint: "Ask what happens to a patient if each one gets it wrong.",
+      },
+      {
         type: "quiz",
         question: "Which AI use in a hospital has the highest stakes if it is wrong?",
         options: [
-          "Drafting a newsletter about visiting hours",
+          "A tool drafting the discharge letter that a nurse reads before it is sent",
+          "A tool transcribing a doctor's dictated notes for later review by that doctor",
           "A tool suggesting which patient needs urgent attention",
-          "Summarizing a meeting agenda",
+          "A tool predicting how many beds will be needed on the ward next week",
         ],
-        answer: 1,
-        explain: "A wrong triage suggestion can affect a patient's care. Newsletters and agendas are low-stakes and easily corrected.",
+        answer: 2,
+        explain: "A wrong triage suggestion can affect a patient's care straight away. The others sit behind a human check or only affect planning.",
       },
       {
         type: "sort",
@@ -657,15 +682,24 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this request so the AI helps you judge a study instead of repeating its claim.",
+        weak: "Summarize this study: Supplement X reduces tiredness.",
+        weakReply: "The study found Supplement X reduces tiredness, so it is an effective way for adults to fight fatigue.",
+        check: "The improved prompt asks for the study design (such as randomised or controlled), who was studied and how many, what was measured and how, the size of the effect, the limitations, and whether it shows cause or only association; it also asks the AI to quote the abstract and say what is not stated.",
+        hint: "What would you need to know about the people and the measure before believing 'reduces tiredness'?",
+      },
+      {
         type: "quiz",
         question: "A small study measured a blood marker, not how patients felt or lived. Why be careful?",
         options: [
-          "A blood marker is always more reliable than patient outcomes",
+          "Blood markers are measured with more error than outcomes patients report themselves",
+          "Small studies cannot show any effect, so the result should be ignored completely",
           "A change in a marker does not necessarily mean a better outcome for patients",
-          "Small studies are always right",
+          "Markers only count once the study has been repeated by at least three other labs",
         ],
-        answer: 1,
-        explain: "Markers can move without helping patients. Patient-relevant outcomes matter for decisions.",
+        answer: 2,
+        explain: "Markers can move without helping patients. Patient-relevant outcomes matter for decisions. A small study is weak evidence, but not worthless.",
       },
       {
         type: "sort",
@@ -743,15 +777,22 @@ export const EXTRAS_FIELD_5: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "A hospital's sepsis alert tool is 95% accurate overall. Ask the AI to help you plan a check on whether it works equally well for different patient groups, and how nurses should handle its alerts.",
+        check: "The message asks to compare performance by patient group (such as age, sex, ethnicity or language) rather than only overall accuracy, covers both missed cases and false alarms, asks for local testing before use, and asks how a clinician stays accountable and avoids over-trusting or ignoring alerts.",
+        placeholder: "Our hospital is considering a sepsis alert tool that is 95% accurate overall. Help me plan ...",
+        hint: "A good average can hide a group the tool fails. How would you find that group?",
+      },
+      {
         type: "quiz",
         question: "A hospital wants to use a tool built elsewhere. What should it do first?",
         options: [
-          "Switch it on everywhere, because it worked in another place",
-          "Test how it performs on its own patients, including different groups, with clinicians overseeing",
-          "Ask staff not to report problems so they are not distracted",
+          "Roll it out on one ward first and rely on the vendor's published accuracy figures",
+          "Test it on its own patients, including different groups, with clinicians watching",
+          "Check that the vendor's validation study was large and published in a good journal",
         ],
         answer: 1,
-        explain: "Performance can differ in a new population. Local testing and oversight catch problems early.",
+        explain: "Performance can differ in a new population. Vendor figures and a published study describe other patients, so local testing with oversight is what catches problems early.",
       },
       {
         type: "sort",

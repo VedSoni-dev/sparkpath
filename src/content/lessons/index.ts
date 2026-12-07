@@ -44,7 +44,23 @@ for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, 
  * Builds a full lesson the way a school lesson runs: goals, teach, two worked examples, the lesson's activities,
  * one more worked example in a new setting, a check for understanding, then a summary.
  */
+/** Puts each quiz's right answer at a position picked from its question text, so answers spread evenly and never follow a pattern. */
+function placeAnswer(s: Step): Step {
+  if (s.type !== "quiz") return s;
+  let h = 0;
+  for (const ch of s.question) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const target = h % s.options.length;
+  const right = s.options[s.answer];
+  const others = s.options.filter((_, i) => i !== s.answer);
+  return { ...s, options: [...others.slice(0, target), right, ...others.slice(target)], answer: target };
+}
+
 export function withExtra(lesson: Lesson, x: LessonExtra | undefined, deep: DeepCard[] = []): Lesson {
+  const out = merge(lesson, x, deep);
+  return { ...out, steps: out.steps.map(placeAnswer) };
+}
+
+function merge(lesson: Lesson, x: LessonExtra | undefined, deep: DeepCard[]): Lesson {
   const body = lesson.steps.filter((s) => s.type !== "celebrate");
   const end = lesson.steps.filter((s) => s.type === "celebrate");
   const firstCard = body.findIndex((s) => s.type === "card");

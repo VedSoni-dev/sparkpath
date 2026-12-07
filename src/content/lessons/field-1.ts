@@ -50,9 +50,9 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "An associate asks an AI tool: 'What was Acme's Q3 revenue?' with no document attached, and pastes the answer into a slide. What is the main problem?",
         [
-          "The model may produce a plausible number with no source; the figure must come from the filing or data feed",
-          "AI tools cannot handle numbers above one million",
-          "The slide font will not match the template",
+          "It may be a plausible but invented number with no source; check the filing or data feed",
+          "The figure is probably just stale, so adding an 'as of' date to the slide fixes the problem",
+          "The slide should say the figure came from AI so readers can discount it if they want",
         ],
         0,
         "Without an attached source, a model can generate a confident but invented figure. Cite the filing page or data feed for every number.",
@@ -106,12 +106,12 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "An AI summary of a 10-Q says 'no material legal risk'. What should you do before relying on it?",
         [
-          "Trust it, since summaries are written by a careful model",
+          "Trust it, since the same tool summarised the revenue and margin sections correctly",
           "Open the legal proceedings and contingencies notes and read the actual language",
-          "Ask the AI again until it gives the same answer twice",
+          "Ask a second AI tool to summarise it and go with the answer if the two agree",
         ],
         1,
-        "Repeating the question does not verify anything. Contingency language is often hedged and nuanced, so read the source note.",
+        "Two summaries agreeing is not a check on the filing. Contingency language is often hedged and nuanced, so read the source note.",
       ),
       cel("Filing Reader", 35, "You use AI to find the passage, then read it yourself."),
     ]),
@@ -128,11 +128,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "An AI writes `=SUMIFS(Rev, Region, A2)` for a regional total. Which test comes first?",
         [
-          "Check that it compiles, then move on",
-          "Compute one region by hand from the raw data and compare, then check that the regional totals sum to the grand total",
-          "Ask the AI whether the formula is correct",
+          "Ask the AI to explain the formula line by line and confirm each part does what it says",
+          "Check that it returns a number rather than an error, then compare one region with last month's report",
+          "Work out one region by hand from the raw data, then check the regions add up to the grand total",
         ],
-        1,
+        2,
         "A hand-computed case plus a totals reconciliation catches wrong ranges, missing categories and double counting. The AI's own opinion is not a test.",
       ),
       sort(
@@ -197,11 +197,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "A fraud model's alert queue has grown so large that investigators clear alerts in seconds. What is the likely fix to consider?",
         [
-          "Remove the human review step to speed things up",
-          "Review thresholds and rules with the model owner and validation team to reduce false positives while tracking missed fraud",
-          "Ask a chatbot to approve alerts in bulk",
+          "Raise the threshold until the queue is small enough to clear, and review the misses next year",
+          "Hire more investigators until the queue clears, and leave the model and its rules as they are",
+          "Review thresholds and rules with the model owner and validation team, tracking both false positives and misses",
         ],
-        1,
+        2,
         "Tuning is done under model governance, with measured effects on both false positives and misses. Rubber-stamping alerts defeats the control.",
       ),
       compare(
@@ -302,9 +302,9 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "A bank reconciliation shows the bank balance $1,240 lower than the book balance. A script suggests the difference is a single outstanding check of $1,240. What do you do?",
         [
-          "Book an adjusting entry for $1,240 immediately",
-          "Confirm the check is on the outstanding list, verify it clears after period end, then document the reconciling item",
-          "Delete the difference as immaterial",
+          "Book an adjusting entry for $1,240 so the two balances agree, then move on to the next account",
+          "Confirm the check is on the outstanding list, verify it clears after period end, then document it",
+          "Ask the bank to correct its statement by $1,240 so that it matches the books before close",
         ],
         1,
         "An outstanding check is a timing difference, not an error to book. Verify it and document it; do not plug the gap.",
@@ -372,11 +372,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "A matching tool proposes pairing a $2,500 receipt with a $2,500 invoice from a different customer because the amounts are equal. What is the best control?",
         [
-          "Accept it; equal amounts are enough",
+          "Accept it when the dates are within a week of each other, since equal amounts and close dates rarely coincide",
+          "Accept it only above $1,000, since larger equal amounts are less likely to be a coincidence",
           "Require a second matching field such as reference or customer, and send amount-only matches to review",
-          "Round all amounts to the nearest hundred first",
         ],
-        1,
+        2,
         "Amount alone is weak evidence. Requiring a second identifier and a review step prevents false matches that mis-state receivables.",
       ),
       makeover(
@@ -401,11 +401,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "Revenue is $20K over budget. Units sold were 5% below plan, but average price rose. Which statement best describes the variance?",
         [
+          "A volume-driven favourable variance partly offset by an unfavourable price variance",
           "A price-driven favourable variance partly offset by an unfavourable volume variance",
-          "A purely volume-driven favourable variance",
-          "Not explainable without a chatbot",
+          "A favourable variance that cannot be explained without the unit-level sales data",
         ],
-        0,
+        1,
         "Price-volume analysis separates the effects: fewer units hurt, higher price more than compensated. The split is arithmetic you can check.",
       ),
       compare(
@@ -470,11 +470,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "An AI tool flags 40 journal entries as unusual. What is the right use of that list?",
         [
-          "Treat each as an error and reverse them",
-          "Use it to prioritise which entries to inspect and obtain support for, then conclude based on evidence",
-          "Ignore it because AI is not reliable",
+          "Sample five from the list, and if those five check out, clear the remaining entries on that basis",
+          "Reverse any entry the tool flags with high confidence, and ask for support only on the borderline ones",
+          "Use it to prioritise which entries to inspect and get support for, then conclude on the evidence",
         ],
-        1,
+        2,
         "A flag is a lead. You examine the support and decide. Reversing without evidence is as wrong as ignoring the signal.",
       ),
       compare(
@@ -526,11 +526,11 @@ export const FIELD_1: Record<string, Lesson[]> = {
       quiz(
         "An AI memo cites 'paragraph 606-10-25-19' for a specific treatment. What should you do?",
         [
-          "Quote it in the client memo since it looks precise",
+          "Ask the AI to quote the paragraph's text, and use the memo if the quote reads sensibly",
+          "Check that the number format matches how ASC paragraphs are written, and keep it if it does",
           "Look up the paragraph in the actual codification and check that it says what the memo claims",
-          "Ask the AI to confirm the citation",
         ],
-        1,
+        2,
         "Models can produce authentic-looking but wrong references. Verify any citation in the standard itself.",
       ),
       compare(

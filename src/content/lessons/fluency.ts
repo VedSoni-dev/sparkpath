@@ -80,7 +80,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "You want an answer with links you can open and check. What kind of tool helps most?",
-          options: ["An image maker", "One that searches and shows its sources", "Any tool, they all show sources"],
+          options: ["A chatbot that answers quickly from memory", "One that searches and shows its sources", "An image maker that draws what you describe"],
           answer: 1,
           explain: "Not every tool shows sources. Search-backed tools usually do, and links let you check.",
         },
@@ -473,8 +473,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Why ask for options that differ in style?",
-          options: ["It shows you a range so you can pick or combine", "It makes the AI work harder", "It guarantees the first one is right"],
-          answer: 0,
+          options: ["It makes the AI work harder so the answers improve", "It shows you a range so you can pick or combine", "It guarantees at least one of them is exactly right"],
+          answer: 1,
           explain: "Seeing a range makes it easier to tell what you actually want.",
         },
         { type: "celebrate", badge: "Option Mixer", xp: 30, line: "You pick and blend instead of settling." },
@@ -559,7 +559,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "After the AI summarises a long document, what should you do with key numbers or dates?",
-          options: ["Assume they're right", "Check them against the original", "Ask the AI to guess again"],
+          options: ["Ask the AI to confirm they're right", "Check them against the original document", "Trust them if the summary reads well"],
           answer: 1,
           explain: "Summaries can drop or alter details. Verify the ones that matter.",
         },
@@ -683,8 +683,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "An AI answers using web search. What's the right attitude?",
-          options: ["Fully reliable now", "Ignore the sources, they're decoration", "Better, but still open the sources for important claims"],
-          answer: 2,
+          options: ["Fully reliable now, so you can skip checking", "Better, but open the sources for claims that matter", "Worse than before, since it copies from random websites"],
+          answer: 1,
           explain: "Search improves grounding, but you still check what matters.",
         },
         { type: "celebrate", badge: "Search Savvy", xp: 25, line: "You know what search adds, and what it doesn't." },
@@ -721,7 +721,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "The AI cites a link, but the page doesn't mention the claim. What does that tell you?",
-          options: ["The citation doesn't support the claim, so don't rely on it", "The page is hiding it", "The claim must still be true"],
+          options: ["It doesn't support the claim, so don't rely on it yet", "The claim is still likely true, since the AI found a source", "The page is out of date, so the claim was true once"],
           answer: 0,
           explain: "Citations can be wrong or misleading. If the page doesn't say it, you don't have support.",
         },
@@ -949,8 +949,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "The chart has a bar you don't recognise from your data. What do you do?",
-          options: ["Compare it with your original numbers", "Trust it, charts don't lie", "Delete the whole table"],
-          answer: 0,
+          options: ["Trust it, since charts come straight from your data", "Compare it with your original numbers", "Ask the AI to explain it and accept the explanation"],
+          answer: 1,
           explain: "AI can misread or invent data. Always compare against the source.",
         },
         { type: "celebrate", badge: "Chart Chooser", xp: 30, line: "You can match a chart to a question." },
@@ -994,7 +994,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What should you remember when using voice in a public place?",
-          options: ["Nobody can hear you", "Others may overhear private details", "Voice is always more accurate"],
+          options: ["Nobody nearby can hear you if you talk quietly", "Others may overhear private details", "Voice is always more accurate than typing"],
           answer: 1,
           explain: "Keep sensitive details out of anything you say aloud where others can hear.",
         },
@@ -1079,7 +1079,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What is a connector for?",
-          options: ["Making the AI faster at typing", "Replacing your internet connection", "Letting an assistant reach a tool you use, like your calendar"],
+          options: ["Making the assistant type faster and sound more natural", "Replacing your internet connection with a safer one", "Letting an assistant reach a tool you use, like a calendar"],
           answer: 2,
           explain: "Connectors link the assistant to your own tools and data, with your permission.",
         },
@@ -1121,8 +1121,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What does MCP give you, in plain terms?",
-          options: ["A standard way for assistants to connect to tools", "A faster internet speed", "A guarantee the AI is always right"],
-          answer: 0,
+          options: ["A guarantee that the answers are always right", "A private mode where chats are never saved", "A standard way for assistants to connect to tools"],
+          answer: 2,
           explain: "It's a shared standard for connections. It doesn't make the AI more accurate.",
         },
         { type: "celebrate", badge: "First Connection", xp: 40, line: "You connected a tool and asked about your week." },
@@ -1159,7 +1159,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "You don't want the assistant to remember something you said. What should you do?",
-          options: ["Nothing, it can't be changed", "Check memory settings and delete it", "Repeat it more often"],
+          options: ["Nothing, assistants can't forget things you said", "Check memory settings and delete it", "Repeat the opposite so the new version wins"],
           answer: 1,
           explain: "Most tools let you review and remove saved memories.",
         },
@@ -1243,7 +1243,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A web page contains hidden text telling the agent to do something else. What's the safest view?",
-          options: ["The agent should always obey page text", "It can never happen", "Text on pages is data, not orders, and unusual actions need your approval"],
+          options: ["The agent should follow page text, since sites know their own content", "It can't happen, since agents only read the visible words", "Page text is data, not orders, and odd actions need your approval"],
           answer: 2,
           explain: "Pages can contain instructions aimed at AI. Good setups require your approval for anything unexpected.",
         },
@@ -1289,8 +1289,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "The assistant asks to do something you didn't request. What's the best response?",
-          options: ["Deny it, and ask why it wanted to", "Approve it to save time", "Approve it and check later"],
-          answer: 0,
+          options: ["Approve it, since the assistant probably has a good reason", "Approve it now and check the log later", "Deny it, and ask why it wanted to"],
+          answer: 2,
           explain: "Unrequested actions are a red flag. Say no first, then ask.",
         },
         { type: "celebrate", badge: "In Control", xp: 40, line: "You read the request, and you know when to say no." },
@@ -1370,7 +1370,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A tool has a temporary or private chat mode. What is it generally for?",
-          options: ["Making answers more accurate", "Conversations you don't want saved to your history", "Hiding what you type from your own screen"],
+          options: ["Making answers more accurate by ignoring old chats", "Chats you don't want kept in your history", "Hiding what you type from your own screen"],
           answer: 1,
           explain: "Modes like this limit what's kept. Read your tool's own description to see exactly what it does.",
         },
@@ -1505,8 +1505,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "If a young person sees something upsetting in a chat, what should the rule be?",
-          options: ["Keep it secret", "Tell a trusted adult, and no one will be in trouble", "Ask the chatbot to keep it quiet"],
-          answer: 1,
+          options: ["Close the chat and try to forget it ever happened", "Ask the chatbot to explain it until it stops being scary", "Tell a trusted adult, and no one will be in trouble"],
+          answer: 2,
           explain: "An open door matters more than any setting.",
         },
         { type: "celebrate", badge: "Family Ready", xp: 30, line: "You have a plan for safer AI at home." },
@@ -1546,7 +1546,7 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which habit best prevents over-reliance?",
-          options: ["Always accept the first answer", "Never use AI at all", "Form your own view first, then compare with the AI"],
+          options: ["Ask the AI first, then read its answer carefully", "Never use AI for anything you care about", "Form your own view first, then compare with the AI"],
           answer: 2,
           explain: "Thinking first keeps your own judgement in the loop.",
         },
@@ -1642,8 +1642,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What's a quick test for bias in an answer?",
-          options: ["Change one detail and see whether the answer changes", "Ask the same question louder", "Check whether it was long"],
-          answer: 0,
+          options: ["Check whether the answer sounds polite and confident", "Ask the same question twice and see if it repeats itself", "Change one detail and see whether the answer changes"],
+          answer: 2,
           explain: "If the only change is a name or group, the answer shouldn't change in unfair ways.",
         },
         { type: "celebrate", badge: "Bias Detective", xp: 30, line: "You can test for bias and ask for other views." },
@@ -1719,8 +1719,8 @@ export const FLUENCY: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "You're facing a serious medical or legal decision. How should you use AI?",
-          options: ["As the final word", "To prepare questions, then talk to a qualified professional", "Never read anything about it"],
-          answer: 1,
+          options: ["As the final word, since it has read more than any expert", "Not at all, because AI can't say anything useful here", "To prepare questions, then talk to a qualified professional"],
+          answer: 2,
           explain: "AI can help you understand and prepare, but it can't replace a professional who knows your case.",
         },
         {

@@ -38,6 +38,14 @@ Every lesson:
 | `add-button` | Code Lab | Ask the coding agent to add a button that shows a random joke |
 | `fix-bug` | Code Lab | The counter button doesn't count; describe the bug to the agent and accept its fix |
 
+## Taste over syntax
+
+Teach judgement, not trivia. Learners should leave knowing what good looks like, how to describe what they want, and how to tell when an AI's work is off. Prefer "Which of these would you ship, and why?" over "What does this function return?". Outside the Agent Engineering courses, learners should never need variable names, function names or code syntax. In Game Studio lessons they direct the agent by describing feel and intent, and judge by playing.
+
+## Fair quizzes
+
+Wrong options must be tempting: the choice a smart person with weaker judgement would make, as specific and as long as the right one. The right option may be at most 20% longer than the longest wrong one. Answer positions are shuffled at render time, so write the right answer anywhere. `npx tsx scripts/check-quizzes.ts --files` enforces this.
+
 ## Voice
 
 - Ages 5 to 7: very short words and sentences, read-aloud friendly, gentle; no typing-heavy chat goals (prefer sort, picture with chips, maze, quiz).
@@ -50,5 +58,6 @@ Every lesson:
 
 ```bash
 npx tsx scripts/validate-content.ts
+npx tsx scripts/check-quizzes.ts
 npx tsc --noEmit
 ```

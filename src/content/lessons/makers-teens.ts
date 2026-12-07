@@ -47,9 +47,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Which prompt gives a bot the clearest personality?",
           [
-            "You are a bot.",
-            "You are Nova, a calm space guide who explains planets with fun comparisons.",
-            "Answer questions.",
+            "You are a helpful bot. Answer every question well.",
+            "You are Nova, a calm space guide who explains planets.",
+            "You are the best bot ever. Be awesome and always funny.",
           ],
           1,
           "A name, a style and a job make the bot predictable and fun to talk to.",
@@ -335,9 +335,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Which bug report helps the most?",
           [
-            "The game is bad",
-            "When I press space the frog doesn't jump. I expected it to jump up.",
-            "Fix it",
+            "The jump is bad and the game feels wrong, please fix it",
+            "I press space and the frog does not jump. It should jump.",
+            "Please fix the game right now, it is really not working at all.",
           ],
           1,
           "Saying what you did, what you expected and what happened gives the agent a clear target.",
@@ -464,9 +464,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Why use a repeat block?",
           [
-            "It makes the plan shorter and tidier",
-            "It makes the robot slower",
-            "It deletes the maze",
+            "It shortens the plan so it is easier to read",
+            "It makes the robot move faster on the grid",
+            "It lets the robot skip the walls in the maze",
           ],
           0,
           "Repeating a step is shorter than writing it out again and again.",
@@ -535,11 +535,11 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "An agent asks to delete your homework folder. What do you do?",
           [
+            "Say yes if the agent promises it is safe to do",
+            "Say yes, the agent probably knows best",
             "Say no unless you are sure it is what you want",
-            "Always say yes",
-            "Close your eyes and click",
           ],
-          0,
+          2,
           "You decide. When in doubt, say no and ask a trusted adult.",
         ),
         { type: "maze", level: 5 },
@@ -571,11 +571,11 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Why plan your panels before making pictures?",
           [
+            "So you can finish the comic in one single try",
             "So the story has a clear beginning, middle and end",
-            "Because planning is required by law",
-            "So you can skip drawing",
+            "So every picture can look exactly the same as the last one",
           ],
-          0,
+          1,
           "A plan keeps the story clear, and each picture request gets simpler.",
         ),
         {
@@ -678,11 +678,11 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "What should go on your finished comic?",
           [
+            "Your full address so friends can find you",
+            "Only the pictures, with nothing written on them",
             "A title and a note that AI helped make it",
-            "A stranger's name",
-            "Nothing at all",
           ],
-          0,
+          2,
           "A title is fun, and saying AI helped is honest.",
         ),
         done("Comic Maker", 30, "Your comic is ready to share."),
@@ -718,9 +718,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Which description will give the best beat?",
           [
-            "Music please",
-            "A slow, calm beat with soft piano, for a rainy afternoon",
-            "Loud",
+            "Make me a really good beat that sounds great",
+            "A slow, calm beat with soft piano for a rainy day",
+            "A beat. Make it really nice and make it very long please.",
           ],
           1,
           "Mood, speed and instruments give the tool something to work with.",
@@ -787,9 +787,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "A friend wants to clone another kid's voice as a joke. What should you do?",
           [
-            "Do it quickly before anyone notices",
-            "Say no and talk to a trusted adult if it feels wrong",
-            "Post it online",
+            "Do it as a joke, since it is only a voice",
+            "Say no, and talk to a trusted adult if unsure",
+            "Do it only if the friend promises not to tell",
           ],
           1,
           "Tricks with someone's voice can hurt them. A trusted adult can help.",
@@ -868,8 +868,8 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
           "Why change only one thing in a test?",
           [
             "So you know what caused any difference",
-            "To make it harder",
-            "To confuse the bot",
+            "So the test takes much longer to finish",
+            "So the bot has less to read each time",
           ],
           0,
           "Changing one thing at a time shows which change made the difference.",
@@ -1097,11 +1097,11 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "What is the best first version of an app?",
           [
+            "A big version with every feature you can think of",
+            "A version that looks perfect but does nothing yet",
             "The smallest version that does one useful thing",
-            "Every feature at once",
-            "Just a logo",
           ],
-          0,
+          2,
           "A small working version is easier to test and improve.",
         ),
         done("Planner", 25, "You turned an idea into a plan."),
@@ -1126,9 +1126,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "A coding agent proposes changes. What should you do?",
           [
-            "Read the changes and accept only what you understand and want",
-            "Accept everything right away",
-            "Reject everything automatically",
+            "Read the changes and accept what you understand",
+            "Accept it all quickly so the app gets done sooner",
+            "Reject all of it, since computers make mistakes",
           ],
           0,
           "Reviewing the change is how you stay in control of your code.",
@@ -1284,9 +1284,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Someone threatens to share a fake or private image of you unless you pay. What is the best move?",
           [
-            "Pay quickly to make it stop",
-            "Do not pay or reply, save the messages, and tell a trusted adult",
-            "Handle it alone and say nothing",
+            "Pay a small amount once so they will delete it",
+            "Do not pay, save the messages, and tell a trusted adult",
+            "Delete the messages and try to handle it quietly by yourself",
           ],
           1,
           "Paying often leads to more demands. A trusted adult can help you report it. It is not your fault.",
@@ -1327,9 +1327,9 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         quiz(
           "Why should you be careful sharing private things with a companion bot?",
           [
-            "It may not keep things private and it can't truly care for you",
-            "Bots only ever tell the truth",
-            "It is against the law",
+            "It may not keep things private and can't truly care",
+            "It might say something rude if you talk too long",
+            "Sharing too much makes the bot slower and worse over time",
           ],
           0,
           "Check the privacy settings, and keep personal details to yourself. Real support comes from people.",

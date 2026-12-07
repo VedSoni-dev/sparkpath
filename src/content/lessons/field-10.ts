@@ -50,11 +50,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "After cleaning, your agent reports it 'dropped 212 rows with missing values' from a 1,500-row regional table. What do you do first?",
         [
+          "Accept it, since 212 of 1,500 rows is about 14 percent and the remaining sample is still large",
+          "Fill the gaps with the column average so no rows are lost and the sample stays representative",
           "Check which regions and years those rows belonged to, in case the missingness is not random",
-          "Accept it, since 212 is under 15% of the data",
-          "Fill the gaps with the column average so no rows are lost",
         ],
-        0,
+        2,
         "Missing data is often systematic, for example small regions or early years. Dropping or filling silently can bias results, so first look at what disappeared.",
       ),
       cel("Data Detective", 30, "You treat every source and every dropped row as something to verify."),
@@ -98,11 +98,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "The agent's output says: 'Higher minimum wages cause a 4% fall in hours worked.' The script is a simple regression of hours on minimum wage. What is the best response?",
         [
-          "Keep the sentence, since a regression result is evidence",
+          "Keep the sentence but add the standard error, since a precise estimate supports the causal reading",
+          "Keep it, since a regression that controls for year and state is enough to support a causal claim",
           "Rewrite as 'is associated with' and check whether the design supports a causal claim at all",
-          "Delete the number, because regressions cannot say anything",
         ],
-        1,
+        2,
         "A regression coefficient is an association. Causal language needs a design (variation that is as-good-as-random, a credible comparison) not just a model fit.",
       ),
       sort(
@@ -146,12 +146,12 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "An AI tells you 'a well-known 2016 study by Hartley and Moore found that automation cuts wages by 12%.' You cannot find it. What now?",
         [
-          "Cite it anyway, since the AI sounded certain and the claim is plausible",
+          "Cite it with 'as reported by an AI tool', so readers know the source and can judge the claim",
           "Treat the reference as unverified, search the databases yourself, and drop it if you cannot find the paper",
-          "Change the author names slightly until a search returns something",
+          "Ask the AI for the journal and page numbers, and cite it if it supplies a complete reference",
         ],
         1,
-        "Fabricated or garbled citations are a known failure. Only cite what you have found and read, and never reverse-engineer a source to fit a claim.",
+        "Fabricated or garbled citations are a known failure, and a complete-looking reference from the same model is not a check. Only cite what you have found and read, and never reverse-engineer a source to fit a claim.",
       ),
       sort(
         "Is it better to ask the AI, or to check the paper itself?",
@@ -220,11 +220,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "Your draft memo contains the line 'Studies show congestion charges cut traffic by 30%.' The AI added it. What should you do?",
         [
-          "Keep it, since it sounds like a typical result",
-          "Remove it or replace it with a figure from a source you have opened, citing the place, year and measure",
-          "Reword it to 'around a third' so it looks less precise",
+          "Keep it and add 'according to some studies', since the figure is in the typical range for such charges",
+          "Reword it to 'around a third' and move on, since a rounded figure is easier to defend than a precise one",
+          "Remove it, or replace it with a figure from a source you have opened and cite place, year and measure",
         ],
-        1,
+        2,
         "Numbers the AI supplies on its own may be invented or from a different context. Every figure in a memo must trace to a source you have checked.",
       ),
       cel("Memo Writer", 30, "You let AI polish the prose while the evidence and the choices stay yours."),
@@ -279,11 +279,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "You review an AI draft that says 'the policy will reduce poverty by 5 points.' The analysis was a simulation with fixed behavior and no uncertainty analysis. Best fix?",
         [
-          "Leave it, since simulations are precise",
+          "Keep '5 points' but add 'approximately' and a footnote saying the result comes from a simulation",
+          "Replace '5 points' with 'a substantial reduction' so the claim does not look more exact than the model",
           "Reword to 'in a simulation holding behavior fixed, poverty falls by about 5 points' and add a sensitivity range",
-          "Replace '5 points' with 'a lot'",
         ],
-        1,
+        2,
         "State the assumptions inside the claim and show how much the result moves when they change. Vague words are not more honest than a number with its conditions.",
       ),
       cel("Honest Estimator", 40, "You report the number, the range and the assumptions together."),
@@ -337,11 +337,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "You ask an AI to roleplay 10 'potential customers' and 9 say they love your product. What does that tell you?",
         [
-          "Strong demand, since 9 out of 10 is a high rate",
+          "Moderate demand, since AI personas are built from real patterns, but treat 9 of 10 as optimistic",
+          "A good signal on messaging, since agreeable answers show the pitch is clear, even if demand is unproven",
           "Almost nothing about the market, since the AI is generating agreeable text, not real behavior",
-          "That you should raise the price",
         ],
-        1,
+        2,
         "Simulated customers reflect the model's patterns, not your market. Use them to practice questions, then go test with real people.",
       ),
       cel("Idea Tester", 30, "You chase evidence from real people, not applause from a chatbot."),
@@ -398,11 +398,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "Your agent suggests running its own database migration directly on production to save time. What is the best plan?",
         [
-          "Allow it, since the agent tested it on a fresh database",
-          "Run it first on a copy of production data, review the migration yourself, take a backup, then apply it yourself",
-          "Ask the agent to run it twice to be safe",
+          "Allow it once the agent shows its tests passed on a fresh database and it has a rollback script ready",
+          "Let it run during off-peak hours with the agent watching the logs and reverting if it sees errors",
+          "Rehearse on a copy of production data, review the migration yourself, take a backup, then apply it yourself",
         ],
-        1,
+        2,
         "Irreversible changes get a rehearsal, a backup and a human at the switch. Testing on an empty database does not reveal what real data will do.",
       ),
       cel("Agent Manager", 35, "You delegate like a manager: clear brief, limited access, review before shipping."),
@@ -447,11 +447,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "The AI wrote 'Our TAM is 80 billion' in your deck, with no source. An investor asks where it comes from. What was the right move earlier?",
         [
-          "Keep it, since market-size numbers are rarely checked",
-          "Build the estimate bottom-up from your own customer count, price and a sourced number of potential buyers, and show the math",
-          "Increase it to look more ambitious",
+          "Cite a well-known analyst report with a larger number, since investors trust named sources over estimates",
+          "Keep the 80 billion but call it a 'top-down estimate' in the deck, so the investor knows how it was made",
+          "Build the estimate bottom-up from your customer count, price and a sourced number of buyers, and show the math",
         ],
-        1,
+        2,
         "A market size you can derive and defend beats a big number you cannot explain. Show the assumptions so the investor can challenge them.",
       ),
       cel("Pitch Ready", 30, "You use AI to sharpen the story, and you keep every number honest."),
@@ -515,11 +515,11 @@ export const FIELD_10: Record<string, Lesson[]> = {
       quiz(
         "Your support bot's resolution rate is 85%, but you notice more angry reviews. What is the best next step?",
         [
-          "Celebrate, since a high resolution rate means customers are happy",
-          "Read a sample of conversations and the follow-up outcomes, because 'resolved' may only mean the customer stopped replying",
-          "Turn off human support to save money",
+          "Add a satisfaction survey to the end of every chat and wait a month to see if the angry reviews fade",
+          "Ask the bot vendor for its definition of resolution rate, and lower the target from 85 to 80 percent",
+          "Read a sample of conversations and what happened next, since 'resolved' may mean the customer gave up",
         ],
-        1,
+        2,
         "Metrics can mislead. Read real conversations and check satisfaction and repeat contacts, not only the number the dashboard shows.",
       ),
       cel("Support Scaler", 35, "You scale support with guardrails, handoffs and regular reviews."),

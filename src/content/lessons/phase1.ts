@@ -30,8 +30,7 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which one is a chatbot?",
-          options: ["A program you type questions to, and it types back", "A robot vacuum cleaning the floor", "A calculator doing 2 + 2"],
-          answer: 0,
+          options: ["A program you type to, and it types back", "A robot vacuum that rolls around and cleans", "A calculator that answers sums for you"], answer: 0,
           explain: "A chatbot talks with words. The vacuum and the calculator are machines too, but they don't chat.",
         },
         {
@@ -44,8 +43,7 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "How did the chatbot learn to talk?",
-          options: ["By reading lots and lots of writing", "By watching cartoons", "By magic"],
-          answer: 0,
+          options: ["By a person typing every answer ahead of time", "By reading lots and lots of writing", "By watching videos of people talking"], answer: 1,
           explain: "Chatbots learn patterns from huge amounts of text. No magic, just lots of reading!",
         },
         { type: "celebrate", badge: "First Chat", xp: 20, line: "You talked to a chatbot and know what it really is." },
@@ -254,8 +252,7 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "An AI made a picture from your words. Who made it?",
-          options: ["You and the AI made it together", "Only you, all by yourself", "Nobody"],
-          answer: 0,
+          options: ["Only you, since the idea was yours", "Only the AI, since it drew every line", "You and the AI, working together"], answer: 2,
           explain: "Your idea, the AI's drawing. It's fair to say AI helped.",
         },
         { type: "celebrate", badge: "Style Star", xp: 25, line: "You can change a whole picture with one word." },
@@ -361,12 +358,7 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Why can a chatbot state something false with total confidence?",
-          options: [
-            "It predicts likely words instead of checking facts",
-            "It is trying to trick you",
-            "It only makes mistakes on weekends",
-          ],
-          answer: 0,
+          options: ["It predicts likely words instead of checking facts", "It looks facts up but sometimes opens the wrong page", "It copies the tone of confident people online"], answer: 0,
           explain: "Prediction can sound confident even when it's wrong. Verify facts that matter.",
         },
         {
@@ -488,13 +480,8 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which adds the most useful context?",
-          options: [
-            "\"It's for my team of 5 new hires on their first day\"",
-            "\"Please make it good\"",
-            "\"Thanks in advance\"",
-          ],
-          answer: 0,
-          explain: "Concrete facts about the audience change the answer. Politeness doesn't hurt, but it doesn't help much.",
+          options: ["\"Please be extremely careful and make it really good\"", "\"It's for my team of 5 new hires on their first day\"", "\"I need this today, so please be quick\""], answer: 1,
+          explain: "Concrete facts about the audience change the answer. Urgency and politeness don't help much.",
         },
         { type: "celebrate", badge: "Context King", xp: 30, line: "You give the AI what it needs to help." },
       ],
@@ -534,8 +521,7 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What's the best habit for important facts?",
-          options: ["Confirm with a second, trusted source", "Ask the same AI if it's sure", "Trust it if it has a citation"],
-          answer: 0,
+          options: ["Ask the same AI if it's really sure", "Trust it if it shows a link or citation", "Confirm with a second, trusted source"], answer: 2,
           explain: "Asking the same AI again can repeat the mistake. Citations can be invented too: open them.",
         },
         { type: "celebrate", badge: "Hallucination Hunter", xp: 30, line: "You know when to trust and when to check." },
@@ -568,9 +554,8 @@ export const PHASE1: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which probably uses more tokens?",
-          options: ["\"antidisestablishmentarianism\"", "\"cat\"", "They're the same"],
-          answer: 0,
-          explain: "Long, rare words get split into several tokens.",
+          options: ["Ten rare, long words that get split into pieces", "Ten short, everyday words like \"the\" and \"cat\"", "They cost the same because both are ten words"], answer: 0,
+          explain: "Rare, long words get split into several tokens, so they cost more than common short ones.",
         },
         { type: "celebrate", badge: "Token Tracker", xp: 20, line: "You see text the way a chatbot does." },
       ],

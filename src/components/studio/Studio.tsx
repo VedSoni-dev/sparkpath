@@ -23,6 +23,12 @@ const MAX_FILE = 200_000;
 const order = (names: string[]) =>
   [...names].sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)));
 
+/** PLAYER_SPEED → "Player speed", startFallSpeed → "Start fall speed". */
+const label = (name: string) => {
+  const words = name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ").trim().toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
 export default function Studio() {
   const { projects, current } = projectStore.use();
   const project = projects.find((p) => p.id === current) ?? null;
@@ -243,10 +249,10 @@ function Workspace({ project, projects, onNew }: { project: Project; projects: P
       const line = f.split("\n")[speed.line];
       await call("edit_file", { path: speed.file, old_text: line, new_text: applyTweak(line, { ...speed, line: 0 }, v) });
       await call("run_game");
-      return `Changed ${speed.name} from ${speed.value} to ${v} in ${speed.file}. Try it in the preview.`;
+      return `I made it ${v > speed.value ? "faster" : "slower"}: ${label(speed.name).toLowerCase()} went from ${speed.value} to ${v}. Play a round and see if it feels better. If not, drag the slider or press Undo.`;
     }
     await call("list_files");
-    return "I'm in demo mode (the AI isn't connected), so I can only do small things like \"make it faster\". Sign in to Sparkpath to use the full coding agent. You can still edit the code and use the Tweak sliders.";
+    return "I'm in demo mode (the AI isn't connected), so I can only do small things like \"make it faster\". Sign in to Sparkpath to use the full coding agent. You can still tune the game with the sliders.";
   };
 
   const fileList = () => order(Object.keys(world.current.files)).map((n) => `${n} (${world.current.files[n].length} chars)`).join(", ");
@@ -374,10 +380,10 @@ The learner currently has ${active} open.${mission ? `\nThe learner's current le
               </div>
             ) : (
               <div className="studio-tweaks">
-                {!tweaks.length && <p className="dim">Add <code>{"// @tweak 1..10"}</code> after a number constant (or <code>{"// @tweak color"}</code> after a colour) to get a slider here.</p>}
+                {!tweaks.length && <p className="dim">No sliders yet. Ask the agent: &ldquo;Give me sliders for the things I&rsquo;ll want to tune, like speed and colours.&rdquo;</p>}
                 {tweaks.map((t) => (
                   <label key={`${t.file}:${t.name}`} className="tw">
-                    <span className="mono">{t.name}</span>
+                    <span title={t.name}>{label(t.name)}</span>
                     {t.kind === "number" ? (
                       <>
                         <input type="range" min={t.min} max={t.max} step={t.step} value={t.value} onChange={(e) => setTweak(t, Number(e.target.value))} />

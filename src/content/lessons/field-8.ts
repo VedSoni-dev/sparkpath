@@ -50,9 +50,9 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "Your recorder transcribed an interview with an AI tool. A key quote reads: 'We never approved that payment.' What do you do before publishing?",
         [
-          "Publish it; transcripts are accurate enough",
+          "Read the full transcript around it and check the quote makes sense in context before publishing",
           "Listen to the audio at that moment and confirm the exact words, and context, yourself",
-          "Ask the AI whether the quote sounds right",
+          "Run the audio through a second transcription tool and publish if both transcripts match",
         ],
         1,
         "Transcription tools mishear names, numbers and negatives. A flipped 'never' changes everything, so check key quotes against the recording.",
@@ -105,11 +105,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "An AI gives you a quote from a 2021 report, with a link. The link returns a 404 error. What is the most likely situation?",
         [
-          "The site is down temporarily, so the quote is probably fine",
+          "The report moved, so the quote is probably fine; add 'as quoted by AI' and update the link later",
+          "The site is blocking automated access, so the quote is fine and only the link needs fixing later",
           "The link, and possibly the quote, may be invented; find the real report before using anything",
-          "Models never produce fake links",
         ],
-        1,
+        2,
         "Models can fabricate plausible-looking citations. A dead link is a warning sign. Locate the real document yourself or drop the claim.",
       ),
       cel("Verification Hawk", 35, "You trace every claim back to something real."),
@@ -161,11 +161,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "An AI-written paragraph says 'critics say the plan will hurt small businesses.' You never interviewed any critics. What do you do?",
         [
-          "Leave it; the AI probably knows what critics think",
+          "Attribute it to 'business groups' and keep it, since small-business worries are well known",
+          "Soften it to 'some critics say' and keep it, since it is a fair summary of the debate",
           "Cut it, or report it: find and quote actual critics who said it",
-          "Soften it to 'some say'",
         ],
-        1,
+        2,
         "'Critics say' with no named critic is a classic invented attribution. Either report it with real people or remove it. 'Some say' hides the same problem.",
       ),
       cel("Clean Copy", 30, "You use AI for options and polish while the reporting stays yours."),
@@ -196,11 +196,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "A voicemail of a candidate 'admitting to bribes' lands in your inbox the night before an election. What is the best first move?",
         [
-          "Publish quickly because the audio sounds just like the candidate",
-          "Treat it as unverified: find the source, ask the campaign, and consult an audio forensics expert before any publication",
-          "Run it through one AI detector and go with the result",
+          "Publish with a clear 'unverified' label, so readers can judge it while you keep reporting",
+          "Ask two colleagues who know the candidate's voice well, and publish if both say it is clearly him",
+          "Treat it as unverified: trace the source, ask the campaign, and get an audio forensics expert before any publication",
         ],
-        1,
+        2,
         "Voice cloning is convincing. Sounding right proves nothing. Source tracing, a response from the subject and expert analysis come first, especially when the timing helps someone.",
       ),
       compare(
@@ -220,9 +220,9 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "A newsroom adds a 'real or fake?' AI detector to its workflow. Which use is safest?",
         [
-          "Auto-reject any submission the tool flags",
+          "Auto-reject anything flagged, since a false rejection costs less than a false publication",
           "Use it as one weak signal alongside source tracing, and never as the final word",
-          "Publish anything the tool marks 'authentic'",
+          "Trust a flag but not a pass: flagged items are rejected, and unflagged items are published as is",
         ],
         1,
         "Detectors produce false positives and false negatives. A human-led verification process decides; the tool may only prompt more questions.",
@@ -262,11 +262,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "A freelancer submits a story with an AI-drafted section and does not mention it. The desk's policy requires disclosure. What is the right response?",
         [
-          "Run it; if nobody noticed, it was fine",
-          "Ask the freelancer, verify the facts in that section, and follow the policy, including a disclosure line where required",
-          "Delete the section without telling the freelancer",
+          "Run it as is, then remind the freelancer about the policy afterwards so it does not happen again",
+          "Rewrite the AI section yourself and publish with no disclosure, since it is now your own writing",
+          "Ask the freelancer, verify the facts in that section, and follow the policy, including a disclosure line",
         ],
-        1,
+        2,
         "Transparency with your editor and readers is the point. Verify the content, apply the policy openly and have a clear talk about expectations.",
       ),
       compare(
@@ -335,11 +335,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "AI wrote 'must have a degree' into a post for a role you have filled before with non-degree hires. What do you do?",
         [
-          "Keep it, since degrees signal quality",
+          "Keep it, since a degree requirement screens for baseline ability and keeps the pile of applicants manageable",
+          "Change it to 'degree preferred', which keeps the signal but lets non-degree candidates apply",
           "Ask whether the degree is truly required; if not, replace it with the skills the job needs",
-          "Remove all requirements so more people apply",
         ],
-        1,
+        2,
         "Requirements should reflect the job. Unneeded filters shrink and skew your pool. Keep what is truly necessary and describe it as skills.",
       ),
       cel("Clear Posting", 30, "You write posts that say what the job really is."),
@@ -384,11 +384,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "A tool rejects 70% of applicants automatically and your team cannot say why. What is the right move?",
         [
-          "Trust it; automation is objective",
-          "Pause, require human review of rejected candidates, and ask for the tool's validation and bias testing, and check local rules",
-          "Make it stricter so fewer people pass",
+          "Keep it running but audit a sample of rejections every quarter, since 70% is normal for a busy role",
+          "Trust it for now, since the vendor says it is job-related, and revisit if candidates complain",
+          "Pause, require human review of rejected candidates, and ask for the tool's validation and bias testing",
         ],
-        1,
+        2,
         "Opaque auto-rejection is a legal and fairness risk. You need explainability, human review and evidence the tool is job-related and tested. Involve HR and legal.",
       ),
       makeover(
@@ -447,11 +447,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "Two interviewers finish a candidate and want to 'go with their gut.' How does a good kit help?",
         [
-          "It does not; gut feel beats scores",
-          "Each interviewer scores every competency on the rubric before discussing, so decisions rest on evidence",
-          "It lets the loudest person decide faster",
+          "It lets the group talk through impressions first so scores reflect a shared understanding of the candidate",
+          "It lets the most senior interviewer's gut call stand, with the scores used only to record the result",
+          "Each interviewer scores every competency on the rubric before discussing, so the decision rests on evidence",
         ],
-        1,
+        2,
         "Independent scoring against a rubric before group discussion cuts the pull of first impressions and the loudest voice.",
       ),
       cel("Kit Builder", 30, "Your interviews ask the same fair questions of everyone."),
@@ -502,11 +502,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "AI rewrote your remote-work policy and added a rule: 'Employees must be reachable 24/7.' Nobody asked for that. What do you do?",
         [
-          "Publish it; it is plausible",
-          "Compare the draft with the original line by line, remove anything not approved, and get HR or legal to sign off",
-          "Ask the AI if it is sure",
+          "Read the new rule for tone, and keep it if it fits the company's culture, since AI usually follows the original",
+          "Ask the AI which lines it changed and why, and publish once it has listed every change it made",
+          "Compare the draft with the original line by line, remove anything not approved, and get HR or legal sign-off",
         ],
-        1,
+        2,
         "Models can add plausible rules that change obligations. Diff against the original and get approval before anything is published.",
       ),
       cel("Smooth Start", 30, "New hires get clarity, and your policies stay accurate."),
@@ -558,11 +558,11 @@ export const FIELD_8: Record<string, Lesson[]> = {
       quiz(
         "A manager wants AI to write termination reasons for an employee based on productivity numbers from a monitoring tool. What is the most responsible step?",
         [
-          "Let AI draft it and send it to speed things up",
+          "Let AI draft it but have the manager read it first, since the productivity numbers are objective evidence",
+          "Use only the numbers that are easy to explain, and let AI draft the neutral wording and the letter",
           "Involve HR and legal, verify the facts and process, and make sure a human makes and can explain the decision",
-          "Use the numbers but hide where they came from",
         ],
-        1,
+        2,
         "Serious employment decisions need accurate facts, due process and accountable humans. AI may help with wording after the decision, never as the reasoning behind it.",
       ),
       cel("People First", 40, "You protect employee data and keep humans accountable for decisions about people."),

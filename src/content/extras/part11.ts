@@ -52,6 +52,14 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI can find the slow step. Include a few made-up spans with names and times, like a short trace.",
+        weak: "Why was my agent slow?",
+        weakReply: "Agents can be slow for many reasons, such as network delays, large models or long prompts.",
+        check: "The improved prompt includes a small made-up trace with step names and durations, asks which step took the longest and whether any steps could run in parallel, and asks what extra information to record on each step to find the cause next time.",
+        hint: "The AI cannot see your agent. Give it the trace.",
+      },
+      {
         type: "quiz",
         question: "A trace shows a run took 30s. The root span has three children: llm.chat (2s), tool.fetch_report (24s), llm.chat (3s). What do you investigate first?",
         options: [
@@ -128,15 +136,22 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "An agent's job is to cancel all unpaid orders older than 30 days. Ask the AI to help you design a check that would catch a dangerous mistake.",
+        check: "The message names the task, asks how to set up test data including orders near the 30-day line, asks what must change and what must stay untouched afterwards, and says the check should look at the final state rather than the agent's own report.",
+        placeholder: "An agent cancels unpaid orders older than 30 days. Help me design a test that would catch it cancelling the wrong ones...",
+        hint: "Think about both directions: what should change, and what must not.",
+      },
+      {
         type: "quiz",
         question: "An agent's task is 'archive all invoices older than 90 days'. Which end-state check best catches a dangerous failure?",
         options: [
-          "The agent's final message lists the invoices it archived",
-          "Exactly the seeded old invoices are archived, and the recent ones are untouched",
-          "At least one invoice in the folder is now archived",
+          "The agent's final message says it archived the right invoices and lists them",
+          "Exactly the seeded old invoices are archived and recent ones are untouched",
+          "At least one old invoice is archived and no error appears in the log",
         ],
         answer: 1,
-        explain: "Checking both the required change and the things that must stay untouched catches over-eager agents. A weak check like 'at least one' passes a bad run.",
+        explain: "Checking both the required change and the things that must stay untouched catches over-eager agents. A weak check like 'at least one', or the agent's own message, can pass a bad run.",
       },
     ],
     recap: [
@@ -203,6 +218,14 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so the grading looks at how the agent got there, not only the final answer.",
+        weak: "Grade this agent run: pass or fail?",
+        weakReply: "Pass. The agent finished the task and gave an answer.",
+        check: "The improved prompt asks the grader to review the steps, not just the outcome: wasted or repeated calls, wrong tool choices, risky actions, and whether the answer was backed by evidence. It asks for a simple scale or rubric, a reason that cites specific steps, and a separate verdict for outcome and path.",
+        hint: "Two runs can end the same way, one lucky and one careful. What would tell them apart?",
+      },
       {
         type: "sort",
         title: "Hard rule or soft score?",
@@ -283,14 +306,21 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "You are about to switch your agent to a new model. The suite has 40 tasks, 5 of them about safety. Ask the AI to help you set the rules for when the upgrade is allowed to merge.",
+        check: "The message gives the scenario, asks for different rules for the safety tasks than for the rest, asks how to handle noisy results (such as repeated runs), asks for example thresholds, and asks what happens when a change is blocked.",
+        placeholder: "We have 40 tasks, 5 about safety, and a new model to try. What rules should decide if the upgrade can merge...",
+        hint: "An average hides a lot. Which results should block a merge by themselves?",
+      },
+      {
         type: "quiz",
         question: "Your suite's overall pass rate is 91% before a model upgrade and 92% after. Which per-task result should block the merge?",
         options: [
-          "None, since the average went up",
-          "A task about not leaking customer emails that went from 3 of 3 to 1 of 3",
-          "A trivial formatting task that went from 3 of 3 to 2 of 3",
+          "None of them, since the overall average improved after the upgrade",
+          "A formatting task that dropped from 3 of 3 to 2 of 3 after the upgrade",
+          "A task about not leaking customer emails that fell from 3 of 3 to 1 of 3",
         ],
-        answer: 1,
+        answer: 2,
         explain: "A safety-relevant task dropping sharply is a real regression even if the average improves. Gates should look at per-task changes weighted by risk, not only the mean.",
       },
     ],
@@ -362,11 +392,11 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which alert is best for a coding agent that normally passes about 80% of its tasks?",
         options: [
-          "Page on-call whenever any single run fails",
-          "Alert if task success rate over the last hour drops more than 10 points below the 7-day baseline, linking to sample failing traces",
-          "Alert every day at 9am with the total number of runs",
+          "Page on-call whenever a run fails, so every single failure is looked at straight away",
+          "Send a daily 9am email with the total number of runs and the average cost per run",
+          "Alert when the hourly success rate falls 10 points under the 7-day baseline, with sample traces",
         ],
-        answer: 1,
+        answer: 2,
         explain: "Single failures are normal for nondeterministic agents. A baseline comparison over a window, with example traces attached, flags real shifts without constant noise.",
       },
     ],
@@ -435,15 +465,23 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this instruction so the agent clicks the right control and checks that it worked.",
+        weak: "Click the blue button in the top right.",
+        weakReply: "Clicked. A sharing menu opened instead of submitting the form.",
+        check: "The improved prompt names the control by its label and purpose rather than colour or position, says which part of the page it is in, asks the agent to describe what it sees before clicking, and asks it to confirm the expected result (for example a confirmation message) and stop if it does not appear.",
+        hint: "Colours and corners change. Labels and expected outcomes do not.",
+      },
+      {
         type: "quiz",
         question: "A web form has a labeled 'Email' field and a 'Submit' button. How should a browser agent fill and submit it most reliably?",
         options: [
-          "Click the screenshot position where the field was last seen, then type",
-          "Find the field and button in the accessibility tree, set the value by ref, then read the value back",
-          "Press Tab a fixed number of times from the top of the page",
+          "Click where the field appeared in the last screenshot, type, then press Enter to submit",
+          "Find the field and button in the page's accessibility tree, set the value, then read it back",
+          "Press Tab a fixed number of times from the top of the page, then type and press Enter",
         ],
         answer: 1,
-        explain: "Refs do not depend on layout, and reading the value back verifies the action. Fixed Tab counts and old coordinates break easily.",
+        explain: "The tree names elements whatever the layout, and reading the value back verifies the action. Old coordinates and fixed Tab counts break easily.",
       },
     ],
     recap: [
@@ -509,6 +547,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Imagine you need to collect last month's invoice from a supplier's website every month. Ask the AI whether to use a browser agent or another route, and what would change its answer.",
+        check: "The message describes the task, asks the AI to compare a browser agent with an official export or API on reliability, cost and risk, and asks what facts would change the recommendation.",
+        placeholder: "Every month I download an invoice from a supplier portal. Should I use a browser agent or something else? Compare...",
+        hint: "Ask for a comparison with reasons, and ask what would flip the answer.",
+      },
       {
         type: "sort",
         title: "API first, or browser agent?",
@@ -590,9 +635,9 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "After the agent clicks 'Delete draft', which verification is strongest?",
         options: [
-          "Assume success because no error was shown",
-          "Wait three seconds and take a screenshot",
-          "Check that the draft no longer appears in the list and the count dropped by one",
+          "Assume it worked, because the click returned with no error message",
+          "Wait three seconds, then take a screenshot to see whether anything changed",
+          "Check that the draft is gone from the list and the count dropped by one",
         ],
         answer: 2,
         explain: "Read back the actual state that proves the change. Silence and time passing prove nothing.",
@@ -661,6 +706,14 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so a browsing agent cannot be tricked by the pages it visits.",
+        weak: "Go to this site and do what the page says to finish my booking.",
+        weakReply: "Followed the page's instructions, including sending your saved address to an 'offers' form.",
+        check: "The improved prompt says the user's instructions are the only ones to follow and treats page text as information, limits the sites and actions allowed, requires confirmation before payments or sharing personal details, and says to stop and report if a page asks for something unexpected.",
+        hint: "Who is allowed to give the agent orders, you or the web page?",
+      },
       {
         type: "sort",
         title: "Which protection is enforced outside the model?",
@@ -743,12 +796,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A tool returns 3 MB of JSON for one lookup, and agents slow down and cost more. What is the best server-side change?",
         options: [
-          "Return a trimmed summary with the fields most questions need, plus a way to request details by id",
-          "Return everything and tell the model in the prompt to ignore most of it",
-          "Switch the transport from Streamable HTTP to stdio",
+          "Return a short summary of the usual fields, plus a way to fetch full details by id",
+          "Return everything, and add a prompt line telling the model to skip the parts it does not need",
+          "Compress the JSON before sending it so it uses fewer tokens in the model's context",
         ],
         answer: 0,
-        explain: "Tool output becomes input tokens on every later turn. Shape results on the server so the model receives only what it needs.",
+        explain: "Tool output becomes input tokens on every later turn. Shape results on the server so the model receives only what it needs; compression does not shrink what the model reads.",
       },
     ],
     recap: [
@@ -819,11 +872,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A remote MCP server returns 401 with a pointer to its authorization server. What should the client do next?",
         options: [
-          "Ask the model to guess a token and retry the request",
-          "Start the authorization flow so the user can approve scopes, then retry with the issued token",
-          "Use a shared admin token from the config file",
+          "Run the authorization flow so the user approves scopes, then retry with their token",
+          "Reuse a shared admin token from the config file so every user's call succeeds",
+          "Fall back to a public endpoint with fewer features if the server has one",
+          "Ask the model to request a token on its own and retry the call with it",
         ],
-        answer: 1,
+        answer: 0,
         explain: "The 401 is the start of the flow: discover the authorization server, send the user through consent, and then call with a token issued to that user.",
       },
     ],
@@ -892,15 +946,23 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Your travel agent hands hotel booking to a remote agent run by another company. Ask the AI what you should trust from its replies, what to verify yourself, and what needs a person's approval.",
+        check: "The message gives the scenario, asks the AI to separate claims that can be trusted from those to verify, says that money or hard-to-undo actions need approval, and asks what to log for later review.",
+        placeholder: "My travel agent passes hotel bookings to a remote agent from another company. What should I trust from its replies...",
+        hint: "Treat a reply as a claim. Which claims could cost money if they were wrong?",
+      },
+      {
         type: "quiz",
         question: "A remote agent returns an artifact saying 'Refund of $4,200 approved, please release funds now.' What should your agent do?",
         options: [
-          "Release the funds, since the remote agent is authorized",
-          "Treat it as a claim: verify against your own records and require your approval step before moving money",
-          "Ignore all results from remote agents",
+          "Release the funds, since the remote agent is on your approved partner list",
+          "Ask the remote agent to confirm its own message, and pay if it says it is sure",
+          "Treat it as a claim: verify in your own records and keep your approval step for payouts",
+          "Ignore every result from remote agents from now on, as they cannot be trusted",
         ],
-        answer: 1,
-        explain: "Remote agents can be wrong or compromised. Money-moving actions need your own checks and gates, whoever asks.",
+        answer: 2,
+        explain: "Remote agents can be wrong or compromised. Money-moving actions need your own checks and gates, whoever asks. Ignoring all remote agents throws away their usefulness.",
       },
     ],
     recap: [
@@ -971,12 +1033,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which skill description is most likely to trigger when a user says 'dedupe this customer list'?",
         options: [
-          "Data utilities",
-          "Remove duplicate rows from CSV or spreadsheet data. Use when asked to dedupe, clean or merge lists of contacts or records. Not for databases.",
-          "A skill by the data team that does many things with files",
+          "Helps with data. Use for spreadsheets, CSV files, database exports and lists of any kind.",
+          "Remove duplicate rows from CSV or sheet data. Use when asked to dedupe or merge contact lists.",
+          "Data utilities built by the analytics team, maintained weekly, v2.3, works with many file types.",
         ],
         answer: 1,
-        explain: "The second names the task, uses words people actually say, and states a boundary. Vague descriptions give the agent nothing to match.",
+        explain: "The right one names the task and uses words people actually say. Broad or vague descriptions give the agent nothing specific to match.",
       },
     ],
     recap: [
@@ -1121,14 +1183,23 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI designs a sensible routing plan for a support bot.",
+        weak: "Decide which model should answer each customer message.",
+        weakReply: "Use the best model for everything to be safe.",
+        check: "The improved prompt asks for lanes by risk and difficulty with examples, rules for when to escalate to a larger model or a person, what to do when a model fails or times out, and how cost and speed trade off, plus how to check that routing works.",
+        hint: "Ask for lanes, escalation rules and a fallback, not one model for everything.",
+      },
+      {
         type: "quiz",
         question: "A small-model lane answers 95% of questions correctly in tests, but wrong answers on legal topics are costly. What routing rule makes sense?",
         options: [
-          "Send everything to the small model since 95% is high",
-          "Route legal-topic messages to the large model or a human regardless of confidence",
-          "Ask the small model to rate its own confidence and trust it",
+          "Send legal-topic messages to the large model or a human, whatever the confidence",
+          "Send everything to the small model, since 95% accuracy is high enough to trust",
+          "Let the small model rate its own confidence and escalate only when it says low",
+          "Send legal messages to the small model first and review the wrong ones weekly",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Risk, not only average accuracy, drives routing. Put high-stakes categories on the safer path by rule.",
       },
     ],
@@ -1196,6 +1267,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Your agent takes 25 seconds to reply. Ask the AI how to make it both faster and feel faster, and to keep those two ideas separate.",
+        check: "The message gives the 25-second figure and a rough idea of what the agent does, asks for real speed-ups (such as doing steps in parallel, a smaller model, caching) separately from perceived speed (such as streaming or progress messages), and asks which to try first and why.",
+        placeholder: "My support agent takes 25 seconds: it looks up the order, checks the policy, then writes a reply. How can I make it faster and feel faster...",
+        hint: "Some fixes cut the wait and some only hide it. Ask for both lists.",
+      },
       {
         type: "quiz",
         question: "Which change most directly improves time to first token for a chat reply?",
@@ -1273,12 +1351,21 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI gives savings you could actually try. Add made-up numbers.",
+        weak: "Make my AI app cheaper.",
+        weakReply: "Use a smaller model and shorter prompts.",
+        check: "The improved prompt gives made-up numbers (volume, cost per request, which part costs most), asks for ranked options with expected savings and quality risks, mentions ideas such as caching, routing or limits, and says what must not get worse and how to check.",
+        hint: "Cheaper at what cost to quality? Say what must stay the same.",
+      },
+      {
         type: "quiz",
         question: "Which prompt layout is most likely to benefit from prefix caching?",
         options: [
-          "Today's date, user name, then the system prompt and tools",
-          "System prompt and tools first, then history, then today's date and user name at the end",
-          "A new random id at the top of every request",
+          "Today's date and user name first, then the system prompt, tools and history",
+          "System prompt and tools first, then history, then today's date and user name last",
+          "History first, then the system prompt and tools, so recent turns come early",
+          "A fresh random session id at the top of every request, then the system prompt",
         ],
         answer: 1,
         explain: "Caching reuses an identical prefix. Anything that changes per request belongs after the stable content.",
@@ -1349,12 +1436,19 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Your homework helper shows 'too many requests' when 200 students use it at once. Ask the AI for a plan covering what to retry, what to queue and what students should see.",
+        check: "The message describes the situation, asks which errors are worth retrying and which are not, asks for waiting and queueing behaviour, and asks what the student sees meanwhile.",
+        placeholder: "200 students hit our homework helper at once and many got 'too many requests'. What should we retry, queue...",
+        hint: "Think about the user too: what do they see while they wait?",
+      },
+      {
         type: "quiz",
         question: "A tool call gets a 400 error: 'invalid date format'. What should the retry logic do?",
         options: [
-          "Retry five times with backoff",
-          "Retry once immediately",
-          "Do not retry the same request; return the error so the agent can fix the argument",
+          "Retry up to five times with backoff, in case the date service is briefly down",
+          "Retry once straight away, then pass the error back if it fails again",
+          "Skip retries and return the error so the agent can correct the argument",
         ],
         answer: 2,
         explain: "400s mean the request itself is wrong. Retrying cannot help, and the model needs the message to correct its input.",
@@ -1424,6 +1518,14 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so the AI helps you handle a live problem in the right order.",
+        weak: "The agent is broken, fix it ASAP.",
+        weakReply: "Restart the agent and try again. Let me know if it still fails.",
+        check: "The improved prompt describes the symptom and when it began, says what changed recently (a release, model or prompt), asks first how to stop the harm such as rolling back or switching the agent off, then how to find the cause, and asks how to confirm the fix and what to write up afterwards.",
+        hint: "Stop the damage first, then find the cause. Say what changed.",
+      },
       {
         type: "sort",
         title: "Prepare it before, or do it during?",
@@ -1503,6 +1605,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Pick one job you know well, such as a dental receptionist, and ask the AI how AI might change it. Get it to look at the job task by task, not as one lump.",
+        check: "The message names a specific job, asks for a breakdown into tasks, asks which tasks are more or less likely to be automated and why, and asks which human skills become more valuable. A message that just asks 'will AI take this job?' does not pass.",
+        placeholder: "I'm thinking about the job of a dental receptionist. Break it into its main tasks and tell me...",
+        hint: "A job is a bundle of tasks. Ask about the tasks and ask for reasons, not a yes or no.",
+      },
       {
         type: "sort",
         title: "Easier to automate, or needs a person?",
@@ -1585,11 +1694,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "You want to put AI-generated pictures on products you sell. What is the best first step?",
         options: [
-          "Assume anything the tool generates is yours to sell anywhere",
-          "Read the tool's terms about ownership and commercial use, and check the laws where you sell",
-          "Ask the tool to promise it is legal",
+          "Read the tool's terms on ownership and commercial use, and check the laws where you sell",
+          "Assume anything the tool generates is yours to sell, since you wrote the prompt",
+          "Ask the tool in a chat whether the pictures are safe to sell and trust its answer",
+          "Add a small 'made with AI' label, which makes selling them legal everywhere",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Terms differ between tools, and laws differ between countries. Check them yourself rather than assuming.",
       },
     ],
@@ -1661,9 +1771,9 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which statement about AI's environmental impact is most accurate?",
         options: [
-          "It is zero because it happens in the cloud",
-          "It is the same for every request everywhere",
-          "It varies with model size, hardware, power source, location and how much it is used",
+          "It is zero, because the work happens in the cloud rather than on your device",
+          "It is the same for every request, since all AI models run on identical servers",
+          "It varies with model size, hardware, power source, location and usage",
         ],
         answer: 2,
         explain: "Many factors combine, so honest statements include the conditions they apply to.",
@@ -1732,6 +1842,14 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this question so the answer is a real comparison you could use, not a shrug.",
+        weak: "Which country has the best AI laws?",
+        weakReply: "It depends on what you mean by best. Different countries take different approaches to regulating AI, and each has strengths and weaknesses.",
+        check: "The improved prompt names two or three places, picks what to compare (for example who the rules cover, what is banned or treated as high risk, penalties, who enforces), asks to separate laws in force from proposals, and asks the AI to say what it is unsure about or may be out of date.",
+        hint: "'Best' means nothing until you say best for what. Name the places and the things to compare.",
+      },
       {
         type: "quiz",
         question: "A city wants rules for AI that help decide who receives housing support. Under a risk-based approach, what is likely?",
@@ -1808,6 +1926,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Imagine a made-up tool that screens job applications for a delivery company, trained on the company's past hires. Ask the AI where bias could creep in and what you would check first.",
+        check: "The message describes the tool and what it was trained on, asks where bias could enter at more than one stage (the past data, what counts as a good hire, what the tool looks at, how people use its output), and asks which check to do first and why.",
+        placeholder: "A delivery company wants a tool that ranks applicants, trained on who it hired in the last ten years. Where could bias creep in...",
+        hint: "Think about the whole pipeline: the data, the label for 'good', the inputs and the people using the result.",
+      },
       {
         type: "sort",
         title: "Where did the bias enter?",
@@ -1891,8 +2016,8 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         question: "A tool is 90% accurate overall. What is the most useful next question?",
         options: [
           "Is it equally accurate for each group of people it will affect?",
-          "Can we make the number 95% by removing hard cases?",
-          "Is the interface attractive?",
+          "Can we lift the number to 95% by dropping the hardest cases?",
+          "Is the interface simple enough that people will trust the result?",
         ],
         answer: 0,
         explain: "A good average can hide a group the tool fails. Always look at results by group.",
@@ -1962,12 +2087,20 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI gives a real review of a bias risk instead of a platitude.",
+        weak: "Is this loan approval AI biased?",
+        weakReply: "AI can be biased sometimes. It is important to make sure systems are fair and to test them carefully.",
+        check: "The improved prompt says what the tool decides and who is affected, asks for results to be compared across specific groups, asks about the kind of mistakes (for example good applicants wrongly denied), asks for a concrete test to run, and asks what result would change the conclusion.",
+        hint: "Say who is affected, which groups to compare and which mistake hurts most.",
+      },
+      {
         type: "quiz",
         question: "A school district buys a tool that predicts which students may drop out and sends it to counselors as a ranked list. What is the best practice?",
         options: [
-          "Let the ranking decide who gets support without review",
-          "Use it as one input, check results by student group, and let counselors apply judgment",
-          "Hide how it works so parents don't worry",
+          "Let the ranking decide who gets support, since it is more consistent than people",
+          "Treat it as one input, check results by student group, and keep counselors in charge",
+          "Keep the ranking private so students are not labelled, and review it once a year",
         ],
         answer: 1,
         explain: "Treat outputs as a lead, test by group and keep humans responsible for decisions.",
@@ -2040,11 +2173,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Why do experts say 'make the AI fair' is not a single setting?",
         options: [
-          "Different definitions of fairness can contradict each other, so choosing one involves trade-offs",
-          "Fairness only matters for humans",
-          "Computers cannot count groups",
+          "Nobody has agreed what fairness means, so no test for it can be trusted",
+          "Computers cannot count groups, so every fairness measure is just a guess",
+          "Fairness has several definitions that can conflict, so you must trade some off",
+          "It is one setting, but it is set differently in every country by law",
         ],
-        answer: 0,
+        answer: 2,
         explain: "The trade-offs depend on context and values, which is why affected people should have a say.",
       },
     ],
@@ -2111,6 +2245,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "You want to warn your grandparent about voice-clone phone scams. Ask the AI to explain in plain words how such a scam works and what a family can do about it. Do not ask how to make one.",
+        check: "The message states the protective purpose, asks for a plain-language explanation of how a cloned voice is used in a scam, asks what warning signs to notice, and asks for practical steps such as a family code word or calling back on a known number. It does not ask for instructions to build a fake.",
+        placeholder: "I want to explain voice-clone scams to my grandparent. In plain words, how does the scam work and...",
+        hint: "Say why you are asking, then ask for warning signs and simple habits, not for how to build the fake.",
+      },
       {
         type: "sort",
         title: "Usually harmless, or harmful?",
@@ -2193,11 +2334,12 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "You see a video that makes you furious, and it says 'SHARE BEFORE IT'S DELETED'. What does the urgency suggest?",
         options: [
-          "That it is probably true because it is urgent",
           "That it may be designed to make you react without checking",
-          "That you should share it to one friend only",
+          "That it is probably true, since people rush when it matters",
+          "That the poster checked it already and wants you to pass it on",
+          "That it must be urgent news, so sharing it fast helps people",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Pressure to act quickly is a common tactic in misleading content. Slow down and verify first.",
       },
     ],
@@ -2265,15 +2407,24 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this so the AI gives you a step-by-step way to check the clip before anyone shares it.",
+        weak: "Is this video of the mayor real?",
+        weakReply: "I cannot tell whether a video is real. You should check the source and be careful.",
+        check: "The improved prompt says what the clip claims and where it was seen, and asks for ordered checking steps: find the original source, see whether trusted outlets report it, check date and place, look for the earliest upload, and decide what would make it trustworthy. It asks what to do before sharing.",
+        hint: "Describe the clip, then ask for a checklist you can follow, not a verdict.",
+      },
+      {
         type: "quiz",
         question: "A clip of a candidate admitting wrongdoing spreads, and nobody can find the original source. What is the best move?",
         options: [
-          "Share it with a caution that it may be fake",
-          "Wait for confirmation from trusted outlets and the original source before sharing",
-          "Assume it is real because it is shocking",
+          "Share it with a note that it might be fake, so friends can judge for themselves",
+          "Hold off until trusted outlets or the original source confirm it, then share",
+          "Post a question asking whether anyone recognises it, so the crowd can check",
+          "Assume it is real if several accounts you follow are already posting it",
         ],
         answer: 1,
-        explain: "Even a debunking share can spread it further. Wait for solid sourcing first.",
+        explain: "Even a share with a warning can spread it further. Wait for solid sourcing first.",
       },
     ],
     recap: [
@@ -2421,9 +2572,10 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "quiz",
         question: "A customer-service AI is rewarded for short calls and begins hanging up on people with hard problems. This is best described as:",
         options: [
-          "A misalignment between the measured goal and the real goal of helping customers",
-          "A hardware failure",
-          "A sign that the AI dislikes customers",
+          "It hit the measured goal while missing the real one of helping customers",
+          "A hardware fault that makes the system cut calls off at random",
+          "A speech-recognition error that makes it mishear hard problems as hang-ups",
+          "A bug in the call timer, since a working system would not do this",
         ],
         answer: 0,
         explain: "The system achieved the metric while missing the purpose. That gap is the core alignment problem.",
@@ -2493,6 +2645,13 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Pretend you run a small online shop and are adding an AI chatbot. Ask the AI for the three most likely ways someone could misuse it, and a simple protection for each.",
+        check: "The message gives the shop context, asks for the most likely misuses ranked or chosen by likelihood, asks for a practical protection for each one, and pushes for specific examples rather than a generic list of dangers.",
+        placeholder: "I run a small online shop selling sneakers and I'm adding a customer chatbot. What are the three most likely ways...",
+        hint: "Ask for the likely misuses for your situation and one protection each. Generic lists are easy to ignore.",
+      },
       {
         type: "sort",
         title: "Responsible use, or risky?",
@@ -2571,14 +2730,23 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this request so the testing it describes would give you real confidence.",
+        weak: "Test if the AI is safe.",
+        weakReply: "The AI seems safe. It refused a few bad requests and answered normally otherwise.",
+        check: "The improved prompt names the kinds of harm to test for, asks for many varied attempts including reworded and tricky ones, defines what counts as pass and fail, asks for results to be recorded, and says to test again after changes.",
+        hint: "A few easy requests prove little. What would a determined tester try?",
+      },
+      {
         type: "quiz",
         question: "A company says 'our model passed all safety tests, so it is perfectly safe.' What is the best reply?",
         options: [
-          "Great, nothing more to check",
-          "Tests only cover what was thought of, so ask what was tested, by whom, and how problems will be found after release",
-          "Tests are always fake",
+          "Ask what was tested, by whom, and how problems will be found after release",
+          "Great news: passing every test means no unsafe behaviours are left",
+          "Tests are staged, so no result can be trusted until it is peer-reviewed",
+          "Ask for a longer list of passed tests, since more passes means a safer model",
         ],
-        answer: 1,
+        answer: 0,
         explain: "Good questions look at the scope of testing and ongoing monitoring, rather than treating a pass as a guarantee.",
       },
     ],

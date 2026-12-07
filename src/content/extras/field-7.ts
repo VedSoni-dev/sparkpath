@@ -54,12 +54,12 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which requirement is best written?",
         options: [
-          "The cable shall be flexible and tough.",
-          "The cable shall survive 10,000 bend cycles at a 30 mm radius with no continuity loss, tested per the agreed method.",
-          "The cable should last a long time.",
+          "The cable shall withstand repeated bending in normal use without any loss of performance over its design life.",
+          "The cable shall survive 10,000 bends at a 30 mm radius with no continuity loss, per the agreed test.",
+          "The cable shall be at least as durable as the previous model and meet industry flexibility standards.",
         ],
         answer: 1,
-        explain: "It states a number, a condition, and a measurable pass criterion. The others use words that cannot be tested.",
+        explain: "It states a number, a condition and a measurable pass criterion. The others rely on phrases like 'normal use' or 'as durable' that cannot be tested.",
       },
       {
         type: "sort",
@@ -139,6 +139,14 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        "type": "makeover",
+        "task": "Rewrite this request so you could check the answer instead of just trusting it.",
+        "weak": "How much will a 2 m steel shelf bracket bend with a 50 kg load?",
+        "weakReply": "It will bend about 3 mm.",
+        "check": "The improved prompt gives the inputs with units (length, load, material or section), asks for the method or formula to be named, asks for a script or worked steps with intermediate values and units, asks it to list assumptions, and asks for a quick sanity check the learner can do by hand.",
+        "hint": "A bare number cannot be checked. What would let you rerun or audit the working?"
+      },
+      {
         type: "quiz",
         question: "A calculation for the force to lift a 50 kg load gives 49 N. Quick sanity check?",
         options: [
@@ -153,12 +161,12 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which request gives you the most checkable answer?",
         options: [
-          "What is the deflection? Just the number.",
-          "Write a short script with units in the variable names that prints each intermediate value for the deflection.",
-          "Is the deflection acceptable? Yes or no.",
+          "Ask for the deflection and a confidence level, then ask it to double-check its own result.",
+          "Ask it to explain the beam formula in words and give the final deflection to two decimals.",
+          "Ask for a short script with units in the names that prints every intermediate value.",
         ],
-        answer: 1,
-        explain: "A script with units and printed steps can be audited and rerun. A bare number or a yes-or-no hides how it was reached.",
+        answer: 2,
+        explain: "A script with units and printed steps can be audited and rerun. A self-check or a prose explanation can sound right and still hide the arithmetic.",
       },
     ],
     recap: [
@@ -316,12 +324,12 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which prompt will produce the most useful review preparation?",
         options: [
-          "Is my design good?",
-          "Here is my design summary. List failure modes in a table with cause, effect and detection, and challenge my assumptions.",
-          "Tell me I did a good job.",
+          "Here is my design summary. Check it against best practice and tell me if it is ready for the review meeting.",
+          "Here is my design summary. List failure modes with cause, effect and detection, and challenge my assumptions.",
+          "Here is my design summary. Summarise the main risks in a short paragraph so I can read it on the way in.",
         ],
         answer: 1,
-        explain: "A structured request with context and a challenge role gives material you can check. The other prompts invite flattery.",
+        explain: "A structured request with context and a challenge role gives material you can check. The others ask for a verdict or a short summary that is easy to skim and hard to verify.",
       },
       {
         type: "sort",
@@ -400,6 +408,13 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        "type": "chat",
+        "goal": "You are using an AI to prepare the load calculation for a pedestrian footbridge handrail. Write the message that sets out how you want it to help, and where it must stop.",
+        "check": "The learner says the AI is a drafting and checking aid, asks it to state assumptions and name the standard or code to be verified, asks it to flag uncertainty and anything it cannot know, and says a qualified engineer will review and sign off. It should not ask the AI to approve the design.",
+        "placeholder": "I am drafting a handrail load check for a footbridge. Help me prepare it, but...",
+        "hint": "Say what the AI should do, what it should flag, and who makes the final call."
+      },
       {
         type: "quiz",
         question: "A team records that an AI helped draft a hazard list, and that two engineers reviewed and revised it. What does this record do?",
@@ -492,12 +507,12 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which prompt is most likely to give a useful mood image for a dental clinic waiting room?",
         options: [
-          "Nice clinic.",
-          "Calm waiting room for a 25 m2 family dental clinic, soft daylight, wipe-clean surfaces, warm wood, plants, children's corner.",
-          "The best, most beautiful dental waiting room ever.",
+          "A modern, welcoming dental waiting room that feels premium, calming and trustworthy, high-quality photo.",
+          "Dental waiting room in the style of a boutique hotel lobby, luxurious, dramatic lighting, 8k, award winning.",
+          "Calm 25 m2 family dental waiting room, soft daylight, wipe-clean surfaces, warm wood, plants, children's corner.",
         ],
-        answer: 1,
-        explain: "It names the space, size, users, light and materials. Vague praise words give you the generic average.",
+        answer: 2,
+        explain: "It names the space, size, users, light and materials. Mood words and style tags give you the generic average.",
       },
       {
         type: "sort",
@@ -576,6 +591,14 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        "type": "makeover",
+        "task": "Rewrite this edit request so the AI changes only what you want and the rest of the image stays put.",
+        "weak": "Make it better and more realistic.",
+        "weakReply": "[Image returned: faces smoothed, the logo redrawn with different letters, the street background replaced with another city.]",
+        "check": "The improved prompt names one specific change, lists what must stay the same (for example the logo, text, faces and layout), asks for a small step rather than a full redo, and keeps the original or earlier version to compare.",
+        "hint": "'Better' lets the AI change anything. Name one thing to change and what to lock."
+      },
       {
         type: "quiz",
         question: "Version 4 of your image is better than version 5. What habit would have made it easy to go back?",
@@ -667,12 +690,12 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which is the safest use of an AI assistant with a building code?",
         options: [
-          "Ask it to recite the requirement from memory and use the answer",
-          "Paste the code section you hold and ask it to explain the section and list the requirements it contains, then check the list against the text",
-          "Ask it whether your design complies and accept the answer",
+          "Ask it to summarise the code for your building type and rely on the summary for your design checks",
+          "Paste the code section you hold, ask for the requirements it contains, then check the list against the text",
+          "Ask whether your design complies, then ask it to quote the clause so you can see its source",
         ],
         answer: 1,
-        explain: "Working from the actual text and checking the output against it is reliable. Memory and a yes-or-no on compliance are not.",
+        explain: "Working from the actual text and checking the output against it is reliable. A summary from memory, or a quoted clause you have not verified, can be invented.",
       },
       {
         type: "sort",
@@ -754,9 +777,9 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "quiz",
         question: "Which opening to a client presentation is the best?",
         options: [
-          "A long history of the design process",
+          "A short recap of the brief, then a walk through each option in the order you explored it",
           "What you propose, why it fits their goals, and the decision you need from them",
-          "A list of all the options you rejected",
+          "The three strongest images shown without comment, so the design speaks for itself",
         ],
         answer: 1,
         explain: "Clients need the proposal, its reason and the decision. Process detail can be offered after.",
@@ -838,15 +861,22 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        "type": "chat",
+        "goal": "You used AI images plus your own sketches for a client's logo concepts. Ask the AI to help you write a short, honest process note for the client.",
+        "check": "The learner states what the AI did and what they did themselves (sketches, selection, edits), names the tool, asks the note to avoid overclaiming ownership or guaranteeing originality, and asks the AI to flag what the learner should verify, such as licences or similarity to existing marks.",
+        "placeholder": "Help me write a short note for my client about how I made these logo concepts. I sketched three ideas by hand, then used...",
+        "hint": "Be specific about who did what, and ask the AI not to claim more than is true."
+      },
+      {
         type: "quiz",
         question: "Which habit best protects your claim to your own design?",
         options: [
+          "Putting a copyright notice on every image, which protects it without anything else",
           "Keeping sketches, versions, prompts and notes about your decisions",
-          "Deleting your drafts once the final image exists",
-          "Never mentioning how the work was made",
+          "Saving only the final image and deleting the drafts to keep files tidy",
         ],
-        answer: 0,
-        explain: "A record of your process shows your thinking and contribution. The other choices leave you with nothing to show or to explain.",
+        answer: 1,
+        explain: "A record of your process shows your thinking and contribution. A notice or a final image alone does not.",
       },
       {
         type: "sort",

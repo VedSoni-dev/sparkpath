@@ -50,9 +50,9 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "Your AI summary says 'customers hate the checkout.' What is the best next step?",
         [
-          "Redesign the checkout this week, the AI found a clear pattern",
-          "Ask it which comments support that claim, read them, and count how many there are out of the total",
-          "Ignore it, because AI summaries are always unreliable",
+          "Ask the AI for a sentiment score on the checkout and act if it comes back clearly negative",
+          "Ask which comments support it, read them, and count how many there are out of the total",
+          "Fix the biggest complaint in the summary this week, then see whether the complaints drop",
         ],
         1,
         "A summary is a lead. Check the quotes and the count, so you know whether it is 4 comments or 400 before spending a sprint on it.",
@@ -184,11 +184,11 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "A teammate asks AI for a long set of 20 social posts and the last ones sound generic. What is the best fix?",
         [
-          "Generate in smaller batches and restate the voice guide and a sample with each batch",
-          "Ask for 40 posts and keep the best",
-          "Remove the voice guide so the AI has more freedom",
+          "Ask for 40 posts instead, then keep the 20 that sound most like the brand and drop the rest",
+          "Add a line saying 'keep the voice consistent through all 20 posts' and run it again",
+          "Generate in smaller batches and restate the voice guide and a sample with each one",
         ],
-        0,
+        2,
         "Voice drifts over long outputs. Shorter batches with the guide restated keep the model anchored.",
       ),
       cel("Voice Keeper", 35, "You can make AI sound like your brand and not like everyone else's."),
@@ -305,9 +305,9 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "Your team wants AI to write 50 five-star product reviews to 'seed' a new listing. What is the right answer?",
         [
-          "Do it, since no real person is harmed",
-          "Do not. Fake reviews are deceptive; collect real reviews from real customers instead",
-          "Do it but vary the writing style so it looks natural",
+          "Do it only for the first few weeks, then replace them with real reviews as they come in",
+          "Do not. Fake reviews deceive shoppers; ask real customers for reviews instead",
+          "Do it, but label the page 'sample reviews' somewhere small so it is technically disclosed",
         ],
         1,
         "Fabricated reviews mislead shoppers and can break advertising rules and platform terms. Ask real buyers, and disclose any incentives.",
@@ -364,12 +364,12 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "AI says your target account 'just raised a Series B.' You cannot find it in the sources you pasted. What do you do?",
         [
-          "Mention it in the email, since it is a good hook",
+          "Phrase it softly in the email, such as 'I saw you may have raised', so a wrong guess costs little",
+          "Ask the AI to name its source, and use the claim if it gives a specific article or date",
           "Treat it as unverified, check a reliable source, and leave it out if you cannot confirm",
-          "Ask the AI to confirm it again",
         ],
-        1,
-        "Asking the same model again does not verify anything. Confirm with a real source or drop the claim.",
+        2,
+        "A source named by the same model is not verification either. Confirm with a real source or drop the claim.",
       ),
       cel("Prepared Rep", 30, "You research fast and bring facts you can stand behind."),
     ]),
@@ -421,9 +421,9 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "Your outbound tool can send 500 AI-personalized emails an hour. Which choice protects your reputation best?",
         [
-          "Send all of them, volume wins",
-          "Send fewer, spot-check a sample for errors and invented details, and follow your opt-out and consent rules",
-          "Skip personalization and send one template to everyone",
+          "Send all 500 an hour, since the AI personalizes each one and the volume gets you replies faster",
+          "Send fewer, spot-check a sample for invented details, and follow your opt-out and consent rules",
+          "Skip personalization and send one reviewed template, since that removes the risk of invented details",
         ],
         1,
         "One bad email with a wrong fact costs you a deal. Sampling output and respecting opt-outs keeps trust and legal exposure in check.",
@@ -481,9 +481,9 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "Before using a transcription tool on customer calls, what should you confirm first?",
         [
-          "That it can summarize in bullet points",
-          "That it is company-approved and that recording consent rules for the people on the call are met",
-          "That it is free",
+          "That its summaries are accurate on a few of your own calls, since a bad summary is the main risk",
+          "That it is company-approved and that the consent rules for everyone on the call are met",
+          "That it integrates with your CRM so call notes land in the right account without extra typing",
         ],
         1,
         "Recording laws and customer expectations differ by location. Use approved tools and get the required consent.",
@@ -541,11 +541,11 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "Why is an optimistic CRM worse than an incomplete one?",
         [
-          "It makes the forecast look wrong later and leads to bad hiring, quota and inventory decisions",
-          "It uses more storage",
-          "It is not worse; optimistic data motivates the team",
+          "It makes reps look better than they are, which hurts team trust more than it hurts the forecast",
+          "It is not worse; an optimistic pipeline motivates the team, and a gap can be filled in later",
+          "It makes the forecast wrong later and drives bad hiring, quota and inventory decisions",
         ],
-        0,
+        2,
         "Decisions across the company rely on the pipeline. Inflated numbers cause real costs when the deals do not close.",
       ),
       compare(
@@ -611,11 +611,11 @@ export const FIELD_3: Record<string, Lesson[]> = {
       quiz(
         "A prospect asks if your product integrates with their billing system. The AI drafts 'Yes, fully supported.' You are not sure. What should you do?",
         [
-          "Send it; you can sort it out after they sign",
+          "Send it, then ask product to confirm and send a correction if the answer turns out to be no",
+          "Soften it to 'Yes, we expect this to work with most billing systems' and send it today",
           "Check with product or solutions engineering and answer from confirmed information",
-          "Reply 'Yes' but add 'subject to change' in small text",
         ],
-        1,
+        2,
         "An unconfirmed promise becomes a broken commitment. Confirm with the right team before replying.",
       ),
       cel("Trusted Seller", 40, "You use AI to sell faster without spending the trust that wins deals."),

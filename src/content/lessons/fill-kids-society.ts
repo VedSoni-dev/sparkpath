@@ -50,9 +50,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Your teacher allows AI feedback but wants you to disclose it. What's the best move?",
         [
-          "Add a short note saying you used AI for feedback on clarity and structure",
-          "Say nothing, since the final words are yours",
-          "Delete your chat history so there's no record",
+          "Add a short note that you used AI for feedback on clarity",
+          "Say nothing, since every word in the final draft is yours",
+          "Keep your chat history and mention it only if asked",
         ],
         0,
         "Honest disclosure is easy and builds trust. A one-line note like \"I used an AI tool to get feedback on my thesis\" is usually enough.",
@@ -77,11 +77,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Which study plan is most likely to help you remember on exam day?",
         [
-          "Short sessions spread over days, mixing topics and quizzing yourself",
-          "Reading your notes five times the night before",
+          "Reading all your notes five times, then sleeping in on exam morning",
+          "Short sessions over several days, mixing topics and self-quizzing",
           "Studying one topic per week and never coming back to it",
         ],
-        0,
+        1,
         "Spreading practice out and testing yourself are two of the best-supported study habits. Rereading feels easy but sticks less.",
       ),
       sort(
@@ -99,11 +99,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "You fell behind and the plan now looks impossible. What should you do?",
         [
-          "Tell the AI what you finished and how many days are left, and ask it to reprioritize",
-          "Ignore the plan and cram it all on the last night",
-          "Skip sleep for a few days to catch up",
+          "Ignore the plan and cram everything into the last two nights",
+          "Skip sleep for a few days and push through the original plan faster",
+          "Give the AI your progress and days left, and ask it to reprioritize",
         ],
-        0,
+        2,
         "Plans are meant to change. Rebuild it with real numbers, and protect your sleep: it's when your brain locks in what you studied.",
       ),
       cel("Plan Master", 30, "You can turn a scary exam into a plan you can actually follow."),
@@ -157,9 +157,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "You're picking 3 projects for your portfolio. Which is the strongest choice?",
         [
-          "Projects where you can explain your decisions and what you'd improve",
-          "The three with the most likes",
-          "The three that took the AI the longest to generate",
+          "Projects where you can explain your choices and what to improve",
+          "The three that got the most likes, shares and positive comments",
+          "The three that look the most polished and professional",
         ],
         0,
         "A portfolio is a conversation starter. Pick work you can talk about with real understanding.",
@@ -191,11 +191,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "A classmate says, \"If AI made it, nobody owns it, so I can use anything.\" What's the best response?",
         [
-          "Not quite: the inputs might be someone's work, and tool terms and laws vary",
-          "Right, AI output is always free to use",
-          "Wrong, AI output always belongs to the AI company",
+          "Right, since the AI made it, anyone can use it however they like",
+          "Not quite: inputs may be someone's work, and terms and laws vary",
+          "Wrong, whatever AI makes always belongs to the AI company",
         ],
-        0,
+        1,
         "It depends on what went in, the tool's terms and where you live. That's why credit and permission habits matter.",
       ),
       compare(
@@ -249,11 +249,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "The agent changed 2 files you asked about and 1 file you didn't. What do you do?",
         [
-          "Open the unexpected file's diff and ask the agent why it changed it",
-          "Accept it all, the agent knows best",
-          "Reject everything and start over",
+          "Accept it all, since two of the three changes were what you asked",
+          "Reject everything and write the changes yourself from scratch",
+          "Look at the unexpected change and ask the agent why it made it",
         ],
-        0,
+        2,
         "Ask before you accept. Sometimes the extra change is needed, sometimes it's a mistake. You decide, not the agent.",
       ),
       mission("fix-bug"),
@@ -296,8 +296,8 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Your agent offers to deploy by connecting to a hosting account. What's the smart move?",
         [
-          "Check with a parent or guardian, then review each step before approving it",
-          "Let it create accounts and enter payment info on its own",
+          "Check with a parent or guardian, and review each step first",
+          "Let it create accounts and enter payment info on its own to save time",
           "Paste your passwords into the chat so it can go faster",
         ],
         0,
@@ -423,9 +423,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Someone made a fake explicit image of a 15-year-old and is sharing it. Besides telling a trusted adult, what can help?",
         [
-          "Reporting it to the platform and using a removal service like NCMEC's Take It Down",
-          "Messaging the person to ask nicely",
-          "Waiting a few weeks to see if it goes away",
+          "Reporting it to the platform and using NCMEC's Take It Down",
+          "Messaging the person who made it and asking them to delete it",
+          "Waiting a few weeks to see if the sharing slows down by itself",
         ],
         0,
         "Platforms must take this seriously, and Take It Down is a free service that helps remove explicit images of people under 18. A trusted adult can help you use it. In an emergency, contact the police.",
@@ -439,11 +439,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "A friend tells you a scammer is threatening them, and begs you not to tell anyone. What's the caring move?",
         [
+          "Keep the secret, since they asked you to and trust you",
           "Stay with them and help them tell a trusted adult",
-          "Keep the secret, it's their business",
-          "Post about it so everyone knows",
+          "Post a warning so other people don't get scammed",
         ],
-        0,
+        1,
         "Some secrets aren't safe to keep. Helping a friend get adult support is being a good friend.",
       ),
       cel("Brave Ally", 35, "You know exactly what to do, and who can help."),
@@ -476,11 +476,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "You notice you've been chatting with an AI for hours instead of sleeping. What's a good first step?",
         [
+          "Switch to a different AI app that's less addictive and has no streaks",
+          "Use it only on weekdays and ignore it on weekends",
           "Set a cut-off time and charge your phone outside your room",
-          "Switch to a different AI app",
-          "Use it more on weekends to make up for it",
         ],
-        0,
+        2,
         "Small, concrete rules work best. If it feels hard to stop, that's a good thing to talk about with a parent or counselor.",
       ),
       chat(
@@ -524,9 +524,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Which habit best protects your own thinking?",
         [
-          "Try it yourself first, then use AI to check or challenge your work",
+          "Try it yourself first, then use AI to check or push back",
           "Ask AI first so you don't waste time being wrong",
-          "Avoid AI completely for everything",
+          "Avoid AI completely, even for checking spelling or facts",
         ],
         0,
         "Being wrong first is how learning works. AI is most useful after you've given it a real try.",
@@ -573,11 +573,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Why is it hard to give one simple number for \"AI's environmental impact\"?",
         [
-          "It varies with the model, the hardware, the power source and how much it's used",
-          "AI uses no energy once it's trained",
-          "Every AI request uses exactly the same amount of energy",
+          "Nobody has ever measured it, so every figure is a guess",
+          "It depends on the model, the hardware, the power source and use",
+          "Every AI request uses exactly the same amount of energy each time",
         ],
-        0,
+        1,
         "Be wary of single headline numbers. Ask what was measured, where and how.",
       ),
       chat(
@@ -612,11 +612,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "A company uses the same AI hiring tool in several countries. What's the safest assumption?",
         [
-          "Different rules may apply in each place, so they need to check each one",
-          "One country's law covers the whole world",
-          "AI tools aren't covered by any laws yet",
+          "The law of the company's home country covers every country",
+          "Only new AI laws apply, and most countries haven't passed any",
+          "Different places have different rules, so each needs checking",
         ],
-        0,
+        2,
         "Many existing laws already apply to AI, and new ones differ by region. Global products face a patchwork.",
       ),
       compare(
@@ -663,9 +663,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "In the health care case, why did the algorithm underestimate some patients' needs?",
         [
-          "It used past spending as a proxy for need, and spending was unequal",
-          "The model was intentionally programmed to be unfair",
-          "There weren't enough doctors using it",
+          "It used past spending to stand in for need, and that was unequal",
+          "The designers programmed it to favor patients who could pay more",
+          "It was trained on too few patients, so it guessed at random",
         ],
         0,
         "No one had to intend harm. Picking a measurable stand-in that reflects past inequality was enough.",
@@ -673,11 +673,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "What's a key lesson from the wrongful arrest cases?",
         [
+          "Face recognition is too inaccurate to ever be used by police",
           "AI output should be a lead to verify, not proof on its own",
-          "Face recognition never works",
-          "Only the software company is responsible",
+          "Only the software company is to blame when it gets it wrong",
         ],
-        0,
+        1,
         "Humans and institutions decide how much to trust a tool. Treating a match as evidence skipped the checks that would have caught the error.",
       ),
       cel("Case Cracker", 35, "You can explain how real systems went wrong, and why."),
@@ -706,11 +706,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Why can't designers just \"make the system fair\" with one setting?",
         [
-          "Different fairness definitions can conflict, so people must choose tradeoffs",
-          "Computers can't do math about groups",
-          "Fairness only matters after launch",
+          "Computers can't measure fairness, since it isn't a number",
+          "Fairness only matters after launch, once real harm has clearly shown up",
+          "Fairness has several definitions that conflict, so people must choose",
         ],
-        0,
+        2,
         "That's why fairness involves people affected, not just engineers.",
       ),
       chat(
@@ -749,8 +749,8 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
         "The day before an election, you get a robocall in a candidate's voice saying voting has been postponed. What should you do?",
         [
           "Check your official election office's website and report the call",
-          "Stay home, since it's the candidate's own voice",
-          "Forward it to friends so they know",
+          "Stay home, because it's clearly the candidate's own voice on the call",
+          "Forward it to friends so they can decide for themselves",
         ],
         0,
         "Voices can be cloned. Voting dates and rules come from official election authorities, not calls or posts.",
@@ -772,11 +772,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Some cameras and tools now attach content credentials showing how a file was made and edited. What's the best way to think about them?",
         [
-          "A useful clue when present, but missing credentials don't prove something is fake",
-          "Proof that anything without them is fake",
-          "Useless, so ignore them",
+          "Proof that anything without them has been edited or faked by someone",
+          "A useful clue, but missing credentials don't prove it's fake",
+          "Useless, since anyone can add or remove them for free",
         ],
-        0,
+        1,
         "Provenance signals help, but many real files lack them. Combine them with source checking.",
       ),
       cel("Truth Keeper", 35, "You help keep elections and news grounded in what's real."),
@@ -805,11 +805,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Your parent gets a panicked call in your voice asking for money urgently. What would have helped most?",
         [
-          "A family code word that a caller must say before anyone sends money",
-          "Having a louder phone ringtone",
-          "Always answering calls from unknown numbers",
+          "Recording every call so you can listen to it again later",
+          "Answering every unknown call and asking the caller questions",
+          "A family code word a caller must say before money is sent",
         ],
-        0,
+        2,
         "Voice cloning makes \"it sounded just like them\" unreliable. A shared code word and a call back on a known number beat any fake.",
       ),
       chat(
@@ -867,9 +867,9 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "Why isn't passing all the tests a guarantee a model is safe?",
         [
-          "Tests only cover what testers thought to check, and real users find new paths",
-          "Tests are always rigged",
-          "Models change their weights on their own after release",
+          "Tests cover only what testers thought of, and real users find new paths",
+          "Tests are written by the company itself, so they never show real problems",
+          "Models quietly retrain themselves after release, so tests expire",
         ],
         0,
         "That's why monitoring, outside testing and the ability to update safeguards after launch all matter.",
@@ -901,11 +901,11 @@ export const FILL_KIDS_SOCIETY: Record<string, Lesson[]> = {
       quiz(
         "An AI assistant at work confidently gives you a wrong figure that almost went into a client report. What's the most useful response?",
         [
-          "Fix it, report the error through the feedback tool, and tell your team",
-          "Quietly fix it and keep trusting it the same way",
-          "Stop using all AI tools forever",
+          "Quietly fix it and keep relying on it exactly as before",
+          "Fix it, report the error in the feedback tool, and tell your team",
+          "Stop using AI for anything involving client numbers or reports for good",
         ],
-        0,
+        1,
         "Correcting, reporting and sharing what you learned protects others and improves the system.",
       ),
       chat(

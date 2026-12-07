@@ -202,9 +202,9 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "When is context isolation a drawback rather than a help?",
         [
-          "When the subtask depends on subtle decisions made earlier that are hard to write down",
-          "When the subtask means reading many large files",
-          "When you want several searches to run in parallel",
+            "When the subtask rests on subtle earlier decisions that are hard to write down",
+            "When the subtask means reading many large files that would flood the parent's context",
+            "When you want several independent searches to run in parallel at the same time",
         ],
         0,
         "Isolation shines for read-heavy, separable work. If success depends on nuance only the parent holds, either write it all down or keep the work in the parent.",
@@ -284,11 +284,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Two agents both write `status` in a shared state object, and the final value flips unpredictably. What is the best fix?",
         [
-          "Give each field a single owner; others request changes through it or append events",
-          "Tell both agents in their prompts to be careful with status",
-          "Let whichever agent runs on the newer model win",
+            "Tell both agents in their prompts to be careful not to overwrite status when they write to it",
+            "Add a retry so the agent whose write was lost simply writes it again",
+            "Give each field one owner; others request changes through it or append events",
         ],
-        0,
+        2,
         "Concurrent writers need a structural rule, not a polite request. Single ownership or an append-only event log makes the state predictable and auditable.",
       ),
       cel("Baton Passer", 35, "Your agents hand off cleanly and share state safely."),
@@ -374,9 +374,9 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Why should the review judge not see the coder agent's reasoning?",
         [
-          "So it judges the output on its merits instead of being persuaded by the author's argument",
-          "Because reasoning tokens cannot be passed between models",
-          "To make the judge faster; it changes nothing else",
+            "So it judges the work itself instead of being swayed by the author's argument",
+            "To save tokens, since long reasoning makes every judge call more expensive",
+            "It should see it; the author's reasoning helps the judge spot mistakes faster",
         ],
         0,
         "A judge that reads 'I deleted that assertion because it was wrong' tends to agree. Independent context gives an independent verdict.",
@@ -445,11 +445,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Which guardrail best limits cost blowups in a multi-agent run?",
         [
-          "A run-level budget on tokens, steps and time, enforced by the orchestrator code",
-          "Asking every agent in its prompt to be concise",
-          "Running the orchestrator on the smallest model available",
+            "Telling every agent in its prompt to keep answers short and stop early",
+            "A run budget on tokens, steps and time, enforced in orchestrator code",
+            "Running the orchestrator on the smallest model so each call costs less",
         ],
-        0,
+        1,
         "Prompts are suggestions; budgets in code are limits. Enforce them at the run level so one runaway worker cannot spend for everyone.",
       ),
       cel("Budget Keeper", 40, "You can spot multi-agent failure modes before they cost you."),
@@ -504,11 +504,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Why nest spans as parent and child instead of logging a flat list?",
         [
-          "So you can see which model call caused which tool calls, and where time and tokens went",
-          "Because OpenTelemetry rejects flat lists of events",
-          "So traces take up less storage",
+            "Because flat lists cannot hold timestamps for slow model calls",
+            "So the trace uses less storage and loads faster in the viewer",
+            "So you can see what caused what, and where time and tokens went",
         ],
-        0,
+        2,
         "The tree is the story of the run. It shows cause and effect, and lets you roll up cost and latency by subagent or step.",
       ),
       cel("Span Reader", 30, "You can read a trace and find where the time went."),
@@ -614,9 +614,9 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Your grader requires the exact sequence search, read, edit, test. A new model skips search, goes read, edit, test, reaches the right end state, and fails the grade. What is wrong?",
         [
-          "The grader over-specifies the path; it should check required and forbidden actions instead",
-          "The new model skipped a required step and deserves to fail",
-          "Trajectory grading is useless and should be dropped",
+            "The grader over-specifies the path; check required and forbidden actions instead",
+            "The new model skipped a required step, so failing the grade is correct",
+            "The grader is fine; the model should be prompted to follow the exact sequence every time",
         ],
         0,
         "Rigid path matching punishes better strategies. Grade the properties that matter, not one memorized route.",
@@ -672,11 +672,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Why run each eval task several times in CI?",
         [
-          "Agent runs are nondeterministic, so a single pass or fail can be noise",
-          "CI systems require at least three runs per job",
-          "Repeating the task teaches the agent to do it better",
+            "CI runners are flaky, so every job should be repeated to be safe",
+            "Agent runs are nondeterministic, so a single pass or fail can be noise",
+            "Each repeat run fine-tunes the agent a little, so scores improve over time",
         ],
-        0,
+        1,
         "Multiple trials separate real regressions from bad luck. Track pass counts per task, not a single coin flip.",
       ),
       cel("Gatekeeper", 35, "Your agents can't regress without you knowing."),
@@ -755,11 +755,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Users rarely click thumbs-down. What is a stronger implicit sign that a support agent failed?",
         [
-          "The user rephrased the same request or asked for a human right after the answer",
-          "The conversation was short",
-          "The agent used several tools",
+            "The agent used many tools and took longer than usual to answer",
+            "The user rephrased the same request or asked for a human",
+            "The conversation ended in fewer turns than the week before",
         ],
-        0,
+        1,
         "Behavior speaks louder than buttons. Rephrasing, retries, escalation and abandonment are strong signals worth sampling on.",
       ),
       cel("Night Watch", 40, "You can keep an eye on agents in the wild."),
@@ -816,11 +816,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Why does a computer-use agent take a fresh screenshot after every action?",
         [
-          "The screen may or may not have changed, and the agent must see which before deciding the next step",
-          "Screenshots keep the remote session from timing out",
-          "To build a video recording for the user",
+            "Screenshots keep the remote session alive, since idle desktops time out quickly",
+            "Each screenshot is cheap, and more pictures always make the model more accurate overall",
+            "Its click may have changed the screen or failed, and it can only tell by looking",
         ],
-        0,
+        2,
         "The agent has no other way to know what its click did. Acting on an old picture of the screen is how agents click on things that are no longer there.",
       ),
       cel("Screen Reader", 30, "You know how an agent sees and acts on a screen."),
@@ -865,11 +865,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "You must automate a web flow that changes rarely and is always the same steps. What is the best approach?",
         [
-          "A deterministic script, for example with Playwright, using an agent only for the parts that vary",
-          "A computer-use agent on every run, since it adapts to anything",
-          "Recording mouse positions once and replaying them",
+            "A computer-use agent on every run, since it adapts if the page ever changes",
+            "A script for the fixed steps, with an agent only for the parts that vary",
+            "Record the mouse positions once and replay them on every run",
         ],
-        0,
+        1,
         "Scripts are cheap, fast and repeatable for fixed flows. Agents earn their cost on the messy, variable parts. Replayed coordinates break as soon as anything moves.",
       ),
       cel("Right Door", 30, "You pick APIs first and browsers when it counts."),
@@ -919,11 +919,11 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Why is 'wait 3 seconds' a weak way to handle page loads?",
         [
-          "It is too short on slow loads and wasted time on fast ones; waiting for a specific condition is faster and more reliable",
-          "Browsers block sleep commands from automation tools",
-          "Sleeping uses more tokens than taking screenshots",
+            "Browsers block sleep commands, so the script would silently skip the wait",
+            "Waiting adds tokens, so the agent should act immediately and retry on failure",
+            "It is too short on slow loads and wasteful on fast ones; wait for a condition",
         ],
-        0,
+        2,
         "Wait for what you actually need: an element visible, a value present, a request finished. Then act.",
       ),
       cel("Steady Hands", 35, "Your browser agents check their work at every step."),
@@ -983,9 +983,9 @@ export const ENG_MULTI_EVALS_CUA: Record<string, Lesson[]> = {
       quiz(
         "Which defense still limits the damage if a prompt injection fools the model?",
         [
-          "Least privilege: no saved logins, a domain allowlist, and approval gates on irreversible actions",
-          "A system prompt telling the model to ignore injected instructions",
-          "Only visiting sites that use HTTPS",
+            "Least privilege: no saved logins, a domain allowlist, approval before irreversible steps",
+            "A strong system prompt telling the model to ignore any instructions it finds on web pages",
+            "Only browsing sites that use HTTPS and have a valid certificate on every page",
         ],
         0,
         "Prompts help but can be beaten. Limits enforced outside the model hold even when the model is fooled. HTTPS protects the connection, not the content.",

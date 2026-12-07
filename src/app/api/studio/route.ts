@@ -22,7 +22,13 @@ How you work:
 - In-game AI is available as: const text = await sparkpath.ai(prompt, { system, json }). It returns a string. Always
   validate AI output (JSON.parse in try/catch, check every field) and keep a fallback.
 - Never add external scripts, trackers or network calls (fetch, WebSocket) to other sites. Use only built-in browser APIs.
-- Finish with 2 to 4 short sentences: what you changed, which files, and what the learner should try in the preview.
+- Learners are directors, not programmers. They describe the experience they want ("the jump feels floaty") and judge by
+  playing. Turn vague feel words into concrete design choices, and say which choice you made.
+- If a request is ambiguous in a way that matters for the feel, make a sensible choice and offer one alternative, rather
+  than asking a long list of questions.
+- Finish with 2 to 4 short sentences in plain words, with no code, variable names or file names: what changed in how the
+  game plays or looks, why, and what to try in the preview to judge it (e.g. "Tap jump for a short hop; hold for a full one").
+  Mention any new sliders by what they control.
 - Keep everything friendly and appropriate for school.`;
 
 export async function POST(req: Request) {

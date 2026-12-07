@@ -43,11 +43,11 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "An AI assistant drafts a paragraph for a brief and includes a case name, a court and a quote. What is the right next step?",
         [
-          "Look the case up in an official or trusted legal database and read the actual opinion before relying on it",
-          "Keep it, since the name and court look realistic and well formatted",
-          "Ask the AI whether it is sure; if it says yes, cite it",
+            "Keep it, since a real-looking name, court and quote are rarely all invented",
+            "Ask the AI to give the full citation and page, and keep it if they are consistent",
+            "Find the case in a trusted legal database and read the actual opinion first",
         ],
-        0,
+        2,
         "Fluent and realistic is exactly how fake citations look. Only the real opinion can confirm the case exists and says what the draft claims. Asking the AI to vouch for itself is not verification.",
       ),
       quiz(
@@ -107,9 +107,9 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "A colleague says: 'The AI gave a quote from the opinion with a page number, so it must be real.' What is wrong with that?",
         [
-          "Nothing, a page number proves the source exists",
-          "Quotes and page numbers can be invented just as easily as names, so the quote must be matched against the actual opinion",
-          "Only the case name can be fake, not the quote",
+            "Nothing, since a page number is hard to invent and shows it came from a real text",
+            "Quotes and page numbers can be invented too; check them against the actual opinion",
+            "The quote may be real but the page number wrong, so only the page needs checking",
         ],
         1,
         "Anything text-shaped can be fabricated, including quotes, pin cites and holdings. Only the primary source confirms them.",
@@ -117,9 +117,9 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "Which research habit is safest?",
         [
-          "Paste the AI's list of cases into the brief and clean up the formatting",
-          "Use AI to explain the legal concept, then find and read the controlling authority yourself and confirm it is still good law",
-          "Ask two different AI tools and cite the cases both agree on",
+            "Spot-check a couple of the AI's cases and cite the rest if those hold up",
+            "Use AI to explain the concept, then read the controlling authority and check it is current",
+            "Ask two different AI tools and cite only the cases that both of them agree on and format correctly",
         ],
         1,
         "Two models can agree on the same invented case. Agreement is not verification. Reading the real source and checking its current status is.",
@@ -173,11 +173,11 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "The AI says a contract has no termination for convenience clause. What is the best next step?",
         [
-          "Trust it, because the AI read the whole document",
-          "Search the document yourself for termination terms and defined terms, since a missed clause is a known risk",
-          "Delete the termination section from the playbook",
+            "Search the document yourself, since a missed clause is a known AI risk",
+            "Trust it, since the AI read the whole document from the first page to the last",
+            "Ask the AI to confirm, and accept the answer if it repeats the same result",
         ],
-        1,
+        0,
         "'Not found' can mean absent or simply missed, especially in long documents or under different wording. A person confirms before relying on it.",
       ),
       cel("Redline Ready", 35, "You use a playbook and keep the lawyer in charge of the redline."),
@@ -208,19 +208,19 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "A junior associate wants to paste a client's case notes into a free consumer chatbot to save time. What is the best response?",
         [
-          "Fine, as long as they delete the chat afterwards",
-          "Stop: use only a firm-approved tool covered by an agreement that fits confidentiality duties, and ask the supervising lawyer first",
-          "Fine, if they remove just the client's last name",
+            "Fine, as long as they delete the chat afterwards and switch off chat history in the settings first",
+            "Fine, if they remove the client's name and identifying details like the address",
+            "Stop: use only a firm-approved tool with a suitable agreement, and ask the supervising lawyer",
         ],
-        1,
+        2,
         "Deleting a chat does not undo disclosure, and removing one name rarely anonymizes a case. The firm's approved tools and policies decide, with the supervising lawyer's guidance.",
       ),
       quiz(
         "Why might enterprise AI tools be treated differently from free consumer ones in a law firm?",
         [
-          "They never make mistakes, so review is unnecessary",
-          "They can come with contract terms about retention, access and training that a firm can check against its confidentiality duties",
-          "Using any AI tool automatically waives privilege",
+            "They are more accurate, so lawyers need to review their output less closely",
+            "They can come with contract terms on retention, access and training that a firm can vet",
+            "Any use of a consumer tool automatically waives privilege, enterprise tools do not",
         ],
         1,
         "Contract terms and controls matter. Enterprise tools still make mistakes, and privilege questions depend on the facts and jurisdiction, so the firm decides with its own counsel.",
@@ -253,21 +253,21 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "A client letter says the 'deadline to respond is 30 days.' The AI's plain-language version says 'you have about a month.' What should the lawyer do?",
         [
-          "Accept it, since a month is close enough",
-          "Restore the exact deadline or date, because approximate wording can change the client's rights",
-          "Remove the deadline altogether to keep the letter short",
+            "Restore the exact deadline or date, because approximate wording can affect rights",
+            "Accept it, since a month is a clearer way for most clients to understand",
+            "Keep it, and add the word 'about' to the letter so the client knows it is approximate",
         ],
-        1,
+        0,
         "Deadlines are precise. Simplifying should never blur a date or condition that has legal effect.",
       ),
       quiz(
         "Which line belongs in an AI-drafted client explainer?",
         [
-          "You will almost certainly win, so there is no need to worry",
-          "This is general information about how this kind of clause works. Please contact us to discuss your situation",
-          "You should sign this today to avoid problems",
+            "Based on what you told us, you will almost certainly win, so there is no need to worry",
+            "You should sign this today, as the other side is unlikely to offer better terms",
+            "This is general information about this kind of clause. Contact us about your situation",
         ],
-        1,
+        2,
         "Predictions and instructions to a specific client are legal advice and require a lawyer's judgment. General information with a clear next step is appropriate.",
       ),
       cel("Plain Speaker", 30, "You make the law readable without changing what it means."),
@@ -300,19 +300,19 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "Why do clinical AI tools usually keep a clinician in the loop?",
         [
-          "Because clinicians enjoy reviewing every output",
-          "Because the tool can be wrong, patients differ, and a licensed professional must interpret results and be accountable",
-          "Because AI cannot do anything without a human pressing a key",
+            "Because the tool can be wrong, patients differ, and a clinician is accountable",
+            "Because the tool is too slow to run without someone waiting on each result",
+            "Because the tools are only accurate when a clinician re-enters the data by hand",
         ],
-        1,
+        0,
         "The tool may be wrong or may not fit this patient. A clinician weighs the output against the whole picture and carries responsibility for the decision.",
       ),
       quiz(
         "A friend asks you to put their symptoms into a chatbot and tell them what illness they have. What is the best response?",
         [
-          "Do it and trust the answer if it sounds confident",
-          "Explain that a chatbot cannot diagnose, and encourage them to speak with a clinician, or seek urgent care if symptoms are severe",
-          "Ask three different chatbots and pick the majority answer",
+            "Do it with their age and history added, and treat the answer as a solid starting point to act on",
+            "Explain a chatbot cannot diagnose, and urge them to see a clinician, or urgent care if severe",
+            "Ask three different chatbots and go with whichever diagnosis most of them agree on",
         ],
         1,
         "A chatbot cannot examine anyone or take responsibility for a diagnosis. A professional, or urgent care for serious symptoms, is the right route.",
@@ -353,9 +353,9 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "An AI note says the patient 'denies chest pain', but the clinician does not remember asking. What now?",
         [
-          "Leave it, since the AI probably heard something",
-          "Treat it as an error to be corrected before signing, and fix the note from the clinician's actual recollection or the source recording",
-          "Delete the whole note and start from nothing",
+            "Leave it in, since the AI probably heard it in the room and the clinician forgot",
+            "Treat it as an error: correct the note from the clinician's memory or the recording before signing",
+            "Keep it, but add a line to the note saying the statement was AI generated and has not been verified",
         ],
         1,
         "Tools can invent or misattribute statements. The clinician verifies and corrects each point against the source before signing.",
@@ -401,21 +401,21 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "An AI summary lists a study with authors, journal and year to support a claim. What should you do before using it?",
         [
-          "Use it, because it includes a journal name and year",
-          "Find the actual paper in a trusted database and confirm it exists and says what the summary claims",
-          "Ask the AI to rewrite the reference in a different style",
+            "Use it, because a named journal, authors and a year make it very likely to be real",
+            "Search the paper's title in a general search engine, and use it if anything comes up",
+            "Find the actual paper in a trusted database and check it says what the summary claims",
         ],
-        1,
+        2,
         "Invented references can look complete. Only the real paper confirms it exists and supports the claim.",
       ),
       quiz(
         "A study found that people who drank more coffee had fewer headaches (observational). Which statement is most accurate?",
         [
-          "Coffee prevents headaches",
-          "Coffee drinking and fewer headaches were associated in this study; it does not show coffee is the cause",
-          "Headaches make people stop drinking coffee, which proves nothing",
+            "Coffee and fewer headaches were associated here; the study does not show coffee is the cause",
+            "Coffee prevents headaches, since the people who drank more coffee had fewer of them in the study",
+            "Headaches cause people to drink less coffee, so the true direction is the reverse",
         ],
-        1,
+        0,
         "Observational studies show associations. Other factors, or reverse causes, can explain them, so causal claims need stronger designs.",
       ),
       cel("Evidence Reader", 35, "You read past the smooth summary to the design and the limits."),
@@ -469,9 +469,9 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "A hospital finds its new tool performs well overall but worse for one patient group. What is a sensible response?",
         [
-          "Keep using it, since the overall average is good",
-          "Investigate and address the gap, limit use where it is unsafe, and keep clinicians checking those patients",
-          "Hide the finding to avoid worrying staff",
+            "Keep using it as is, since the overall average is good and one group is only a small share of patients",
+            "Investigate the gap, limit use where it is unsafe, and keep clinicians checking those patients",
+            "Stop using it everywhere and never use any AI tool in patient care again",
         ],
         1,
         "A strong average can hide harm to a group. The gap should be investigated and use limited or adjusted, with transparency and clinician oversight.",
@@ -517,11 +517,11 @@ export const FIELD_5: Record<string, Lesson[]> = {
       quiz(
         "A colleague says: 'I removed the patient's name, so it's anonymous.' Why might that not be enough?",
         [
-          "Names are the only thing that identifies a person",
-          "Other details, such as dates, locations, record numbers or a rare condition, can still point to one person",
-          "It is always enough if the tool is popular",
+            "Removing a name is enough only if the tool promises it does not store anything",
+            "Names are the only identifiers, so it is anonymous once the name is removed",
+            "Dates, locations, record numbers or a rare condition can still point to one person",
         ],
-        1,
+        2,
         "Identification can come from combinations of details. Follow your organization's de-identification rules, and use approved tools for anything sensitive.",
       ),
       cel("Privacy Guardian", 30, "You protect patient information before you type, not after."),

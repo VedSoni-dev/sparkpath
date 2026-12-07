@@ -42,12 +42,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "What does 'open-weight' usually mean?",
-        [
-          "The trained model files are published so anyone can download and run them",
-          "The company publishes every bit of data it trained on",
-          "The model is free of any rules or license terms",
-        ],
-        0,
+        ["The company publishes all the data and code it trained the model on", "The trained model files are public, so anyone can download them", "The model is free to use for any purpose, with no license terms"],
+        1,
         "Open-weight means the model itself is shared. The training data often isn't, and most open models still come with a license you should read.",
       ),
       cel("Model Matchmaker", 30, "You can weigh convenience against control like a pro."),
@@ -75,12 +71,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Your phone offers a feature that 'may send requests to the cloud for complex tasks'. What does that tell you?",
-        [
-          "Simple requests stay on the phone, but harder ones may leave it, so check the privacy settings",
-          "Nothing ever leaves the phone",
-          "Every request is always sent to the cloud",
-        ],
-        0,
+        ["Nothing leaves the phone, since the feature says 'may' only for legal reasons", "Simple requests stay local, harder ones may leave the phone, so check settings", "Every request is sent to the cloud, and the on-device part is only for show"],
+        1,
         "Many devices mix both. Read the settings so you know when your data stays local and when it travels.",
       ),
       chat(
@@ -120,12 +112,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Learning from people's preferences can backfire. How?",
-        [
-          "The model may learn to tell people what they want to hear instead of what's true",
-          "The model forgets how to write sentences",
-          "The model stops answering any questions",
-        ],
-        0,
+        ["People's ratings are too noisy, so the model gets worse at grammar", "The model copies each rater's writing style and loses its own voice", "The model may learn to tell people what they want to hear, not what's true"],
+        2,
         "People sometimes reward flattering or confident answers. Builders work hard to reward honesty, but it's why you should still check important facts.",
       ),
       sort(
@@ -187,12 +175,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "A team finds their model works worse for older users. What's the most useful first step?",
-        [
-          "Check whether older users were underrepresented in the data and tests",
-          "Tell older users to phrase things differently",
-          "Make the model sound more confident",
-        ],
-        0,
+        ["Tell older users to phrase their requests in a simpler way", "Make the model sound more confident so it seems more reliable", "Check whether older users were missing from the data and tests"],
+        2,
         "Start by measuring: test results split by group often reveal who was missing from the data.",
       ),
       chat(
@@ -234,12 +218,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "You built a habit to work around an old limit, like splitting long texts into chunks. An update removes that limit. What should you do?",
-        [
-          "Re-test the simple way, since your workaround may no longer be needed",
-          "Keep the workaround forever, it worked before",
-          "Stop using AI for that task",
-        ],
-        0,
+        ["Keep the workaround, since it has always worked and changing risks bugs", "Stop using AI for that task until you've read the full update notes", "Re-test the simple way, your workaround may be unneeded now"],
+        2,
         "Old workarounds can quietly cost you time. When a limit lifts, try the direct approach again.",
       ),
       chat(
@@ -287,12 +267,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "A new feature worked great on your first try. What's the smart next step before relying on it?",
-        [
-          "Try it on a few more real tasks, including a tricky one",
-          "Use it for everything important from now on",
-          "Tell everyone it's perfect",
-        ],
-        0,
+        ["Use it for everything important from now on, it clearly works", "Try it on a few more real tasks, including a tricky one", "Ask the tool's makers whether it's reliable for your tasks"],
+        1,
         "One good result can be luck. A few varied tries, including a hard one, show whether it's reliable.",
       ),
       chat(
@@ -357,12 +333,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Your agent ignores a rule you're sure you gave it. What do you check first?",
-        [
-          "Log the exact assembled input for that turn and see if the rule is in it",
-          "Switch to a larger model",
-          "Repeat the rule three times in the user message",
-        ],
-        0,
+        ["Switch to a larger model, since it will follow instructions better", "Repeat the rule three times in the user message so it sticks", "Log the exact input for that turn and check whether the rule is in it"],
+        2,
         "Most 'the model ignored me' bugs are 'the model never saw it'. Log the full request per turn and read it.",
       ),
       cel("Context Reader", 35, "You see what the model sees. That's the whole game."),
@@ -430,12 +402,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Why reserve part of the window for the model's output?",
-        [
-          "Output tokens count against the same limit, so a full context can cut the answer off",
-          "Output is free, the reserve is just for safety margin",
-          "Models write better when the window is empty",
-        ],
-        0,
+        ["Output is billed separately, so the reserve only helps with cost", "Longer inputs make models write shorter, lower-quality answers", "Output shares the same limit, so a full window cuts the answer off"],
+        2,
         "Input and output share the window. Leave room or the reply gets truncated mid-edit, which is worse than no edit.",
       ),
       cel("Token Treasurer", 35, "You spend context like a budget, not a dumping ground."),
@@ -520,12 +488,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "When is stuffing the better choice?",
-        [
-          "For a short style guide the agent needs on nearly every turn",
-          "For a 2,000-page product manual",
-          "For a codebase that changes every hour",
-        ],
-        0,
+        ["For a 2,000-page manual the agent only sometimes needs", "For a short style guide needed on nearly every turn", "For a codebase that changes every hour while the agent runs"],
+        1,
         "Small, stable and always relevant: preload it. Big, changing or rarely needed: retrieve it just in time.",
       ),
       cel("Just-in-Time Hero", 40, "You give agents a map and a flashlight, not the whole library."),
@@ -605,12 +569,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Which is usually the safest thing to remove first?",
-        [
-          "Old tool outputs the agent has already acted on, replaced by short stubs",
-          "The user's original request",
-          "The system prompt",
-        ],
-        0,
+        ["The user's original request, since the latest turns matter more", "The system prompt, since the history already contains its rules", "Old tool outputs already acted on, replaced by short stubs"],
+        2,
         "Bulky, already-used tool results are low value per token. The goal and constraints are the last things to cut.",
       ),
       cel("Compaction Captain", 40, "Your agents can work all day without forgetting why."),
@@ -677,12 +637,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Your cache hit rate dropped to near zero after a refactor. What's a likely cause?",
-        [
-          "Tools are now serialized from an unordered map, so their order changes between requests",
-          "The user messages got longer",
-          "The model's replies got shorter",
-        ],
-        0,
+        ["The user messages got longer, which pushes past the cache limit", "The model's replies got shorter, so there is less to cache", "Tools now come from an unordered map, so their order changes per request"],
+        2,
         "Non-deterministic ordering (map iteration, unsorted JSON keys) silently changes the prefix. Serialize deterministically and watch the cache-read numbers in your usage logs.",
       ),
       cel("Cache Keeper", 40, "Stable first, volatile last. Your agents just got faster and cheaper."),
@@ -752,12 +708,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Your agent 'forgot' a preference the user gave last week, even though it's saved in the database. Most likely cause?",
-        [
-          "The harness never retrieved it into this session's context",
-          "The model's weights lost it",
-          "The context window was too large",
-        ],
-        0,
+        ["The model's weights drifted since last week and lost the preference", "The harness never loaded it into this session's context", "The database record expired because it was saved the week before"],
+        1,
         "Stored is not the same as seen. Check your load or retrieval step before blaming the model.",
       ),
       cel("Memory Mapper", 35, "You know where memories live and how they get back in."),
@@ -903,12 +855,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "Why store a timestamp and source with every memory?",
-        [
-          "So the agent can resolve conflicts, spot stale facts and cite where a memory came from",
-          "Embeddings require a date field to work",
-          "It makes the vector search faster",
-        ],
-        0,
+        ["Embeddings require a date field before they can be indexed", "It makes vector search faster because the index can skip old rows", "So the agent can resolve conflicts, spot stale facts and cite its source"],
+        2,
         "Memories without provenance are rumors. Metadata turns them into evidence.",
       ),
       cel("Recall Engineer", 40, "Your agent remembers the right thing, with receipts."),
@@ -1003,12 +951,8 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
       ),
       quiz(
         "A user says 'forget everything about my health condition'. What does a well-built system do?",
-        [
-          "Delete the matching memories (and derived summaries), confirm, and stop re-saving them",
-          "Hide them from the user's view but keep using them",
-          "Tell the user memories can't be removed",
-        ],
-        0,
+        ["Hide them from the user's view but keep using them quietly", "Delete the memories and summaries built from them, then confirm", "Tell the user memories can't be removed once they're saved"],
+        1,
         "Deletion must actually remove the data, including copies in summaries and indexes. Design memory so it can be listed, edited and deleted from day one.",
       ),
       cel("Wise Forgetter", 45, "You build memory that's useful, private and hard to poison."),

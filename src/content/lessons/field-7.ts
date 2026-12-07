@@ -35,9 +35,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "An AI assistant says 'Clause 6.3.2 of the standard requires a minimum safety factor of 2.0.' What should you do?",
         [
-          "Copy it into the design report, since the clause number looks specific",
-          "Open the current edition of the standard and read the clause yourself before relying on it",
-          "Ask the AI to confirm it is sure, and accept a yes",
+            "Copy it in, since a clause number that specific is unlikely to be invented",
+            "Open the current edition and read the clause yourself before relying on it",
+            "Ask the AI for the clause wording and use it if the wording matches your memory",
         ],
         1,
         "A confident clause number is not evidence. Models can blend editions or invent clauses, and asking if it is sure just gets more confidence. The controlled document is the source.",
@@ -45,11 +45,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Which job is the best fit for AI in the requirements stage?",
         [
-          "Deciding what safety factor the final design must have",
-          "Turning 40 pages of messy meeting notes into a first-draft requirements table with open questions",
-          "Certifying that the requirements are complete",
+            "Deciding which safety factor the final design should use, based on similar past projects",
+            "Checking the draft requirements are complete, so the team can skip the review meeting",
+            "Turning 40 pages of messy meeting notes into a draft requirements table",
         ],
-        1,
+        2,
         "Summarising and structuring text is low-risk and easy to check. Setting safety factors and declaring completeness are engineering judgments that belong to the responsible engineer.",
       ),
       cel("Spec Sharpener", 30, "You use AI to sharpen requirements and still read the standard yourself."),
@@ -104,11 +104,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Your AI gives a final answer of '4.2' for a stress. What is the first thing missing?",
         [
-          "A unit and the inputs and assumptions that produced it",
-          "A friendlier explanation",
-          "A second AI to agree with it",
+            "A longer and more detailed explanation in friendlier wording",
+            "A unit and the inputs and assumptions that produced it",
+            "A second AI to run the same calculation and agree",
         ],
-        0,
+        1,
         "A number without a unit is not an engineering result. Without inputs and assumptions you cannot check or reproduce it, and a second AI can share the same error.",
       ),
       cel("Number Skeptic", 35, "You check units, magnitude and method before trusting a figure."),
@@ -213,9 +213,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Before pasting a client's unreleased drawing into a chatbot, what should you check first?",
         [
-          "Whether your contract and company policy allow sharing it with that tool",
-          "Whether the drawing looks tidy",
-          "Whether the chatbot has a long context window",
+            "Whether your contract and company policy allow sharing it with that tool",
+            "Whether the drawing is tidy and labelled clearly enough for the chatbot to read",
+            "Whether the chatbot has a long enough context window for the whole drawing set",
         ],
         0,
         "Client designs are often covered by confidentiality agreements. Use only approved tools and share only what you are permitted to.",
@@ -272,11 +272,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "A junior engineer wants to put 'verified by AI' as the sign-off on a calculation for a rooftop anchor. What is the best response?",
         [
-          "Allow it if the AI shows its working",
-          "Have a qualified, accountable engineer independently review and sign, and record how AI was used",
-          "Replace the calculation with a larger anchor and skip review",
+            "Allow it if the AI shows its full working and lists the standards it used",
+            "Allow it once a second AI tool has checked the same calculation and agrees with the answer",
+            "Have a qualified engineer independently review and sign, and record where AI helped",
         ],
-        1,
+        2,
         "A tool cannot verify in the professional sense. A named, qualified person must review, and the record should show where AI helped.",
       ),
       cel("Safety First", 40, "You know where AI helps and where a licensed engineer must decide."),
@@ -329,11 +329,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Why ask the AI for three contrasting directions instead of one best idea?",
         [
-          "So you and the client can react and learn what you actually prefer",
-          "Because three is the maximum it can produce",
-          "Because the first idea is always wrong",
+            "Because the AI gives its most accurate result when asked for several at once",
+            "So you and the client can react and learn what you actually prefer",
+            "Because the first idea an AI gives is usually wrong, so you need spares",
         ],
-        0,
+        1,
         "Contrast gives people something to push against. Their reactions (more of this, less of that) become the real brief.",
       ),
       cel("Concept Explorer", 30, "You get range from AI and keep the design thinking human."),
@@ -377,21 +377,21 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Your generator produced a lovely image with a floating staircase. A client loves it. What should you do?",
         [
-          "Promise it, since the client likes it",
-          "Check with the structural engineer and cost it before showing it as a real option, and mark the image as concept only",
-          "Remove the stairs from the project to avoid the issue",
+            "Check it with the structural engineer and cost it before showing it as an option",
+            "Keep the image, add a footnote saying 'concept only', and let the client choose first",
+            "Redraw the staircase by hand to look more realistic, then present it as planned",
         ],
-        1,
+        0,
         "The picture creates an expectation. Structural feasibility, cost and code are real questions that must be answered before anyone treats the image as a plan.",
       ),
       quiz(
         "You want to keep the shape of your massing model and just test different facade materials. Which approach fits?",
         [
-          "Describe the whole building again from scratch each time",
-          "Start from a screenshot of your own massing model and change only the facade description",
-          "Ask for a random new building each round",
+            "Describe the whole building from scratch each time, with only the facade wording changed",
+            "Ask for several new buildings each round and pick the facade you like best",
+            "Start from a screenshot of your massing model and change only the facade wording",
         ],
-        1,
+        2,
         "Using your own model as the starting reference holds proportion and layout steady, so only the variable you chose changes.",
       ),
       cel("Responsible Iterator", 30, "You iterate on purpose and label what the images really are."),
@@ -429,9 +429,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "An assistant states a minimum corridor width as a specific number and says it is 'the code requirement'. What is the best use of that number?",
         [
-          "Use it on the drawings, since it sounded sure",
-          "Treat it as a lead and verify it in the code edition adopted where the building will be built",
-          "Ignore all numbers from any assistant forever",
+            "Use it on the drawings, since a specific number is unlikely to be a guess",
+            "Treat it as a lead and verify it in the code edition adopted for the site",
+            "Ignore it, because assistants cannot be trusted with any numbers from a code",
         ],
         1,
         "It may be right for another place or edition, or wrong for this building type. Verify against the adopted code and ask the authority when in doubt.",
@@ -439,11 +439,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "You ask an assistant to cross-check a finish schedule against the specification. What makes this most reliable?",
         [
-          "Paste both documents and ask it to list mismatches, then you confirm each one",
-          "Ask it from memory what the schedule probably says",
-          "Ask for a yes or no on whether they match",
+            "Ask it from memory what the finish schedule probably says about each room and the spec",
+            "Ask it for a yes or no on whether the two documents match, then move on",
+            "Paste both documents and ask it to list mismatches, then you confirm each one",
         ],
-        0,
+        2,
         "Giving it both texts and asking for a list of specific mismatches gives you items to confirm. A yes or no hides what it missed.",
       ),
       cel("Document Detective", 30, "You speed up the paperwork and verify the rules at the source."),
@@ -481,9 +481,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "The AI wrote a summary saying the project 'will finish in 8 weeks'. Your schedule says 11 weeks. What should you do?",
         [
-          "Send it, since the AI wrote it fluently",
-          "Correct it to match your schedule and check every number in the summary against the project documents",
-          "Change the project schedule to match the AI",
+            "Send it, since the AI read the full project file and wrote the summary so fluently",
+            "Correct it to your schedule and check every number against the project documents",
+            "Change the project schedule to 8 weeks, since the AI may have seen newer data",
         ],
         1,
         "The project documents are the truth. Fluent text can contain wrong figures, so every date, price and quantity must be checked before it reaches a client.",
@@ -491,9 +491,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Which detail is best to give an AI when you want it to tailor a presentation?",
         [
-          "Who the audience is, what they already know and what decision they need to make",
-          "Only the name of the project",
-          "A request to make it sound impressive",
+            "Who the audience is, what they already know and what decision they need to make",
+            "The project name, the style you like and a request to make it sound impressive",
+            "The full slide deck from last time, so the AI can copy the same length and tone",
         ],
         0,
         "Audience, knowledge and decision let the assistant choose the right content, level and next step.",
@@ -526,11 +526,11 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "A client asks whether the concept images were made with AI. What is the best answer?",
         [
-          "Say no, since you edited them afterwards",
-          "Tell them honestly which parts used AI and what you did yourself, and check your contract about disclosure",
-          "Refuse to answer",
+            "Say no, since you edited every image afterwards and the final work is yours",
+            "Say they are 'digitally created', which is technically true and avoids a long discussion",
+            "Tell them honestly which parts used AI and what you did, and check your contract",
         ],
-        1,
+        2,
         "Honest disclosure builds trust and avoids misrepresenting your work. Contracts may also have terms about AI use that you must follow.",
       ),
       compare(
@@ -550,9 +550,9 @@ export const FIELD_7: Record<string, Lesson[]> = {
       quiz(
         "Which record best supports your claim of authorship if someone asks?",
         [
-          "A screenshot of the final render only",
-          "Your sketches, versions, prompts and the decisions you made and why",
-          "Nothing, since the tool saves it all",
+            "The final render saved in high resolution with your name on it",
+            "Your sketches, versions, prompts and the decisions you made and why",
+            "The tool's own account history, since it saves every image you made there",
         ],
         1,
         "Process records show what you contributed. A final image alone shows nothing about how it was made.",

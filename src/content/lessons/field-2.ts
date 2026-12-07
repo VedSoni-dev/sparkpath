@@ -122,11 +122,11 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "A SUMIFS grand total on the Summary is 1,284,300 but a pivot table on the same data says 1,301,900. What do you do first?",
         [
-          "Trust the formula because it came from an agent and it did not error",
-          "Find the gap of 17,600: filter for rows the SUMIFS conditions skip, such as blanks, text numbers or misspelled regions",
-          "Subtract 17,600 as a manual adjustment so the two match",
+          "Trust the SUMIFS, since the agent wrote it and it ran without errors, and treat the pivot as the odd one out",
+          "Add 17,600 as a manual adjustment line so the Summary and the pivot agree, and note it for next month",
+          "Hunt for the 17,600 gap: look for rows the SUMIFS skips, like blanks, text numbers and misspelled regions",
         ],
-        1,
+        2,
         "A gap means some rows fall outside your conditions. Find them. Plugging the difference hides the problem and it will return next month.",
       ),
       sort(
@@ -188,9 +188,9 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "After cleaning, the clean file has 2,853 rows but the export had 2,904. What proves nothing was lost by accident?",
         [
-          "The clean file opens without errors",
-          "The counts add up: clean + review + removed = original, and removed rows are saved somewhere you can read",
-          "The agent says it is confident in the result",
+          "The script ran with no errors, the clean file opens, and the first rows look sensible",
+          "The counts add up: clean + review + removed = original, and removed rows are saved where you can read them",
+          "The agent says it is confident and lists the 51 rows it dropped as duplicates in its summary",
         ],
         1,
         "Row-count reconciliation is the cheapest and strongest cleaning check. A confident summary is not evidence.",
@@ -348,11 +348,11 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "Which README line is the most useful for whoever runs the report next month?",
         [
-          "This report is awesome and was built by AI",
-          "Put the export in inputs/, run build_report.py, then confirm all five checks on the Checks sheet say PASS before sharing",
-          "Contact the person who made it if something looks off",
+          "Built with an AI coding agent and tested on last month's data; message the author with any questions",
+          "Open the workbook and refresh everything; if the numbers look reasonable, send the report on",
+          "Put the export in inputs/, run build_report.py, then confirm all five checks on the Checks sheet say PASS",
         ],
-        1,
+        2,
         "A good README gives exact steps and the pass criteria, so the next person does not need to guess or ask.",
       ),
       sort(
@@ -411,11 +411,11 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "A manager asks 'how many active customers do we have?' What should you do first?",
         [
-          "Count the rows in the customers table",
-          "Agree on a definition of active, such as at least one paid order in the last 90 days, then count",
-          "Ask the AI to pick the definition that gives the biggest number",
+          "Count everyone with an account that is not closed, then footnote the definition in the report",
+          "Ask the AI to count customers with recent activity and use whatever definition it picks",
+          "Agree on a definition of active, such as one paid order in the last 90 days, then count",
         ],
-        1,
+        2,
         "The number depends entirely on the definition. Two correct analyses with two definitions give two different answers.",
       ),
       cel("Question Framer", 25, "You ask data questions that can actually be answered."),
@@ -464,11 +464,11 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "A query joins customers to orders and then takes COUNT(*) per customer. Some customers have no orders and show a count of 1. What is happening?",
         [
-          "LEFT JOIN keeps customers with no orders, and COUNT(*) counts that single NULL-filled row. COUNT(o.order_id) would give 0",
-          "Those customers each placed one order",
-          "SQL cannot count zero",
+          "The join duplicated those customers' rows, so the fix is to add DISTINCT to the count and recheck",
+          "Those customers have one order each with no order_id, so the data has missing values to fix",
+          "The LEFT JOIN keeps customers with no orders as one NULL row, and COUNT(*) counts it; COUNT(o.order_id) gives 0",
         ],
-        0,
+        2,
         "COUNT(*) counts rows, and the outer join produced one row for the customer. Counting a column from the joined table ignores NULLs.",
       ),
       sort(
@@ -591,9 +591,9 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "An analysis says customers who used the new help chat have 20 percent higher spend. What is the most careful reading?",
         [
-          "The help chat causes a 20 percent spend increase, so roll it out",
-          "They are associated, but engaged customers may be more likely to use chat and to spend, so a comparison or experiment is needed before claiming cause",
-          "The result is meaningless because averages never matter",
+          "The chat probably helps, but with no test group the size is uncertain; roll it out and watch spend",
+          "They are associated, but engaged customers may use chat and spend more anyway, so test before claiming cause",
+          "The 20 percent is likely overstated; subtract a few points for noise and report the lower figure",
         ],
         1,
         "Self-selection is a classic confounder. Association is a finding worth noting, not proof the feature works.",
@@ -670,9 +670,9 @@ export const FIELD_2: Record<string, Lesson[]> = {
       quiz(
         "Which opening line is best for a one-page data summary to a busy director?",
         [
-          "First, let me walk you through how we cleaned the data and which libraries we used",
-          "Free shipping raised average basket size by about 4 dollars in the test, but only for new customers; I recommend extending it to new customers first",
-          "The data is complicated and there are many patterns worth exploring in the future",
+          "We tested free shipping and found some interesting differences between new and returning customers, summarised below",
+          "Free shipping lifted basket size about $4, only for new customers; I recommend extending it to them first",
+          "Attached is the full analysis with the cleaning steps, the test design and every cut of the data we explored",
         ],
         1,
         "Lead with the finding and the recommendation, scoped to what the data supports. The method can sit in an appendix.",

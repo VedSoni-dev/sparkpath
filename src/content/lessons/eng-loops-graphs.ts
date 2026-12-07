@@ -52,7 +52,11 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "In one reply, the model asks for two independent tool calls: get_order and get_customer. What should the harness do?",
-        ["Run both, in parallel if safe, then send both results back before the next model call", "Run only the first call and ignore the second", "Call the model again after each tool so it can change its mind"],
+        [
+            "Run both, in parallel if safe, and return both results before the next model call",
+            "Run the first call, send its result, and let the model ask again for the second one",
+            "Run only the first, as the model will ask for the second again if it matters",
+        ],
         0,
         "Every tool call in a reply needs a matching result before the next model call. Running independent reads in parallel saves time.",
       ),
@@ -108,8 +112,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Why set a timeout on each tool call when the run already has a total time budget?",
-        ["One hung call could eat the whole budget, and the model never gets a chance to react or try another way", "Per-call timeouts make the model reason faster", "The total budget only counts model time, never tool time"],
-        0,
+        [
+            "Per-call timeouts make the model reason faster by shortening each step",
+            "One hung call can eat the whole budget before the model can react",
+            "The total budget only counts model time, so slow tools are never limited",
+        ],
+        1,
         "A per-call timeout turns a hang into an error the model can see and work around. The total budget is the backstop, not the first line.",
       ),
       cel("Budget Keeper", 35, "Your loops now end on purpose, not by accident."),
@@ -174,7 +182,11 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "A create_payment call times out. You do not know if the payment went through. What makes a retry safe?",
-        ["Send the same idempotency key on the retry so the provider returns the original payment if it already exists", "Wait 30 seconds and retry with a fresh request", "Ask the model whether it thinks the first call succeeded"],
+        [
+            "Reuse the same idempotency key so the provider returns the original if it exists",
+            "Retry right away with the same request body, since an identical request is harmless",
+            "Wait a short while, then retry with a fresh request so it is not treated as a duplicate",
+        ],
         0,
         "Timeouts are ambiguous for writes. An idempotency key lets the server deduplicate, so a retry can never charge twice.",
       ),
@@ -228,8 +240,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Why keep the plan in a tool or state field instead of just letting the model plan in its head?",
-        ["It survives context compaction, humans can see progress, and the harness can check it", "Models cannot reason without a todo tool", "It makes each model call cheaper"],
-        0,
+        [
+            "Models cannot plan at all without a dedicated todo tool to write into",
+            "It survives compaction, shows humans progress, and lets the harness check it",
+            "It makes every model call cheaper because the plan is no longer repeated in context",
+        ],
+        1,
         "An explicit plan is durable and inspectable. That matters most in long runs, where early reasoning gets summarized away.",
       ),
       cel("Reflective Builder", 40, "Plan, act, then check your work. Your agents finish what they start."),
@@ -280,8 +296,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "The agent crashed right after calling send_report_email, before the checkpoint saved. On resume, what prevents a duplicate email?",
-        ["Record the intent with an idempotency key before the side effect, then check whether it already happened on resume", "Lower the model temperature so it decides not to resend", "Never checkpoint steps that send email"],
-        0,
+        [
+            "Lower the model temperature so it decides not to resend the same report again",
+            "Checkpoint after every single tool call, so a crash can never land in between",
+            "Log the intent with an idempotency key before sending, and check it on resume",
+        ],
+        2,
         "Crashes land between 'did it' and 'wrote down that I did it'. Make side effects idempotent or checkable so a resume can tell the difference.",
       ),
       cel("Checkpoint Champ", 40, "Your agents can now run for hours and pick up right where they left off."),
@@ -337,8 +357,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "A user hits Stop while the agent is midway through a multi-file edit. What is the right behavior?",
-        ["Finish or safely cancel the current tool call, save state, append a note that the user interrupted, and wait", "Keep going, since stopping halfway leaves a mess", "Wipe the conversation so the next run starts clean"],
-        0,
+        [
+            "Kill the process immediately and discard state so nothing half-finished is kept",
+            "Safely finish or cancel the current call, save state, note the interruption, and wait",
+            "Ignore the Stop until the whole multi-file edit is done, then show the user the result",
+        ],
+        1,
         "Interrupts should be safe and resumable. The model needs to see that it was stopped, so the next instruction lands in the right context.",
       ),
       cel("Trusted Teammate", 40, "Your agents know when to act, when to ask, and when to stop."),
@@ -403,8 +427,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Your workflow keeps growing new branches for cases you could not predict, and the router is now a wall of if-statements. What does that suggest?",
-        ["That part of the task may need an agent node that can decide its own steps", "You need more if-statements", "Workflows cannot use language models"],
-        0,
+        [
+            "The router needs a bigger model so it can handle every new case in one place",
+            "You should add more branches until every unusual case has its own path",
+            "That part of the task may need an agent node that can decide its own steps",
+        ],
+        2,
         "When you cannot enumerate the paths ahead of time, let a model choose them, inside a bounded node with its own budget.",
       ),
       cel("Path Picker", 30, "You know when to draw the graph and when to let the agent drive."),
@@ -465,8 +493,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Two parallel nodes both return { docs: [...] }. The docs field uses a plain overwrite reducer. What happens?",
-        ["Whichever node finishes last wins, and the other node's docs are lost", "The graph merges both lists automatically", "The graph throws a type error at compile time"],
-        0,
+        [
+            "The graph merges both lists, since each node returned a list of docs",
+            "Whichever node finishes last wins, and the other node's docs are lost",
+            "The first node to finish is kept, and the later result is dropped to protect it",
+        ],
+        1,
         "Overwrite means last write wins. For fields that parallel branches contribute to, use an append (or merge-by-key) reducer.",
       ),
       sort(
@@ -550,7 +582,11 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Why is it worth adding a few rule-based checks before the model classifier?",
-        ["Obvious cases route instantly, cheaply and deterministically, and the model only handles the ambiguous ones", "Models cannot classify text reliably at all", "Rules make the graph harder to test"],
+        [
+            "Obvious cases route instantly and cheaply, leaving the model only the ambiguous ones",
+            "Rules are more accurate than a model on every kind of input, so the model is optional",
+            "Models cannot classify text reliably, so rules should make the final call",
+        ],
         0,
         "Layered routing is faster, cheaper and easier to debug. Rules for the obvious, a model for the fuzzy, a human for the unclear.",
       ),
@@ -633,8 +669,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Parallel branches finish in random order. How do you keep the merged output stable between runs?",
-        ["Tag each result with its item id and sort by id in the reducer", "Hope the branches finish in the same order", "Run branches one at a time to avoid the problem"],
-        0,
+        [
+            "Add a short delay to the slower branches so they tend to finish in the same order",
+            "Tag each result with its item id and sort by id in the reducer",
+            "Keep results in arrival order, since the model can cope with any order",
+        ],
+        1,
         "Deterministic joins make outputs diffable and tests reliable, without giving up the speed of parallel work.",
       ),
       cel("Fan-out Fanatic", 40, "Parallel work, careful joins. Your graphs are fast and honest."),
@@ -705,8 +745,12 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "Scores across iterations go 3, 4, 4, 4. Max iterations is 8. What is a sensible exit rule here?",
-        ["Stop when the score has not improved for 2 rounds and return the best version", "Keep going until all 8 iterations are used", "Restart the loop from scratch with a new draft"],
-        0,
+        [
+            "Keep going until all 8 iterations are used, in case the score jumps later",
+            "Stop at the first score of 4 and return it, since it matches the best so far",
+            "Stop when the score has not improved for 2 rounds and return the best version",
+        ],
+        2,
         "A plateau means more loops cost money without progress. Add a no-improvement exit alongside the hard cap.",
       ),
       cel("Loop Closer", 40, "Every loop you build now has a door out."),
@@ -779,7 +823,11 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
       ),
       quiz(
         "In a Temporal-style workflow, where does the model call belong?",
-        ["In an activity, so its result is recorded in history and replay reuses it instead of calling the model again", "Directly in the workflow code, since it is just a function call", "In a global variable that is set once at startup"],
+        [
+            "In an activity, so its result is recorded and replay reuses it instead of calling again",
+            "In the workflow code itself, since a model call is just another function call",
+            "In workflow code with a retry, so replay re-asks the model and confirms the same answer",
+        ],
         0,
         "Workflow code is replayed and must be deterministic. Model calls are not, so they run as activities whose results get recorded.",
       ),

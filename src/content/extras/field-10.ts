@@ -85,12 +85,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "A file marks missing values with '..'. The AI's code reads the column as text. What is the likely cause and fix?",
         "options": [
-          "The data are corrupt, so discard the file",
-          "The '..' strings are not numbers; tell the code to treat '..' as missing values when reading",
-          "The column should be deleted"
+          "The data are corrupt, so discard the file and look for another source of the data",
+          "The column is mostly text, so convert it by replacing each '..' with zero",
+          "'..' is read as text; tell the code to treat it as a missing value when loading"
         ],
-        "answer": 1,
-        "explain": "Missing-value codes are common in public data. Declare them when loading so the column becomes numeric."
+        "answer": 2,
+        "explain": "Missing-value codes are common in public data. Declare them as missing when loading; replacing them with zero would quietly bias your results."
       }
     ],
     "recap": [
@@ -165,12 +165,20 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
     ],
     "practice": [
       {
+        "type": "makeover",
+        "task": "Rewrite this request so the agent cannot quietly fish for a result.",
+        "weak": "Analyze the effect of minimum wage on employment and tell me what you find.",
+        "weakReply": "I tried several models. The best one shows a significant negative effect of minimum wage on employment (p = 0.03).",
+        "check": "The improved prompt states the question, outcome and comparison in advance, names the dataset and model to run first, asks the agent to log every specification it tries and report all of them, asks it to label anything extra as exploratory, and asks to see the code and data cleaning steps.",
+        "hint": "'The best one' hides how many were tried. What would you fix before it starts?"
+      },
+      {
         "type": "quiz",
         "question": "An agent runs 40 model variations and tells you the 'best' one has p = 0.04. What is the main concern?",
         "options": [
-          "Nothing, 0.04 is below 0.05",
-          "With many tries, some results look significant by chance, so the pre-specified model matters more",
-          "The agent should have run 400 variations"
+          "Nothing, as long as the agent reports that 0.04 is below the usual 0.05 threshold",
+          "Some of 40 tries will look significant by chance, so a model chosen in advance matters more",
+          "Too few were run; try 400 to check that the best model holds up"
         ],
         "answer": 1,
         "explain": "Multiple testing inflates false positives. Report all specifications you tried or stick to a plan made in advance."
@@ -278,12 +286,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "A paper's effect is 5 points with a 95% interval from -2 to 12. How should you describe it?",
         "options": [
-          "Clearly positive",
-          "Positive on average but uncertain; the data are also consistent with no effect or a small negative one",
-          "Zero"
+          "Positive: the estimate is 5 points and most of the interval lies above zero",
+          "Not significant, so there is no effect and it can be reported as zero",
+          "Positive on average but uncertain; consistent with no effect or a small negative one"
         ],
-        "answer": 1,
-        "explain": "The interval includes zero, so the result is imprecise. Report the estimate with its uncertainty."
+        "answer": 2,
+        "explain": "The interval includes zero, so the result is imprecise. Most of it lies above zero, but that is not enough to call it clearly positive, and 'not significant' does not mean 'no effect'."
       },
       {
         "type": "sort",
@@ -416,12 +424,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "The AI drafts a memo and adds 'experts agree' with no source. What now?",
         "options": [
-          "Keep it; it adds authority",
           "Remove it or replace it with a specific, sourced statement",
-          "Add 'many' before 'experts'"
+          "Keep it, since the AI probably drew it from real research it was trained on",
+          "Soften it to 'many experts agree' so it does not overclaim"
         ],
-        "answer": 1,
-        "explain": "Vague authority claims cannot be checked. Cite specific sources or cut the claim."
+        "answer": 0,
+        "explain": "Vague authority claims cannot be checked, and softening one leaves it unchecked. Cite specific sources or cut the claim."
       }
     ],
     "recap": [
@@ -496,15 +504,23 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
     ],
     "practice": [
       {
+        "type": "makeover",
+        "task": "Rewrite this request so the sentence for a policy brief matches what the evidence actually supports.",
+        "weak": "Write one sentence for our policy brief saying what this study found: tutoring raised test scores by 2 points (95% interval from -1 to 5).",
+        "weakReply": "Tutoring significantly improves test scores.",
+        "check": "The improved prompt asks for the estimate and its range to be stated, in plain language, says not to claim a proven effect or no effect, and asks for a note on how big or small the gain is in practice or what evidence would settle it.",
+        "hint": "The interval goes below zero. What should a careful sentence admit?"
+      },
+      {
         "type": "quiz",
         "question": "A study finds a 2-point gain with a 95% interval of -1 to 5. Best summary?",
         "options": [
-          "Gains of 2 points proven",
-          "Estimated gain of 2 points, but the data are also consistent with no effect",
-          "No effect"
+          "The study found a 2-point gain, which is probably real because the interval is narrow",
+          "About 2 points, but the data are also consistent with no effect",
+          "No effect, because the interval crosses zero and so the result is not significant"
         ],
         "answer": 1,
-        "explain": "Report the estimate and the range; do not over- or understate."
+        "explain": "Report the estimate and the range. A range that includes zero neither proves no effect nor proves the gain."
       },
       {
         "type": "sort",
@@ -636,12 +652,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "Which interview question is best?",
         "options": [
-          "Would you pay for this?",
-          "Tell me about the last time this went wrong and what you did",
-          "Don't you think this is a good idea?"
+          "If we built this, how much would you expect to pay for it each month?",
+          "What features would make this a must-have for you in future?",
+          "Tell me about the last time this went wrong and what you did"
         ],
-        "answer": 1,
-        "explain": "Ask about the past and about what people actually did."
+        "answer": 2,
+        "explain": "Ask about the past and about what people actually did. Questions about future spending or wish lists collect polite guesses."
       }
     ],
     "recap": [
@@ -716,6 +732,13 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
     ],
     "practice": [
       {
+        "type": "chat",
+        "goal": "You are a solo founder handing inbox triage and demo-call scheduling to an AI agent. Write the brief you would give it.",
+        "check": "The brief states the goal, what the agent may do and what it must never do (for example sending money, replying to investors or deleting email), how it will know the job is done, and when to stop and ask the founder. It should be specific, not a vague one-liner.",
+        "placeholder": "You are my assistant for the next two weeks. Your job is to sort my inbox and book demo calls with customers. You may...",
+        "hint": "Cover the goal, the limits, the finish line and when it should check with you."
+      },
+      {
         "type": "sort",
         "title": "Safe or needs a gate?",
         "bins": [
@@ -746,12 +769,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "Best first step for a new agent task?",
         "options": [
-          "Give it full admin rights",
-          "Write a brief: goal, boundaries, done criteria, and no-go areas",
-          "Let it decide what to do"
+          "Describe the goal in one sentence and let it work out the rest, then fix issues as they appear",
+          "Write a short brief: goal, limits, how you will know it is done, and what it must not touch",
+          "Start with a small, low-risk task and give it broad access so it can learn your setup"
         ],
         "answer": 1,
-        "explain": "A clear brief limits surprises."
+        "explain": "A clear brief limits surprises. Broad access and open-ended goals leave you finding problems after the fact."
       }
     ],
     "recap": [
@@ -826,6 +849,14 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
     ],
     "practice": [
       {
+        "type": "makeover",
+        "task": "Rewrite this request so the investor email is specific and honest rather than generic.",
+        "weak": "Write an email to an investor to get a meeting.",
+        "weakReply": "Dear Investor, I love everything your firm does and believe our amazing startup is the perfect fit. We are growing fast. Let's meet!",
+        "check": "The improved prompt supplies made-up facts about the startup (what it does and one real number), includes one checked fact about the investor, asks for a short email with one clear ask, and tells the AI not to invent claims or flattery and to flag anything the learner should verify.",
+        "hint": "What facts does the AI need from you, and what must it not make up?"
+      },
+      {
         "type": "sort",
         "title": "Source of each claim",
         "bins": [
@@ -857,12 +888,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "The best way to personalize an investor email?",
         "options": [
-          "Mention their portfolio by memory",
-          "Use a fact from their site and explain the fit honestly",
-          "Say you love everything they do"
+          "Name two of their portfolio companies from what the AI recalls, to show you did your homework",
+          "Open with praise for their recent blog post and keep the rest of the email generic",
+          "Cite one recent fact you checked on their site and say honestly why your company fits"
         ],
-        "answer": 1,
-        "explain": "Verified specifics beat flattery."
+        "answer": 2,
+        "explain": "Verified specifics beat flattery, and portfolio names recalled by an AI may be wrong or out of date."
       }
     ],
     "recap": [
@@ -967,12 +998,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "A bot's 'resolved' rate is high but complaints rise. What next?",
         "options": [
-          "Ignore complaints",
-          "Read sample conversations and follow-up contacts",
-          "Add more automation"
+          "Trust the high resolved rate, since complaints are a small share of all chats",
+          "Automate the complaint replies too, so customers get answers faster",
+          "Read a sample of conversations and look at who contacts support again afterwards"
         ],
-        "answer": 1,
-        "explain": "Metrics can hide poor outcomes; read real cases."
+        "answer": 2,
+        "explain": "Metrics can hide poor outcomes; read real cases and check who comes back."
       }
     ],
     "recap": [
@@ -1078,12 +1109,12 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "quiz",
         "question": "Which task is best to keep manual?",
         "options": [
-          "Formatting a spreadsheet",
-          "Telling an early customer you are shutting their feature",
-          "Sorting emails"
+          "Drafting the weekly summary of support tickets for your own review",
+          "Telling your first customer that you are retiring the feature they rely on",
+          "Sending a standard receipt after each payment, with the right amount"
         ],
         "answer": 1,
-        "explain": "Sensitive relationship moments need a person."
+        "explain": "Sensitive relationship moments need a person; routine drafts and receipts are easy to check."
       }
     ],
     "recap": [

@@ -125,8 +125,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What makes a story a choose-your-path story?",
-          options: ["The reader picks what happens next", "It has lots of pictures", "It is very short"],
-          answer: 0,
+          options: ["It has lots of colorful pictures", "It is told by more than one person", "The reader picks what happens next"],
+          answer: 2,
           explain: "The reader's choices decide where the story goes.",
         },
         { type: "celebrate", badge: "Path Picker", xp: 25, line: "You steered a story down your own path." },
@@ -204,7 +204,7 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which picture request will give the best scene?",
-          options: ["A fox", "A tiny fox reading a map by a campfire in a snowy forest", "Draw something"],
+          options: ["A really great picture of a fox, nice colors", "A tiny fox reading a map by a campfire", "Draw a fox doing something fun outside"],
           answer: 1,
           explain: "Details like who, where and what they are doing give the picture maker a lot to work with.",
         },
@@ -243,8 +243,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Why is reading your story out loud useful?",
-          options: ["You can hear what sounds bumpy or confusing", "It makes the story longer", "It means no one needs to read it"],
-          answer: 0,
+          options: ["It means nobody else needs to read it", "You can hear what sounds bumpy or confusing", "It helps you finish the story in less time"],
+          answer: 1,
           explain: "Your ears catch things your eyes miss.",
         },
         { type: "celebrate", badge: "Storyteller", xp: 30, line: "You are a real author with a story to share." },
@@ -284,8 +284,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "An AI answers in a very confident voice. Does that mean it is right?",
-          options: ["Yes, confident means correct", "No, it can sound sure and still be wrong", "Only on Tuesdays"],
-          answer: 1,
+          options: ["Yes, a sure voice means it checked its facts", "Yes, AI only speaks up when it is certain", "No, it can sound sure and still be wrong"],
+          answer: 2,
           explain: "AI can sound very sure even when it is wrong, so checking matters.",
         },
         {
@@ -380,7 +380,7 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A picture looks real. Does that mean it is real?",
-          options: ["Yes, always", "No, AI pictures can look real too", "Only if it is in color"],
+          options: ["Yes, if nothing looks strange in it", "No, AI pictures can look real too", "Yes, because AI pictures look fake"],
           answer: 1,
           explain: "Looking real is not proof. Ask where the picture came from.",
         },
@@ -426,7 +426,7 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A voice that sounds like a family member asks for something odd. What do you do?",
-          options: ["Do it quickly", "Check with a trusted grown-up first", "Reply with your secrets"],
+          options: ["Do it quickly, since it sounds like family", "Check with a trusted grown-up first", "Send a message back to find out who it is"],
           answer: 1,
           explain: "A copied voice can sound real. A trusted grown-up can help you check.",
         },
@@ -471,8 +471,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "An ad says HURRY, ONLY TODAY! What should you do?",
-          options: ["Ask a grown-up before you do anything", "Click everything", "Panic"],
-          answer: 0,
+          options: ["Click fast so you don't miss the deal", "Tell your friends so they can hurry too", "Ask a grown-up before you do anything"],
+          answer: 2,
           explain: "Rushing is a trick. Slow down and ask a trusted grown-up.",
         },
         { type: "celebrate", badge: "Ad Detective", xp: 30, line: "You can spot the tricks in an ad." },
@@ -608,8 +608,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "A sorter was only shown black cats. What might go wrong?",
-          options: ["It may not recognize an orange cat", "It will learn faster", "Nothing, ever"],
-          answer: 0,
+          options: ["It will learn faster, with fewer examples", "It may not recognize an orange cat", "It will know every cat there is"],
+          answer: 1,
           explain: "If the examples are too limited, the sorter will miss things it never saw.",
         },
         {
@@ -653,8 +653,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What can people do if an AI is unfair?",
-          options: ["Tell its makers and a grown-up so it can be fixed", "Keep it a secret", "Give up"],
-          answer: 0,
+          options: ["Stop using it and never say why", "Wait, because it will fix itself soon", "Tell a grown-up and its makers"],
+          answer: 2,
           explain: "People can speak up and ask for it to be fixed.",
         },
         {
@@ -706,8 +706,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Which is the best way to ask for help with a topic?",
-          options: ["Explain it like I'm 10, with an example", "Do my homework", "Tell me the answer to number 4"],
-          answer: 0,
+          options: ["Write my whole answer so I can copy it", "Give me the answer to number 4 only", "Explain it like I'm 10, with an example"],
+          answer: 2,
           explain: "Asking for an explanation helps you learn it yourself.",
         },
         { type: "celebrate", badge: "Explainer", xp: 25, line: "You know how to ask for a clear explanation." },
@@ -876,8 +876,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Who decides if AI can be used for an assignment?",
-          options: ["Your teacher", "The AI", "Nobody"],
-          answer: 0,
+          options: ["The AI tool itself", "Your teacher", "Whoever you ask first"],
+          answer: 1,
           explain: "Your teacher sets the rules for the class.",
         },
         { type: "celebrate", badge: "Honest Helper", xp: 30, line: "You use AI the honest, smart way." },
@@ -963,8 +963,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Who should you talk to about big feelings?",
-          options: ["A trusted grown-up", "Only a chatbot", "No one"],
-          answer: 0,
+          options: ["A chatbot that is always online", "No one, keep it inside", "A trusted grown-up"],
+          answer: 2,
           explain: "Trusted grown-ups can really listen and help.",
         },
         { type: "celebrate", badge: "Real Friends First", xp: 25, line: "You know bots are tools and people are friends." },
@@ -1001,8 +1001,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "Something online makes you feel weird. What is the best first step?",
-          options: ["Stop and tell a trusted grown-up", "Keep going quietly", "Turn up the volume"],
-          answer: 0,
+          options: ["Keep going and see what happens", "Close the app and say nothing", "Stop and tell a trusted grown-up"],
+          answer: 2,
           explain: "A grown-up can help you feel safe and sort it out.",
         },
         {
@@ -1055,8 +1055,8 @@ export const EXPLORERS: Record<string, Lesson[]> = {
         {
           type: "quiz",
           question: "What is a good way to decide how much screen time is right?",
-          options: ["Talk with a trusted grown-up", "Never stop", "Hide it"],
-          answer: 0,
+          options: ["Use it until you feel tired", "Copy what your friends do", "Talk with a trusted grown-up"],
+          answer: 2,
           explain: "A grown-up can help you make a plan that works.",
         },
         { type: "celebrate", badge: "Balance Boss", xp: 30, line: "You know how to keep screens and life in balance." },

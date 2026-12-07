@@ -46,7 +46,7 @@ const BLANK = `// A blank game: a game loop, keyboard input and one square you c
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
-const SPEED = 4; // @tweak 1..12
+const PLAYER_SPEED = 4; // @tweak 1..12
 const COLOR = "#ffcc33"; // @tweak color
 
 const keys = {};
@@ -56,10 +56,10 @@ addEventListener("keyup", (e) => (keys[e.key] = false));
 const player = { x: 380, y: 200, size: 40 };
 
 function update() {
-  if (keys.ArrowLeft || keys.a) player.x -= SPEED;
-  if (keys.ArrowRight || keys.d) player.x += SPEED;
-  if (keys.ArrowUp || keys.w) player.y -= SPEED;
-  if (keys.ArrowDown || keys.s) player.y += SPEED;
+  if (keys.ArrowLeft || keys.a) player.x -= PLAYER_SPEED;
+  if (keys.ArrowRight || keys.d) player.x += PLAYER_SPEED;
+  if (keys.ArrowUp || keys.w) player.y -= PLAYER_SPEED;
+  if (keys.ArrowDown || keys.s) player.y += PLAYER_SPEED;
   // Keep the player on screen.
   player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
   player.y = Math.max(0, Math.min(canvas.height - player.size, player.y));
@@ -89,8 +89,8 @@ const ctx = canvas.getContext("2d");
 
 // Change these, or drag the sliders in the Tweak panel.
 const PLAYER_SPEED = 6; // @tweak 2..14
-const START_FALL_SPEED = 3; // @tweak 1..10
-const SPAWN_EVERY = 40; // @tweak 10..90
+const STARTING_FALL_SPEED = 3; // @tweak 1..10
+const TIME_BETWEEN_BLOCKS = 40; // @tweak 10..90
 const PLAYER_COLOR = "#4fd1c5"; // @tweak color
 const BLOCK_COLOR = "#f56565"; // @tweak color
 
@@ -126,10 +126,10 @@ function update() {
   player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
 
   // Spawn faster as the game goes on.
-  const every = Math.max(8, SPAWN_EVERY - Math.floor(frame / 300));
+  const every = Math.max(8, TIME_BETWEEN_BLOCKS - Math.floor(frame / 300));
   if (frame % every === 0) {
     const w = 20 + Math.random() * 50;
-    blocks.push({ x: Math.random() * (canvas.width - w), y: -30, w, h: 20, vy: START_FALL_SPEED + frame / 900 + Math.random() });
+    blocks.push({ x: Math.random() * (canvas.width - w), y: -30, w, h: 20, vy: STARTING_FALL_SPEED + frame / 900 + Math.random() });
   }
   for (const b of blocks) b.y += b.vy;
   blocks = blocks.filter((b) => b.y < canvas.height);
@@ -177,8 +177,8 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 const GRAVITY = 0.6; // @tweak 0.2..1.5
-const JUMP = 12; // @tweak 6..20
-const RUN_SPEED = 4; // @tweak 2..9
+const JUMP_STRENGTH = 12; // @tweak 6..20
+const PLAYER_SPEED = 4; // @tweak 2..9
 const TILE = 32;
 const SKY = "#16222e"; // @tweak color
 const PLAYER_COLOR = "#f6ad55"; // @tweak color
@@ -241,8 +241,8 @@ function update() {
     if (keys.Enter || keys[" "]) load();
     return;
   }
-  player.vx = (keys.ArrowRight || keys.d ? RUN_SPEED : 0) - (keys.ArrowLeft || keys.a ? RUN_SPEED : 0);
-  if ((keys.ArrowUp || keys.w || keys[" "]) && player.onGround) player.vy = -JUMP;
+  player.vx = (keys.ArrowRight || keys.d ? PLAYER_SPEED : 0) - (keys.ArrowLeft || keys.a ? PLAYER_SPEED : 0);
+  if ((keys.ArrowUp || keys.w || keys[" "]) && player.onGround) player.vy = -JUMP_STRENGTH;
   player.vy = Math.min(player.vy + GRAVITY, 16);
   moveX(player);
   moveY(player);
