@@ -6,6 +6,11 @@ import { lessonsFor } from "@/content/lessons/index";
 import { CourseMeter, CourseSidebar, CourseUnits } from "@/components/CourseUnits";
 import { CourseCard } from "@/components/CourseCard";
 import { Sparky } from "@/components/Sparky";
+import { JsonLd } from "@/components/JsonLd";
+import { OG_IMAGE, SITE } from "@/lib/site";
+
+const blurb = (c: { title: string; units: string[]; level: string }) =>
+  `${c.title}: ${c.units.length} hands-on lessons (${c.level}) covering ${c.units.slice(0, 3).join(", ")} and more.`;
 
 export function generateStaticParams() {
   return COURSES.map((c) => ({ course: c.slug }));
@@ -13,7 +18,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/learn/[course]">): Promise<Metadata> {
   const c = courseBySlug((await params).course);
-  return { title: c?.title ?? "Course" };
+  if (!c) return { title: "Course" };
+  return { title: c.title, description: blurb(c), alternates: { canonical: `/learn/${c.slug}` }, openGraph: { title: c.title, description: blurb(c), url: `/learn/${c.slug}`, images: [OG_IMAGE] } };
 }
 
 export default async function CoursePage({ params }: PageProps<"/learn/[course]">) {
@@ -27,6 +33,19 @@ export default async function CoursePage({ params }: PageProps<"/learn/[course]"
 
   return (
     <main className={kids ? "kids" : ""}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: course.title,
+          description: blurb(course),
+          url: `${SITE.url}/learn/${course.slug}`,
+          educationalLevel: course.level,
+          inLanguage: "en",
+          provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+          hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${lessons.length * 15}M` },
+        }}
+      />
       <section className="band phead">
         <div className="wrap" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", alignItems: "end" }}>
           <div>

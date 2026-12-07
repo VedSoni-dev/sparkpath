@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <TopNav />
-      {children}
+      <div id="main" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
       <footer className="band" style={{ background: "var(--navy)", color: "#c9d3ea" }}>
         <div className="wrap" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", fontSize: 14 }}>
           <div>
@@ -16,6 +16,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             ["Learn", [["/learn", "All courses"], ["/learn?s=kids", "Kids"], ["/start", "Find my path"], ["/me", "My progress"]]],
             ["Labs", [["/labs/office", "Office Sim"], ["/labs/mcp", "MCP Lab"], ["/labs/code", "Code Lab"], ["/labs/agent", "Agent Builder"]]],
             ["Adults", [["/teach", "Teachers"], ["/parents", "Parents"], ["/create", "Make a lesson"]]],
+            ["Sparkpath", [["/about", "About"], ["/studio", "Game Studio"], ["/privacy", "Privacy"], ["/terms", "Terms"]]],
           ].map(([h, links]) => (
             <div key={h as string} style={{ display: "grid", gap: 6, alignContent: "start" }}>
               <b style={{ color: "#fff" }}>{h as string}</b>
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           ))}
         </div>
         <p className="wrap" style={{ marginTop: 24, fontSize: 13 }}>AI features run on publik API. Sign in with publik to play lessons and use the labs. Your progress is saved to your publik account, so it follows you to any device.</p>
+        <p className="wrap" style={{ marginTop: 8, fontSize: 13 }}>© 2026 Sparkpath · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></p>
       </footer>
     </>
   );

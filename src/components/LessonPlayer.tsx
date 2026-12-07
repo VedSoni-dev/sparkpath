@@ -96,7 +96,7 @@ export function LessonPlayer({
         </span>
       </div>
 
-      <main className={`stage${step.type === "mission" || step.type === "graph" ? " wide" : ""}`}>
+      <main id="main" className={`stage${step.type === "mission" || step.type === "graph" ? " wide" : ""}`}>
         <p className="sub" style={{ marginBottom: 14 }}>
           {courseTitle} · {lesson.title}
         </p>

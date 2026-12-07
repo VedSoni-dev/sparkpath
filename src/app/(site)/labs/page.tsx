@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LABS } from "@/content/labs";
 
-export const metadata: Metadata = { title: "Labs" };
+export const metadata: Metadata = { title: "Labs", description: "Practice with AI in safe sandboxes: an office with an AI assistant, MCP connections, a coding agent and an agent builder.", alternates: { canonical: "/labs" } };
 
 export default function LabsPage() {
   return (

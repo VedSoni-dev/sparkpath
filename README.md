@@ -51,3 +51,7 @@ npx tsc --noEmit
 - publik listing: https://publikhq.com/sparkpath (in review until the first sign-in). Every page opens with Sign in with publik; each person's AI use runs on their own publik key.
 - Decide how kids sign in: under-13s need parent-made accounts (COPPA) and shouldn't see plan offers.
 - Move rate limits to Redis, and progress, classes and parent settings to real accounts.
+
+## Launch
+
+See [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) for what is done and what still needs the owner. Icons and the share card are built from one SVG with `node scripts/make-icons.mjs`.

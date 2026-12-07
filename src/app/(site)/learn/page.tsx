@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Catalog, CatalogFromURL } from "@/components/Catalog";
 import { COURSES } from "@/content/catalog";
 
-export const metadata: Metadata = { title: "All courses" };
+export const metadata: Metadata = { title: "All courses", description: "108 courses on using AI: fluency, work, creativity, coding agents, agent engineering, AI in your field, game making and kids courses.", alternates: { canonical: "/learn" } };
 
 export default function LearnPage() {
   return (

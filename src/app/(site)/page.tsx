@@ -5,6 +5,11 @@ import { Sparky } from "@/components/Sparky";
 import { TopoMap } from "@/components/TopoMap";
 import { ContinuePath, Islands, RouteList, RouteStops, type Stop } from "@/components/HomeClient";
 import { KidsModeButton } from "@/components/KidsModeButton";
+import { JsonLd } from "@/components/JsonLd";
+import { OG_IMAGE, SITE } from "@/lib/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", images: [OG_IMAGE] } };
 
 const count = (slug: string) => LESSONS[slug]?.length ?? 0;
 
@@ -38,6 +43,15 @@ export default function Home() {
   const first = LESSONS[ROUTE[0].slug]?.[0]?.slug;
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, sameAs: [SITE.repo] },
+            { "@type": "WebSite", "@id": `${SITE.url}/#site`, name: SITE.name, url: SITE.url, description: SITE.description, publisher: { "@id": `${SITE.url}/#org` } },
+          ],
+        }}
+      />
       {/* ===== Standard home ===== */}
       <div className="std-only">
         <section className="band home-hero">

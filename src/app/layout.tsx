@@ -1,3 +1,4 @@
+import { OG_IMAGE, SITE } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Overpass } from "next/font/google";
 import "./globals.css";
@@ -8,11 +9,16 @@ const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin"], wei
 const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
-  title: { default: "Sparkpath: learn to use AI", template: "%s · Sparkpath" },
-  description: "Hands-on lessons on using AI well: prompting, research, school, work, coding and agents. For high school, college and early-career people, with a kids mode.",
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name}: learn to use AI by using it`, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_US", images: [OG_IMAGE], title: `${SITE.name}: learn to use AI by using it`, description: SITE.description },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE], title: `${SITE.name}: learn to use AI by using it`, description: SITE.description },
+  formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: SITE.ink };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -21,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
       </head>
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         {children}
         <SyncAgent />
       </body>

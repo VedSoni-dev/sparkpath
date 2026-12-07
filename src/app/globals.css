@@ -736,3 +736,14 @@ a.ccard:hover { transform: translateY(-2px); }
   .btn.small, .studio .btn { min-height: 44px; }
   .search input { min-height: 44px; }
 }
+
+/* Text pages (privacy, terms, about) */
+.prose { max-width: 720px; }
+.prose h1 { margin-bottom: 6px; }
+.prose h2 { font-size: 22px; margin: 32px 0 10px; }
+.prose p, .prose li { font-size: 17px; line-height: 1.65; }
+.prose ul { padding-left: 22px; margin: 0 0 14px; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--route); text-underline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--r); font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
