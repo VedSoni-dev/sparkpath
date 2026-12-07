@@ -10,6 +10,16 @@ import { EXTRAS_8 } from "./part8";
 import { EXTRAS_9 } from "./part9";
 import { EXTRAS_10 } from "./part10";
 import { EXTRAS_11 } from "./part11";
+import { EXTRAS_FIELD_1 } from "./field-1";
+import { EXTRAS_FIELD_2 } from "./field-2";
+import { EXTRAS_FIELD_3 } from "./field-3";
+import { EXTRAS_FIELD_4 } from "./field-4";
+import { EXTRAS_FIELD_5 } from "./field-5";
+import { EXTRAS_FIELD_6 } from "./field-6";
+import { EXTRAS_FIELD_7 } from "./field-7";
+import { EXTRAS_FIELD_8 } from "./field-8";
+import { EXTRAS_FIELD_9 } from "./field-9";
+import { EXTRAS_FIELD_10 } from "./field-10";
 
 /** School-style teaching added to each lesson, keyed by lesson ID ("course/lesson"). */
-export const EXTRAS: Record<string, LessonExtra> = Object.assign({}, EXTRAS_1, EXTRAS_2, EXTRAS_3, EXTRAS_4, EXTRAS_5, EXTRAS_6, EXTRAS_7, EXTRAS_8, EXTRAS_9, EXTRAS_10, EXTRAS_11);
+export const EXTRAS: Record<string, LessonExtra> = Object.assign({}, EXTRAS_1, EXTRAS_2, EXTRAS_3, EXTRAS_4, EXTRAS_5, EXTRAS_6, EXTRAS_7, EXTRAS_8, EXTRAS_9, EXTRAS_10, EXTRAS_11, EXTRAS_FIELD_1, EXTRAS_FIELD_2, EXTRAS_FIELD_3, EXTRAS_FIELD_4, EXTRAS_FIELD_5, EXTRAS_FIELD_6, EXTRAS_FIELD_7, EXTRAS_FIELD_8, EXTRAS_FIELD_9, EXTRAS_FIELD_10);

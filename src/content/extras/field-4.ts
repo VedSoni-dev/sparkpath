@@ -1,0 +1,840 @@
+import type { LessonExtra } from "@/lib/types";
+
+export const EXTRAS_FIELD_4: Record<string, LessonExtra> = {
+  "ai-in-consulting/framing-the-problem": {
+    hook: "Your client says, \"We want to grow.\" Is that a problem you can solve in six weeks, or a wish?",
+    goals: [
+      "Turn a vague client goal into a decision with a deadline",
+      "Use AI to draft an issue tree, then test it for gaps and overlaps",
+      "Ask AI to argue against your hypothesis",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "From theme to decision",
+        context: "Kickoff meeting",
+        setup: "Amira, a consultant, hears a regional bank say it wants to improve customer experience.",
+        steps: [
+          "She asks: who decides, what, and by when? The head of retail says the board must choose by October whether to redesign the mobile app or fix branch wait times.",
+          "She writes the problem as: Should the bank put next year's customer-experience budget into the app or the branches?",
+          "She asks AI for a MECE tree of what drives satisfaction and which data would show where the pain is.",
+          "She keeps two branches and drops one that does not feed the decision.",
+        ],
+        takeaway: "A decision with an owner and a date is workable. A theme is not.",
+      },
+      {
+        type: "example",
+        title: "Playing the skeptical CFO",
+        context: "Before a steering meeting",
+        setup: "Jon's team believes a manufacturer should outsource its warehousing.",
+        steps: [
+          "He writes the hypothesis: outsourcing cuts logistics cost by at least 10% within two years.",
+          "He prompts: Act as a skeptical CFO. Give the five strongest objections and what evidence would answer each.",
+          "AI lists exit costs, service-level risk, contract lock-in, hidden transition costs, and a missing baseline.",
+          "Jon sees the baseline gap is real, and adds a task to get current cost per pallet before the meeting.",
+        ],
+        takeaway: "Asking AI to attack your idea is cheaper than finding the holes in front of the client.",
+      },
+      {
+        type: "example",
+        title: "A tree with overlaps",
+        context: "When it goes wrong",
+        setup: "Lucia asks AI for an issue tree on why a software firm's sales are slow.",
+        steps: [
+          "The tree has branches: weak product, poor marketing, low brand awareness, and ineffective sales.",
+          "She notices that marketing and brand awareness overlap, and that 'customers' and 'competitors' are missing.",
+          "She asks AI to restructure around the funnel: leads, conversion, deal size, and churn, each testable with CRM data.",
+          "The new tree has no overlaps, and each branch maps to a number she can pull.",
+        ],
+        takeaway: "AI trees look neat but can overlap or miss branches. Check that they are mutually exclusive and cover the whole problem.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which is the best problem statement for a six-week engagement?",
+        options: [
+          "How can the company grow in Asia?",
+          "Should the company open a Singapore office in the next 12 months, given a 3-year payback target?",
+          "What is the market like in Asia?",
+          "Improve strategy for international markets",
+        ],
+        answer: 1,
+        explain: "It names a decision, a timeframe and a success test. The others are topics, not decisions.",
+      },
+      {
+        type: "sort",
+        title: "Hypothesis or just a topic?",
+        bins: ["Hypothesis", "Topic"],
+        items: [
+          { text: "Churn is driven mainly by customers in their first 60 days", bin: 0 },
+          { text: "Customer retention", bin: 1 },
+          { text: "Two plants account for most of the cost overrun", bin: 0 },
+          { text: "Pricing strategy", bin: 1 },
+          { text: "Shifting 20% of volume to the new channel lifts margin by 1 point", bin: 0 },
+        ],
+        explain: "A hypothesis is a statement you can prove or disprove with evidence. A topic is just an area.",
+      },
+    ],
+    recap: [
+      "Start with the decision, the owner and the deadline.",
+      "Use AI to draft issue trees and hypotheses, then check them for overlaps and gaps.",
+      "Ask AI to argue against your hypothesis and to list assumptions.",
+      "Scope and stakeholder politics are yours to judge.",
+    ],
+    vocab: [
+      { term: "MECE", def: "Mutually exclusive, collectively exhaustive: branches that do not overlap and together cover everything." },
+      { term: "Issue tree", def: "A diagram that breaks a big question into smaller questions you can answer with data." },
+      { term: "Hypothesis", def: "A specific answer you suspect, stated so evidence can prove it wrong." },
+    ],
+    tryIt: "Take a vague goal from your own life or work, write it as a decision with a date, then ask AI for three objections to your plan.",
+  },
+
+  "ai-in-consulting/desk-research-and-synthesis": {
+    hook: "AI can read 90 pages in a minute. Can you trust what it tells you the pages said?",
+    goals: [
+      "Give AI the real documents and ask for claims with quotes and page references",
+      "Notice when sources define a market differently",
+      "Spot-check a summary against the original",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Getting up to speed on a sector",
+        context: "Day one on a project",
+        setup: "Priyanka joins a team studying the pet-insurance market and has three days to prepare.",
+        steps: [
+          "She collects four public reports and the client's annual report.",
+          "She asks AI for key trends, each tied to a quote and a page number, and a list of what each report does not cover.",
+          "She reads the cited pages for the three claims she plans to use in her first meeting.",
+          "She walks in with sourced points and a short list of open questions.",
+        ],
+        takeaway: "Quote and page references turn a summary into something you can check in minutes.",
+      },
+      {
+        type: "example",
+        title: "Two reports, two scopes",
+        context: "Market sizing",
+        setup: "Tomas finds one report saying the market is USD 5bn and another saying USD 9bn.",
+        steps: [
+          "He asks AI to compare how each report defines the market.",
+          "The first counts only hardware. The second includes hardware plus services and subscriptions.",
+          "He does not average them. He writes both with their scope, and picks the one matching the client's business.",
+          "He notes the difference on the slide footnote.",
+        ],
+        takeaway: "Different numbers often mean different definitions. Compare scope before comparing totals.",
+      },
+      {
+        type: "example",
+        title: "A summary that said too much",
+        context: "When it goes wrong",
+        setup: "Hana asks AI to summarize an interview transcript with a plant manager.",
+        steps: [
+          "The summary says the manager 'strongly opposes automation'.",
+          "Hana searches the transcript for the passage. The manager only said the timeline was too aggressive.",
+          "She asks AI to give a direct quote for every claim about opinions.",
+          "The revised summary quotes the manager and drops the invented strength of feeling.",
+        ],
+        takeaway: "Summaries can overstate. Require quotes for claims about what a person or document said.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which is the best way to ask AI about a competitor's strategy?",
+        options: [
+          "Ask it from memory with no documents",
+          "Attach the competitor's latest annual report and ask for claims with page references",
+          "Ask it to guess based on the industry",
+        ],
+        answer: 1,
+        explain: "Documents you can open give you a way to verify. Memory answers cannot be traced.",
+      },
+    ],
+    recap: [
+      "Give AI the actual documents rather than asking from memory.",
+      "Ask for claims with quotes and page numbers, then spot-check.",
+      "Check how each source defines scope before comparing numbers.",
+      "Treat unsourced statements as leads, not findings.",
+    ],
+    vocab: [
+      { term: "Desk research", def: "Learning about a topic from existing reports, filings and articles rather than new surveys." },
+      { term: "Primary source", def: "The original document, such as a filing or transcript, as opposed to someone's summary of it." },
+      { term: "Scope", def: "What is included in a number, such as which products, regions or years." },
+    ],
+    tryIt: "Pick a short public report. Ask AI for three claims with page numbers, then open the pages and check each one.",
+  },
+
+  "ai-in-consulting/slides-that-make-one-point": {
+    hook: "If an executive reads only your slide titles, would they get the whole story?",
+    goals: [
+      "Write an action title that states the conclusion",
+      "Choose a chart that matches the message",
+      "Use AI to tighten a slide without letting it add facts",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Rewriting a topic title",
+        context: "Internal review",
+        setup: "Diego's slide is titled 'Customer churn analysis' with six bullets.",
+        steps: [
+          "He writes the single point: most churn comes from customers in their first 90 days.",
+          "He asks AI for a title of at most 15 words using his numbers: 62% of churn happens in the first 90 days.",
+          "AI offers: 'Nearly two-thirds of churn happens in a customer's first 90 days'.",
+          "He cuts the six bullets to three that support the title and moves the rest to the appendix.",
+        ],
+        takeaway: "One message per slide, stated as a sentence, with only the evidence that supports it.",
+      },
+      {
+        type: "example",
+        title: "Picking the right chart",
+        context: "Board presentation",
+        setup: "Fatima must show why profit fell from 14M to 11M.",
+        steps: [
+          "She lists the drivers: volume -1.2M, price -0.4M, input costs -2.1M, savings +0.7M.",
+          "She asks AI which chart explains a change in pieces. It suggests a waterfall from 14M to 11M.",
+          "She asks for a title: 'Input costs, not volume, drove most of the 3M profit decline'.",
+          "She checks the bars add up to the 3M drop before using it.",
+        ],
+        takeaway: "A waterfall explains how you got from one number to another. Always check the pieces sum.",
+      },
+      {
+        type: "example",
+        title: "The invented number",
+        context: "When it goes wrong",
+        setup: "Ravi asks AI to polish a slide's text before the client call.",
+        steps: [
+          "The returned text includes 'saving 18% of cost in year one'. Ravi's data said nothing about 18%.",
+          "He asks where the figure came from. The AI says it was an illustrative estimate.",
+          "He restores his original claim, and adds 'use only the numbers I provide' to his prompt.",
+          "The next version keeps only his figures.",
+        ],
+        takeaway: "AI may add convincing numbers. Tell it to use only your facts, and check every figure.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which slide title best follows the action-title rule?",
+        options: [
+          "Pricing options",
+          "Raising price 4% for large accounts lifts margin 1.1 points with limited churn risk",
+          "Overview of pricing and customer response",
+        ],
+        answer: 1,
+        explain: "It states the so-what and the evidence in one sentence.",
+      },
+      {
+        type: "sort",
+        title: "Keep or move to the appendix?",
+        bins: ["Keep on the slide", "Appendix"],
+        items: [
+          { text: "The chart showing the main driver of the decline", bin: 0 },
+          { text: "A table of all 40 stores' results", bin: 1 },
+          { text: "The two numbers that support the headline", bin: 0 },
+          { text: "A methodology note on how data was cleaned", bin: 1 },
+        ],
+        explain: "Keep what proves the one point. Details for the curious go behind it.",
+      },
+    ],
+    recap: [
+      "Each slide makes one point, stated in the title as a sentence.",
+      "Read only the titles: they should tell the story.",
+      "Match chart to message: bars compare, waterfalls explain change, lines show trends.",
+      "Tell AI to use only your numbers, and check the output.",
+    ],
+    vocab: [
+      { term: "Action title", def: "A slide headline that states the conclusion rather than the topic." },
+      { term: "Storyline", def: "The order of slide titles that together tell the full argument." },
+      { term: "Waterfall chart", def: "A chart that shows how a starting value changes step by step to an ending value." },
+    ],
+    tryIt: "Take a slide or report you made. Rewrite its title as one sentence with a conclusion, then ask AI to shorten it.",
+  },
+
+  "ai-in-consulting/checking-numbers-and-sources": {
+    hook: "One wrong number in a client meeting can cost you the room. How would you catch it first?",
+    goals: [
+      "Recompute and trace the key numbers in an AI-assisted analysis",
+      "Spot a fabricated citation",
+      "Keep a simple source log",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Recomputing a total",
+        context: "Late-night deck review",
+        setup: "Nadia asks AI to sum regional sales and report the share each region holds.",
+        steps: [
+          "The AI says the five regions total 48.2M and the West is 31%.",
+          "Nadia pastes the five figures into a spreadsheet and sums them: 46.8M.",
+          "She asks the AI to show its working. It had counted one region twice.",
+          "She corrects the total and the shares, and records the check in her source log.",
+        ],
+        takeaway: "Recompute derived numbers yourself. AI can make plain arithmetic errors.",
+      },
+      {
+        type: "example",
+        title: "A citation that does not exist",
+        context: "When it goes wrong",
+        setup: "Ibrahim's draft says 'Global Logistics Review 2023 found 40% of firms plan automation'.",
+        steps: [
+          "He searches for the report and finds no match.",
+          "He asks AI for the source and it offers a different title, which also cannot be found.",
+          "He drops the claim, and searches for a real source with a named survey and method.",
+          "He finds a published industry survey and updates the slide with its actual figure and date.",
+        ],
+        takeaway: "If you cannot open the source, the claim does not go on the slide.",
+      },
+      {
+        type: "example",
+        title: "The magnitude check",
+        context: "Valuation review",
+        setup: "Chen's model shows a small retailer growing 85% a year for ten years.",
+        steps: [
+          "He asks: what would that do to revenue? The company would be hundreds of times larger.",
+          "He asks AI to list what growth rates comparable firms showed, using sourced data he supplies.",
+          "He finds the 85% came from a pasted first-year number applied to every year.",
+          "He changes growth to taper, and notes the assumption on the slide.",
+        ],
+        takeaway: "Pause when a number looks too good. Magnitude checks catch errors that formulas hide.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "AI reports that an average is 12.4. What is the strongest check?",
+        options: [
+          "Ask it whether it is sure",
+          "Recompute the average from the source data in a spreadsheet",
+          "Check that it has a decimal place",
+        ],
+        answer: 1,
+        explain: "Independent recomputation from source data is the reliable way to check a number.",
+      },
+      {
+        type: "sort",
+        title: "Check method",
+        bins: ["Trace to a source", "Recompute"],
+        items: [
+          { text: "A percentage quoted from an industry survey", bin: 0 },
+          { text: "A growth rate AI worked out from two years of revenue", bin: 1 },
+          { text: "A market size attributed to a named report", bin: 0 },
+          { text: "A total AI computed from a column of costs", bin: 1 },
+        ],
+        explain: "Quoted figures need a source. Derived figures need recalculation.",
+      },
+    ],
+    recap: [
+      "AI is fluent, not accurate: check numbers yourself.",
+      "Recompute anything derived, trace anything quoted.",
+      "If you cannot find a cited source, do not use the claim.",
+      "Keep a source log with page, date and who checked.",
+    ],
+    vocab: [
+      { term: "Source log", def: "A record of where each number came from, with date, page and who verified it." },
+      { term: "Sanity check", def: "A quick test of whether a result is the right size to be believable." },
+      { term: "Fabricated citation", def: "A reference that looks real but points to a source that does not exist or does not say that." },
+    ],
+    tryIt: "Take five numbers from a report you use. Write where each came from, and recompute one of them.",
+  },
+
+  "ai-in-consulting/client-data-and-confidentiality": {
+    hook: "You are one paste away from sharing a client's secrets with a tool they never approved. How do you stop?",
+    goals: [
+      "Classify information as safe, needs approval, or do not paste",
+      "Anonymize data before analysis",
+      "Ask the right person when a policy is unclear",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Anonymizing before analysis",
+        context: "Retail client",
+        setup: "Sofia needs to cluster store performance for a grocery client.",
+        steps: [
+          "Her firm allows approved tools only, and asks that store names be removed.",
+          "She replaces store names with Store 01 to Store 40 and keeps a private key file on the secure drive.",
+          "She uploads the cleaned table to the approved tool and asks for clusters.",
+          "She maps the clusters back to real names offline.",
+        ],
+        takeaway: "Remove identifiers first, keep the key separate, and use only tools your firm approves.",
+      },
+      {
+        type: "example",
+        title: "Public versus private",
+        context: "Research task",
+        setup: "Marcus is researching a competitor of his client.",
+        steps: [
+          "He pastes the competitor's public annual report into an AI tool. It is public, so the risk is low.",
+          "He considers adding notes from a confidential client meeting about pricing plans. He does not.",
+          "He asks AI a general question about pricing models and applies the answer to the client notes himself.",
+          "He keeps the confidential context on his own device.",
+        ],
+        takeaway: "Use AI on public material and general questions. Combine with confidential context yourself.",
+      },
+      {
+        type: "example",
+        title: "Mistaken paste",
+        context: "When it goes wrong",
+        setup: "Elena pastes a client's draft acquisition memo into a public chatbot to shorten it, then realizes the mistake.",
+        steps: [
+          "She stops and tells her manager straight away, rather than hoping nobody notices.",
+          "The manager informs the firm's risk team, who check the tool's data terms and the NDA.",
+          "The team decides what to tell the client, following the firm's incident process.",
+          "Elena completes training on approved tools and redacts before pasting in future.",
+        ],
+        takeaway: "Report mistakes at once. Fast disclosure lets the firm manage the harm.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Your client sends interview notes with employee names. Which is the best next step?",
+        options: [
+          "Paste them into any AI tool to save time",
+          "Remove names, check your firm's policy and use an approved tool",
+          "Ask AI to guess which names to remove",
+        ],
+        answer: 1,
+        explain: "Personal data needs removal and an approved environment. Do not rely on a tool to protect it.",
+      },
+      {
+        type: "sort",
+        title: "Can it go in?",
+        bins: ["Fine", "Ask first", "Never"],
+        items: [
+          { text: "A public press release", bin: 0 },
+          { text: "Anonymized survey results", bin: 1 },
+          { text: "Unreleased earnings numbers from a client", bin: 2 },
+          { text: "A generic question about project management", bin: 0 },
+          { text: "A client's pricing model with customer names", bin: 2 },
+        ],
+        explain: "Public and generic content is fine. Anonymized data needs a policy check. Market-sensitive or identifying client material should not go into AI tools.",
+      },
+    ],
+    recap: [
+      "Client data is covered by confidentiality duties.",
+      "Use only approved tools, and anonymize first.",
+      "Public information is low risk; deal-sensitive material stays out.",
+      "If unsure, ask. If you slip, tell your manager at once.",
+    ],
+    vocab: [
+      { term: "NDA", def: "A non-disclosure agreement: a contract promising to keep information confidential." },
+      { term: "Anonymize", def: "Remove or replace names and identifiers so people or companies cannot be recognized." },
+      { term: "Approved tool", def: "An AI tool your firm has reviewed and allowed for work data." },
+    ],
+    tryIt: "Read your school or workplace AI policy. Write down which three types of information you must never paste.",
+  },
+
+  "ai-in-product-management/from-feedback-pile-to-themes": {
+    hook: "You have 400 reviews and one afternoon. How do you hear everyone without reading everything?",
+    goals: [
+      "Ask AI to group feedback into counted themes with quotes",
+      "Check themes against a sample you read yourself",
+      "Remove personal details before analysis",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "App store reviews",
+        context: "Consumer app",
+        setup: "Maya manages a budgeting app and exports 400 recent reviews.",
+        steps: [
+          "She removes usernames and asks AI for 6 themes with counts and two verbatim quotes each.",
+          "Top theme: bank sync failing, 71 reviews. Second: confusing categories, 38 reviews.",
+          "She reads 20 random reviews and finds the themes match, though two reviews about sync are really about login.",
+          "She splits 'login' as its own theme and shares the counts with her team.",
+        ],
+        takeaway: "Counts and quotes make a theme checkable. Sample-checking catches mislabelled items.",
+      },
+      {
+        type: "example",
+        title: "The small but vital theme",
+        context: "B2B software",
+        setup: "Ken sees that only 9 of 300 tickets mention data export.",
+        steps: [
+          "AI ranks it seventh of eight themes.",
+          "Ken checks who wrote them: all 9 came from enterprise customers on annual contracts.",
+          "He notes that one of those accounts is up for renewal next quarter.",
+          "He raises export in planning as a retention risk, not a low-frequency issue.",
+        ],
+        takeaway: "Frequency is one signal. Who is asking matters just as much.",
+      },
+      {
+        type: "example",
+        title: "Forced themes",
+        context: "When it goes wrong",
+        setup: "Alicia runs 50 interview notes through AI and gets 5 tidy themes.",
+        steps: [
+          "She spots that 11 notes were forced into 'ease of use' even though they were about pricing.",
+          "She reruns with the instruction: put anything that does not clearly fit into 'Other', and show counts.",
+          "'Other' now has 11 items, and she reads them herself.",
+          "She finds a pricing theme the first pass hid.",
+        ],
+        takeaway: "Give AI an 'Other' bucket so it does not force-fit comments.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "AI says 'slow loading' is the top complaint. What should you check first?",
+        options: [
+          "That the AI sounds confident",
+          "The count, a few verbatim quotes, and which users reported it",
+          "That the word 'slow' appears at least once",
+        ],
+        answer: 1,
+        explain: "Counts, quotes and who said it let you test whether the theme is real and important.",
+      },
+    ],
+    recap: [
+      "Ask for counts, verbatim quotes with IDs and an 'Other' bucket.",
+      "Sample-check the themes against the originals.",
+      "Look at who is speaking, not only how many.",
+      "Remove personal data before pasting feedback.",
+    ],
+    vocab: [
+      { term: "Theme", def: "A group of comments about the same underlying issue or need." },
+      { term: "Verbatim quote", def: "The exact words a customer used, not a paraphrase." },
+      { term: "Segment", def: "A group of users who share something, like plan type or company size." },
+    ],
+    tryIt: "Collect 15 comments from any source. Group them by hand, then ask AI to do it and compare.",
+  },
+
+  "ai-in-product-management/writing-specs-with-ai": {
+    hook: "Your spec reads beautifully. Can an engineer test every line of it?",
+    goals: [
+      "Turn notes into user stories with testable acceptance criteria",
+      "Ask AI for open questions instead of invented answers",
+      "Review a spec for vague or invented requirements",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Notes to stories",
+        context: "Weekly planning",
+        setup: "Sam has rough notes: users want to download their invoices in bulk.",
+        steps: [
+          "He pastes the notes and asks for 3 user stories with Given/When/Then criteria and an out-of-scope list.",
+          "AI drafts: Given 10 selected invoices, when the user clicks Download, then a single ZIP is produced within 30 seconds.",
+          "He edits 30 seconds to match what engineering said is feasible.",
+          "He adds a missing edge case: what if one invoice failed to generate?",
+        ],
+        takeaway: "AI drafts structure fast. The PM brings real constraints and edge cases.",
+      },
+      {
+        type: "example",
+        title: "Open questions list",
+        context: "Kickoff with engineering",
+        setup: "Leila asks AI to review her spec for gaps.",
+        steps: [
+          "She prompts: List what is ambiguous or undefined. Do not answer, only ask.",
+          "AI asks: What happens to existing data? Who can see the setting? Does this apply to free users?",
+          "She brings the questions to the kickoff, and engineering answers two on the spot.",
+          "The other three become tasks with owners.",
+        ],
+        takeaway: "Questions are more useful than guesses. A list of open questions makes a spec honest.",
+      },
+      {
+        type: "example",
+        title: "Invented requirement",
+        context: "When it goes wrong",
+        setup: "Omar's draft PRD includes 'integrates with calendar apps' that nobody discussed.",
+        steps: [
+          "A reviewer asks where the requirement came from.",
+          "Omar realizes AI added it as a plausible feature.",
+          "He removes it, and adds 'do not add requirements not in my notes' to his prompt template.",
+          "He tags every requirement in the doc with its source: research, stakeholder, or constraint.",
+        ],
+        takeaway: "If you cannot say where a requirement came from, it should not be in the spec.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which requirement is testable?",
+        options: [
+          "Search should be intuitive",
+          "Search returns results within 1 second for 95% of queries on the test dataset",
+          "Search should delight users",
+        ],
+        answer: 1,
+        explain: "It has a measurable outcome and a threshold. The others cannot be verified.",
+      },
+      {
+        type: "sort",
+        title: "Spec content",
+        bins: ["Belongs in the spec", "Leave out"],
+        items: [
+          { text: "The problem and who has it", bin: 0 },
+          { text: "A metric target nobody agreed on", bin: 1 },
+          { text: "What is out of scope for this release", bin: 0 },
+          { text: "A feature AI suggested that no research supports", bin: 1 },
+        ],
+        explain: "Grounded content and clear scope belong in. Unagreed targets and unsupported features do not.",
+      },
+    ],
+    recap: [
+      "A spec aligns people on the problem, scope and success.",
+      "Ask AI for structure, stories and edge cases from your real notes.",
+      "Every criterion should be testable.",
+      "Use open questions instead of invented answers.",
+    ],
+    vocab: [
+      { term: "PRD", def: "A product requirements document that describes what to build and why." },
+      { term: "Acceptance criteria", def: "Conditions that must be true for a feature to count as done." },
+      { term: "Out of scope", def: "Things deliberately not included in this release." },
+    ],
+    tryIt: "Take a feature idea. Write three acceptance criteria in Given/When/Then form and check each is testable.",
+  },
+
+  "ai-in-product-management/prototyping-without-engineers": {
+    hook: "You can build a clickable demo before lunch. So why shouldn't you ship it?",
+    goals: [
+      "Choose one question a prototype should answer",
+      "Describe a small prototype with fake data",
+      "Explain what a prototype is not ready for",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Testing a new layout",
+        context: "Design sprint",
+        setup: "Grace wants to know if users find a new 'Share' button.",
+        steps: [
+          "She asks an AI app builder for two versions of a document page: button in the toolbar versus in a menu.",
+          "She uses fake documents and no login.",
+          "Five colleagues from other teams try to share a file. Four find the toolbar button in seconds; two struggle with the menu.",
+          "She brings these results to the design discussion with the real design team.",
+        ],
+        takeaway: "A prototype answers one question quickly. It supports the design conversation, it does not end it.",
+      },
+      {
+        type: "example",
+        title: "Stakeholder demo",
+        context: "Executive review",
+        setup: "Ben mocks up a dashboard to show leadership what a reporting idea could look like.",
+        steps: [
+          "He uses made-up numbers and labels the screen 'Concept - sample data'.",
+          "The executives react to the layout and ask for two extra filters.",
+          "One asks, 'So we can launch next month?' Ben explains that this is a mock, and engineering must build and test the real thing.",
+          "He gets an estimate from engineering and shares it the next day.",
+        ],
+        takeaway: "Label prototypes clearly and set expectations about what remains to build.",
+      },
+      {
+        type: "example",
+        title: "Real data in the demo",
+        context: "When it goes wrong",
+        setup: "Rosa connects her prototype to an export of real customer records to make it look convincing.",
+        steps: [
+          "A colleague notices real names on screen during a demo to people outside the team.",
+          "Rosa stops, removes the data and tells her manager and the privacy team.",
+          "They check whether the prototype tool stored the data and decide next steps.",
+          "She rebuilds with fake data, and the team adds a rule: no real customer data in prototype tools.",
+        ],
+        takeaway: "Use fake data in prototypes. Real customer information needs approved systems and review.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "A prototype test shows users love the idea. What does that prove?",
+        options: [
+          "The feature is ready to launch",
+          "The concept is worth building properly, subject to engineering, security and testing",
+          "The prototype code can be deployed as is",
+        ],
+        answer: 1,
+        explain: "Positive tests show a concept is promising. Production readiness is a separate bar.",
+      },
+    ],
+    recap: [
+      "Pick one question the prototype should answer.",
+      "Keep it small, with fake data and no real backend.",
+      "Label it so people know it is for learning.",
+      "Production needs engineering, security and testing.",
+    ],
+    vocab: [
+      { term: "Prototype", def: "A rough, early version made to test an idea, not to be released." },
+      { term: "Clickable mock", def: "A set of screens users can click through without real functionality behind them." },
+      { term: "Fake data", def: "Made-up sample data used instead of real customer information." },
+    ],
+    tryIt: "Sketch three screens for an idea on paper. Write the one question you want to test with five people.",
+  },
+
+  "ai-in-product-management/prioritising-with-evidence": {
+    hook: "The spreadsheet says feature A scores 2,240 and feature B 2,180. Should you really pick A?",
+    goals: [
+      "Explain the four inputs of a RICE score",
+      "Separate measured inputs from guessed ones",
+      "Ask AI which assumption could change the ranking",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Scoring two features",
+        context: "Quarterly planning",
+        setup: "Tara compares an export fix and a new dashboard.",
+        steps: [
+          "Export fix: Reach 4,000 users per quarter, Impact 2, Confidence 80%, Effort 3 person-months. RICE = 4,000 x 2 x 0.8 / 3 = about 2,133.",
+          "Dashboard: Reach 6,000, Impact 1, Confidence 50%, Effort 4. RICE = 6,000 x 1 x 0.5 / 4 = 750.",
+          "She asks AI to flag which inputs are guesses. Dashboard impact and confidence come from one customer's request.",
+          "She prioritizes the export fix and plans quick research on the dashboard.",
+        ],
+        takeaway: "Show the arithmetic and mark which inputs are measured and which are guesses.",
+      },
+      {
+        type: "example",
+        title: "What flips the ranking",
+        context: "Roadmap review",
+        setup: "Yusuf's top two items are close, and the team disagrees.",
+        steps: [
+          "He asks AI: for each ranking, which single assumption, if wrong, would flip the order?",
+          "AI says item A leads only if its Reach (support tickets) reflects all users, not just the loud ones.",
+          "He checks analytics and finds Reach is half what he assumed.",
+          "Item B moves to first, and the team agrees because the evidence is explicit.",
+        ],
+        takeaway: "Sensitivity questions turn a debate about scores into a check on the weakest input.",
+      },
+      {
+        type: "example",
+        title: "False precision",
+        context: "When it goes wrong",
+        setup: "Zoe asks AI to rank 12 ideas and gets scores like 8.73 and 8.41, with no data given.",
+        steps: [
+          "She asks how the numbers were calculated. The AI says it estimated typical values.",
+          "She realizes the ranking reflects the model's guesses, not her product's data.",
+          "She gives the AI her analytics, ticket counts and engineering estimates, and asks for reasons beside each input.",
+          "The new ranking shows ranges, and the team discusses them with the numbers visible.",
+        ],
+        takeaway: "A neat score from no data is invention. Supply evidence and require reasons.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which RICE input is usually the easiest to measure from data?",
+        options: [
+          "Impact",
+          "Reach",
+          "Confidence",
+        ],
+        answer: 1,
+        explain: "Reach can usually be counted from analytics. Impact and confidence are judgments.",
+      },
+      {
+        type: "sort",
+        title: "Evidence strength",
+        bins: ["Strong evidence", "Weak evidence"],
+        items: [
+          { text: "120 support tickets over three months", bin: 0 },
+          { text: "One executive's strong opinion", bin: 1 },
+          { text: "Usage data showing 40% of users hit this screen", bin: 0 },
+          { text: "A single customer's request", bin: 1 },
+        ],
+        explain: "Counted data from many users is stronger than one voice, though a single large customer can still matter strategically.",
+      },
+    ],
+    recap: [
+      "RICE = Reach x Impact x Confidence / Effort.",
+      "Reach is often measured; impact, effort and confidence are judgments.",
+      "Ask AI to flag guessed inputs and to say what would flip the order.",
+      "Scores inform the decision; the team makes it.",
+    ],
+    vocab: [
+      { term: "RICE", def: "A scoring method using Reach, Impact, Confidence and Effort to compare ideas." },
+      { term: "Confidence", def: "How sure you are about your estimates, based on the quality of evidence." },
+      { term: "Sensitivity", def: "How much a result changes when one input changes." },
+    ],
+    tryIt: "List three ideas for something you want to improve. Score each with RICE and mark which numbers you only guessed.",
+  },
+
+  "ai-in-product-management/shipping-ai-features-responsibly": {
+    hook: "The demo worked perfectly three times. Why isn't that enough to launch an AI feature?",
+    goals: [
+      "Define a launch bar for an AI feature before shipping",
+      "Decide when a human must review AI output",
+      "Plan monitoring and rollback for after launch",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "An evaluation set",
+        context: "Feature launch prep",
+        setup: "Mei's team is adding AI summaries to a meeting-notes app.",
+        steps: [
+          "She collects 100 real meeting transcripts (with consent, and personal details removed) covering short, long and noisy calls.",
+          "Reviewers mark each summary for missing action items and wrong claims.",
+          "Results show 8 of 100 summaries missed an action item. The team sets a bar: fewer than 3 misses per 100 before general launch.",
+          "They fix the issue and rerun the same set to confirm.",
+        ],
+        takeaway: "Test on realistic cases and set the bar before looking at results.",
+      },
+      {
+        type: "example",
+        title: "Human in the loop",
+        context: "Healthcare admin tool",
+        setup: "Carlos's team drafts patient appointment letters with AI.",
+        steps: [
+          "Letters can include dates, instructions and contact details, so an error could cause a missed appointment.",
+          "The team requires a staff member to review and approve each letter before sending.",
+          "Drafts are labelled 'AI draft' and show the source fields used.",
+          "They track how often staff edit drafts and use that to improve the feature.",
+        ],
+        takeaway: "Where mistakes affect people, keep a human approval step and make the AI's role visible.",
+      },
+      {
+        type: "example",
+        title: "Quality drifted after launch",
+        context: "When it goes wrong",
+        setup: "A month after launch, Hye-jin sees complaints about wrong answers in the help chatbot.",
+        steps: [
+          "The monitoring dashboard shows thumbs-down rates rose after the help center was reorganized.",
+          "She finds the bot was reading outdated article versions.",
+          "The team flips a switch to route sensitive questions to humans, while engineers fix the retrieval source.",
+          "They add the failing cases to the evaluation set so it cannot quietly return.",
+        ],
+        takeaway: "Quality can change after launch. Monitor, keep a rollback, and grow your tests from real failures.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which launch plan is the most responsible for a new AI feature that gives users account advice?",
+        options: [
+          "Launch to everyone and watch for complaints",
+          "Test on an evaluation set, release gradually, label AI output, and keep a rollback and human fallback",
+          "Launch when the demo looks good to the team",
+        ],
+        answer: 1,
+        explain: "Evaluation, staged release, labelling and a way back reduce harm if the feature fails.",
+      },
+      {
+        type: "sort",
+        title: "Risk level",
+        bins: ["Low stakes", "High stakes: human review"],
+        items: [
+          { text: "Suggesting a title for a personal note", bin: 0 },
+          { text: "Drafting a message that denies a customer's claim", bin: 1 },
+          { text: "Summarizing a public article", bin: 0 },
+          { text: "Recommending a medication change to a patient", bin: 1 },
+        ],
+        explain: "The more an error can affect money, health, rights or safety, the more a qualified person must review.",
+      },
+    ],
+    recap: [
+      "AI output varies, so define a quality bar and test before launch.",
+      "Keep humans in the loop for high-stakes decisions.",
+      "Label AI output and plan privacy, bias and legal review with the right teams.",
+      "Monitor after launch and keep a rollback ready.",
+    ],
+    vocab: [
+      { term: "Evaluation set", def: "A collection of realistic test cases with expected results, used to measure an AI feature." },
+      { term: "Human in the loop", def: "A design where a person reviews or approves AI output before it takes effect." },
+      { term: "Rollback", def: "Switching a feature off or back to an earlier version quickly if it misbehaves." },
+    ],
+    tryIt: "Think of an AI feature you use. Write its worst realistic failure and one safeguard that would reduce the harm.",
+  },
+};

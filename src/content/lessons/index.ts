@@ -15,10 +15,20 @@ import { ENG_LOOPS_GRAPHS } from "./eng-loops-graphs";
 import { ENG_TOOLS_SANDBOX_GUARD } from "./eng-tools-sandbox-guard";
 import { ENG_MULTI_EVALS_CUA } from "./eng-multi-evals-cua";
 import { ENG_PROTOCOLS_PROD } from "./eng-protocols-prod";
+import { FIELD_1 } from "./field-1";
+import { FIELD_2 } from "./field-2";
+import { FIELD_3 } from "./field-3";
+import { FIELD_4 } from "./field-4";
+import { FIELD_5 } from "./field-5";
+import { FIELD_6 } from "./field-6";
+import { FIELD_7 } from "./field-7";
+import { FIELD_8 } from "./field-8";
+import { FIELD_9 } from "./field-9";
+import { FIELD_10 } from "./field-10";
 
 /** All playable lessons, keyed by course slug, merged from every content file and sorted by unit. */
 export const LESSONS: Record<string, Lesson[]> = {};
-for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, WORK_BUILD, FILL_KIDS_SOCIETY, FILL_CREATIVE_WORK, FILL_LIFE_EDU, FILL_BUILD, ENG_CONTEXT_MEMORY, ENG_LOOPS_GRAPHS, ENG_TOOLS_SANDBOX_GUARD, ENG_MULTI_EVALS_CUA, ENG_PROTOCOLS_PROD]) {
+for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, WORK_BUILD, FILL_KIDS_SOCIETY, FILL_CREATIVE_WORK, FILL_LIFE_EDU, FILL_BUILD, ENG_CONTEXT_MEMORY, ENG_LOOPS_GRAPHS, ENG_TOOLS_SANDBOX_GUARD, ENG_MULTI_EVALS_CUA, ENG_PROTOCOLS_PROD, FIELD_1, FIELD_2, FIELD_3, FIELD_4, FIELD_5, FIELD_6, FIELD_7, FIELD_8, FIELD_9, FIELD_10]) {
   for (const [course, list] of Object.entries(src)) {
     const merged = [...(LESSONS[course] ?? []), ...list];
     const seen = new Set<string>();

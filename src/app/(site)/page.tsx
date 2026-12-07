@@ -95,6 +95,20 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="band" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2>AI in your field</h2>
+            <p className="lead" style={{ marginTop: 6, marginBottom: 20 }}>How each discipline actually uses AI, from Excel models to lab notebooks to contract review.</p>
+            <ul className="fields">
+              {COURSES.filter((c) => c.subject === "field").map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/learn/${c.slug}`}>{c.title.replace(/^AI (in|for) /, "")}<span>{count(c.slug)} lessons</span></Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="band" style={{ background: "var(--card)" }}>
           <div className="wrap">
             <h2>Practise on tools that can&apos;t break anything</h2>
