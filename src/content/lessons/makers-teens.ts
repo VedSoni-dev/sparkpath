@@ -861,7 +861,7 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
         chat(
           "Run a fair test. Ask the AI the same question twice in one message, changing only one detail (for example, a name or a hobby), and compare the answers.",
           "The learner sends a message that asks for the same kind of answer for two versions of something that differ in only one detail, or two near-identical questions with one change.",
-          "Give a hobby idea for Sam who likes animals, and for Maya who likes animals.",
+          "Give a hobby idea for Sam who likes animals, and for Zainab who likes animals.",
           "Two almost-identical questions. Change only one thing.",
         ),
         quiz(

@@ -168,7 +168,7 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
         ],
         [
           "Specific request",
-          "Write a short story about a CEO and her assistant, Marcus. Avoid stereotypes, give both of them real expertise.",
+          "Write a short story about a CEO and her assistant, Ben. Avoid stereotypes, give both of them real expertise.",
           "The story follows your choices. You steered away from the most common pattern on purpose.",
         ],
         "When you leave details open, models fill them with the most common patterns. Being specific is one practical way to push back.",
@@ -941,7 +941,7 @@ export const ENG_CONTEXT_MEMORY: Record<string, Lesson[]> = {
         ["Keep (durable)", "Expire or replace", "Never store"],
         [
           ["'Monorepo uses pnpm workspaces'", 0],
-          ["'The on-call engineer this week is Priya'", 1],
+          ["'The on-call engineer this week is Ruth'", 1],
           ["A customer's full card number from a support chat", 2],
           ["'Release freeze until the 15th'", 1],
           ["An API token the user pasted to debug", 2],

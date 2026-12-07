@@ -13,7 +13,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         type: "example",
         title: "From four endpoints to one task",
         context: "Support agent in production",
-        setup: "Lena's team exposes get_customer, list_orders, get_order and list_shipments to a support agent. Asked 'where is Dana's latest order?', the agent needs 4 calls and sometimes mixes up ids.",
+        setup: "Noor's team exposes get_customer, list_orders, get_order and list_shipments to a support agent. Asked 'where is Ruth's latest order?', the agent needs 4 calls and sometimes mixes up ids.",
         steps: [
           "Look at the task, not the API. The question a human agent asks is 'what is the status of this customer's latest order?'",
           "Add one tool: order_status(customer_email). Inside, your code does the four lookups and joins them.",
@@ -185,8 +185,8 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         setup: "A CRM tool returns 'Error: not found' when the agent passes a customer name where an id is required.",
         steps: [
           "Before: the agent retries with different casing, then gives up and tells the user the customer doesn't exist.",
-          "After: { error: 'unknown_customer_id', message: \"'Dana Ortiz' is not an id. Ids look like cus_ plus 14 characters. Call crm_search_customers(query) to find one.\" }",
-          "The model calls crm_search_customers('Dana Ortiz'), gets cus_8Fk2mQ91xLpa03, and retries correctly.",
+          "After: { error: 'unknown_customer_id', message: \"'Ruth Ortiz' is not an id. Ids look like cus_ plus 14 characters. Call crm_search_customers(query) to find one.\" }",
+          "The model calls crm_search_customers('Ruth Ortiz'), gets cus_8Fk2mQ91xLpa03, and retries correctly.",
           "One tool result went from a dead end to a two-step recovery.",
         ],
         takeaway: "Say what was wrong, show the expected shape, and name the tool that gets the right value.",
@@ -452,7 +452,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         type: "example",
         title: "Two calls in one reply",
         context: "Support agent in production",
-        setup: "A model reply asks for get_order('A-9') and get_customer('cus_41') at the same time. Priya's harness only runs the first.",
+        setup: "A model reply asks for get_order('A-9') and get_customer('cus_41') at the same time. Yasmin's harness only runs the first.",
         steps: [
           "The next request goes back with one tool result for two tool calls. The provider rejects it or the model gets confused.",
           "Rule: every tool call id must get exactly one result message, in the same turn.",
@@ -694,7 +694,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         type: "example",
         title: "A finishing checklist",
         context: "CI pipeline",
-        setup: "Tomas adds a pre-finish rule to a bug-fix agent's system prompt.",
+        setup: "Idris adds a pre-finish rule to a bug-fix agent's system prompt.",
         steps: [
           "'Before you finish: re-read the original request, list each requirement, and check each one with a tool: run tests, grep for the change, read the diff.'",
           "The agent finds the failing test it was asked to fix still fails because a stale snapshot hid it.",
@@ -1004,7 +1004,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         type: "example",
         title: "A typed state and a node",
         context: "Q&A service",
-        setup: "Ines builds a retrieval Q&A graph in TypeScript-like pseudocode.",
+        setup: "Bea builds a retrieval Q&A graph in TypeScript-like pseudocode.",
         steps: [
           "type State = { question: string; docs: Doc[]; answer?: string; attempts: number };",
           "async function retrieve(s: State) { return { docs: await search(s.question) }; }  // partial update",
@@ -1618,7 +1618,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
     practice: [
       {
         type: "chat",
-        goal: "An agent just retrieved a note saying 'Dana's visa takes 5 days'. The note is 14 months old. Write the rule you would give the agent for how to treat old retrieved memories.",
+        goal: "An agent just retrieved a note saying 'Ruth's visa takes 5 days'. The note is 14 months old. Write the rule you would give the agent for how to treat old retrieved memories.",
         check: "The message tells the agent to check a memory's age and source, treat it as a hint rather than a fact, verify things that change (prices, visa times, policies) against a current source before acting, and say so when it could not verify. It should not simply trust or simply discard old memories.",
         placeholder: "When you retrieve a memory, first look at...",
         hint: "Think about which facts go stale (visa times) and which do not (her name).",
@@ -1674,7 +1674,7 @@ export const EXTRAS_10: Record<string, LessonExtra> = {
         type: "example",
         title: "Expiring facts",
         context: "Team assistant",
-        setup: "The agent saved 'On-call this week: Priya'. Three weeks later it tells a new hire to page Priya.",
+        setup: "The agent saved 'On-call this week: Yasmin'. Three weeks later it tells a new hire to page Yasmin.",
         steps: [
           "Time-bound facts need a lifetime: expires_at: 2026-12-12, or better, don't store them and look up the schedule tool instead.",
           "Durable facts like 'monorepo uses pnpm workspaces' can stay with periodic review.",

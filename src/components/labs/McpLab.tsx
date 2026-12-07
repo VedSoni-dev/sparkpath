@@ -24,7 +24,7 @@ const SERVERS: { id: ServerId; name: string; what: string; tools: string[] }[] =
 
 const DOCS = [
   { id: "f1", title: "Budget 2026", link: "https://drive.acme.example/d/budget-2026", owner: "Sam" },
-  { id: "f2", title: "Launch plan", link: "https://drive.acme.example/d/launch-plan", owner: "Priya" },
+  { id: "f2", title: "Launch plan", link: "https://drive.acme.example/d/launch-plan", owner: "Rosa" },
   { id: "f3", title: "Team photos", link: "https://drive.acme.example/d/team-photos", owner: "Sam" },
 ];
 
@@ -41,7 +41,7 @@ const init = (): World => ({
   events: [
     { day: "Friday", time: "10:00", title: "Budget review with Sam" },
     { day: "Friday", time: "15:00", title: "Demo day" },
-    { day: "Thursday", time: "11:30", title: "Sync with Priya" },
+    { day: "Thursday", time: "11:30", title: "Sync with Rosa" },
   ],
 });
 

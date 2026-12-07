@@ -13,7 +13,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         type: "example",
         title: "Learning a beat in an afternoon",
         context: "Local news desk",
-        setup: "Dana is a new reporter assigned to cover the county's property-tax appeals, a topic she has never covered.",
+        setup: "Noor is a new reporter assigned to cover the county's property-tax appeals, a topic she has never covered.",
         steps: [
           "She asks AI: \"Explain how property-tax appeals work in plain language, list the key terms, and tell me who decides at each step.\"",
           "The answer gives her words like assessed value, board of review and exemption. She treats them as search terms, not facts.",
@@ -102,7 +102,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         type: "example",
         title: "A fact-check checklist",
         context: "Magazine fact-check desk",
-        setup: "Tomas has a 1,200-word feature to fact-check before it goes to print this evening.",
+        setup: "Idris has a 1,200-word feature to fact-check before it goes to print this evening.",
         steps: [
           "He pastes the draft and asks: \"List every checkable claim (numbers, dates, names, quotes, causal claims) in a table with the type of source that would confirm each. Do not say whether any claim is true.\"",
           "He gets 41 rows. That would have taken him an hour to build by hand.",
@@ -165,7 +165,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         type: "example",
         title: "Headline options",
         context: "Regional newsroom",
-        setup: "Priya finished a story about a school bus route cut and needs a headline by 5 p.m.",
+        setup: "Imani finished a story about a school bus route cut and needs a headline by 5 p.m.",
         steps: [
           "She pastes her finished story and asks for 8 headline options under 70 characters, factual and without clickbait.",
           "She picks the two most accurate and rewrites one in her own style.",
@@ -191,7 +191,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         type: "example",
         title: "The invented critic",
         context: "When it goes wrong",
-        setup: "Marcus asked AI to polish a story on a new parking fee. The result includes: \"Local merchants say the fee will drive away customers.\"",
+        setup: "Luca asked AI to polish a story on a new parking fee. The result includes: \"Local merchants say the fee will drive away customers.\"",
         steps: [
           "He realises he interviewed no merchants and wrote nothing like that.",
           "The model invented a plausible reaction to make the story feel complete.",
@@ -349,7 +349,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         type: "example",
         title: "A leaked document",
         context: "Investigative team",
-        setup: "Aisha has a leaked contract that names a whistleblower, and she wants help summarising it.",
+        setup: "Ama has a leaked contract that names a whistleblower, and she wants help summarising it.",
         steps: [
           "She considers pasting it into a public chatbot and stops.",
           "The text could be stored or reviewed under that tool's terms, which would risk exposing the source.",
@@ -592,7 +592,7 @@ export const EXTRAS_FIELD_8: Record<string, LessonExtra> = {
         context: "When it goes wrong",
         setup: "An AI-suggested ice-breaker for a retail interview asks, \"Do you have kids who will need you home in the evenings?\"",
         steps: [
-          "Marcus in HR spots the question and sees it asks about family status.",
+          "Luca in HR spots the question and sees it asks about family status.",
           "Family plans can feed discrimination in many places and have nothing to do with whether someone can do the job.",
           "He replaces it with: \"This role includes evening shifts until 9 p.m. Can you meet that schedule?\"",
           "He adds a line to the kit: \"Ask about the work, not the person's personal life.\"",

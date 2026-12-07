@@ -26,11 +26,11 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "Help with a card",
         context: "At school",
-        setup: "Ms. Rosa's class makes birthday cards. Priya cannot think of a word.",
+        setup: "Ms. Rosa's class makes birthday cards. Erin cannot think of a word.",
         steps: [
-          "Priya asks a grown-up to help her ask the AI: \"Give me a happy word for a card.\"",
-          "The AI says: \"Sparkly!\" Priya likes it.",
-          "Priya writes \"Sparkly birthday!\" with her own pencil. She made the card herself.",
+          "Erin asks a grown-up to help her ask the AI: \"Give me a happy word for a card.\"",
+          "The AI says: \"Sparkly!\" Erin likes it.",
+          "Erin writes \"Sparkly birthday!\" with her own pencil. She made the card herself.",
         ],
         takeaway: "A tool helps you, but you still do the making.",
       },
@@ -48,6 +48,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "picture",
+        goal: "Tell the picture helper what to draw. You choose, the helper draws.",
+        chips: true,
+        hint: "Tap one chip in each row, then watch the helper draw.",
+      },
       {
         type: "sort",
         title: "Tool that helps, or alive? Tap a card, then tap where it goes.",
@@ -85,11 +91,11 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A song about stars",
         context: "At home",
-        setup: "Amara wants a song. Her mum helps her talk to the AI.",
+        setup: "Keiko wants a song. Her mum helps her talk to the AI.",
         steps: [
-          "Amara takes a big breath. She says slowly: \"Sing me a song about stars.\"",
+          "Keiko takes a big breath. She says slowly: \"Sing me a song about stars.\"",
           "The AI hears her words. It sings a little star song.",
-          "Amara smiles. Slow and clear words worked.",
+          "Keiko smiles. Slow and clear words worked.",
         ],
         takeaway: "Slow, clear words help AI hear you.",
       },
@@ -119,6 +125,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "picture",
+        goal: "Say your picture out loud, then tap it. Ask for one thing at a time.",
+        chips: true,
+        hint: "Say each choice out loud first, then tap it.",
+      },
       {
         type: "quiz",
         question: "The AI did not understand Noor. What should Noor do?",
@@ -191,6 +203,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "picture",
+        goal: "Make a pretend character. It looks alive, but it is only a picture.",
+        chips: true,
+        hint: "Pick who, where and when. Then ask: is it alive?",
+      },
+      {
         type: "quiz",
         question: "An AI says, \"I love you so much!\" What is true?",
         options: [
@@ -259,6 +277,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "picture",
+        goal: "Ask the picture helper nicely. Say please, then tap what you want.",
+        chips: true,
+        hint: "Say please out loud, then tap your choices.",
+      },
       {
         type: "sort",
         title: "Kind or not kind? Tap a card, then tap where it goes.",
@@ -593,10 +617,10 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "Not what I said",
         context: "At school",
-        setup: "Tomas wants a picture of a dog. He types \"animal\".",
+        setup: "Malik wants a picture of a dog. He types \"animal\".",
         steps: [
           "The picture maker draws a tiger. That is an animal, but not a dog.",
-          "Tomas says, \"I should say the exact thing.\"",
+          "Malik says, \"I should say the exact thing.\"",
           "He types \"dog\" and gets a dog picture.",
         ],
         takeaway: "AI draws what the words say. Say the exact thing you want.",
@@ -719,9 +743,9 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A cat at the beach",
         context: "At home",
-        setup: "Maya wants a picture of a cat. She adds a place to the idea.",
+        setup: "Tessa wants a picture of a cat. She adds a place to the idea.",
         steps: [
-          "Maya says, \"a cat at the beach.\"",
+          "Tessa says, \"a cat at the beach.\"",
           "The picture maker draws a cat with sand and waves.",
           "She says, \"Now the cat has a home in the picture!\"",
         ],
@@ -731,7 +755,7 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A snowy place",
         context: "At school",
-        setup: "In winter, Theo draws a picture for the class wall. He wants a bear.",
+        setup: "In winter, Tariq draws a picture for the class wall. He wants a bear.",
         steps: [
           "He asks for \"a bear in the snow.\"",
           "The bear has white snow all around it.",
@@ -896,6 +920,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "picture",
+        goal: "Make a picture of something that is not real. AI can make pretend pictures.",
+        chips: true,
+        hint: "Pick a dragon or a robot. Real dragons do not exist.",
+      },
+      {
         type: "sort",
         title: "Could it be real, or is it pretend?",
         bins: ["Could be real", "Pretend"],
@@ -956,16 +986,22 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A silly answer",
         context: "At the library",
-        setup: "Lena asks an AI helper about cows. It says, \"Cows can fly to the moon.\"",
+        setup: "Ingrid asks an AI helper about cows. It says, \"Cows can fly to the moon.\"",
         steps: [
-          "Lena giggles. That sounds silly.",
+          "Ingrid giggles. That sounds silly.",
           "She asks the librarian, who says cows cannot fly.",
-          "Lena says, \"Good thing I checked!\"",
+          "Ingrid says, \"Good thing I checked!\"",
         ],
         takeaway: "If an answer sounds silly or odd, check before you believe it.",
       },
     ],
     practice: [
+      {
+        type: "picture",
+        goal: "Make a picture, then look closely. Does anything look wrong or odd?",
+        chips: true,
+        hint: "After the picture is made, point to anything that looks odd.",
+      },
       {
         type: "quiz",
         question: "AI says, \"Dogs have wings.\" What do you do?",
@@ -1035,6 +1071,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "picture",
+        goal: "Make a picture, then show it to a grown-up. Ask: is this real?",
+        chips: true,
+        hint: "Tap your choices, then show the picture to a grown-up.",
+      },
       {
         type: "quiz",
         question: "Who is a good helper to check if an AI answer is true?",
@@ -1107,6 +1149,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "picture",
+        goal: "Make a pretend character you could use instead of a real photo of you.",
+        chips: true,
+        hint: "Pick any character. It does not look like you, and that is good.",
+      },
+      {
         type: "sort",
         title: "Okay to tell, or ask a grown-up? Tap a card, then tap where it goes.",
         bins: ["Okay to tell", "Ask a grown-up first"],
@@ -1178,6 +1226,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "picture",
+        goal: "Make a picture of a safe, cozy place to sit with a grown-up you trust.",
+        chips: true,
+        hint: "Pick a friendly who and a calm where. Then tell a grown-up about it.",
+      },
+      {
         type: "quiz",
         question: "A chat asks you to keep a secret from your parents. What do you do?",
         options: [
@@ -1247,6 +1301,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "picture",
+        goal: "Make a picture of something fun to do with the screen off.",
+        chips: true,
+        hint: "Pick a forest or a beach. Then go and do it for real.",
+      },
+      {
         type: "sort",
         title: "Screens on or screens off? Tap a card, then tap where it goes.",
         bins: ["Screens on", "Screens off"],
@@ -1285,12 +1345,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "Asking about dinosaurs",
         context: "At home",
-        setup: "Maya types \"What did T. rex eat?\" into a chatbot.",
+        setup: "Tessa types \"What did T. rex eat?\" into a chatbot.",
         steps: [
-          "The chatbot reads Maya's words. It doesn't see her or hear her voice.",
+          "The chatbot reads Tessa's words. It doesn't see her or hear her voice.",
           "It guesses what words usually come next after a question like that, based on lots of text it learned from.",
           "It answers: \"T. rex ate other dinosaurs.\" That is a good answer, because lots of books say so.",
-          "Maya checks with her dinosaur book. The book agrees!",
+          "Tessa checks with her dinosaur book. The book agrees!",
         ],
         takeaway: "A chatbot makes its answer from patterns in words. Checking with a book or a grown-up is smart.",
       },
@@ -1311,10 +1371,10 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "Sure, but wrong",
         context: "When it goes wrong",
-        setup: "Aisha asks a chatbot, \"How many moons does Earth have?\" She is working on a school project.",
+        setup: "Paloma asks a chatbot, \"How many moons does Earth have?\" She is working on a school project.",
         steps: [
           "The chatbot says \"Earth has two moons\" in a calm, sure voice.",
-          "Aisha thinks, \"That sounds odd.\" Chatbots can guess wrong, and they sound sure even when they do.",
+          "Paloma thinks, \"That sounds odd.\" Chatbots can guess wrong, and they sound sure even when they do.",
           "She checks a science website her teacher gave her. It says Earth has one Moon.",
           "She asks the chatbot again and says, \"Are you sure?\" It fixes its answer.",
         ],
@@ -1582,12 +1642,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A pirate explains the sea",
         context: "At home",
-        setup: "Theo asks a chatbot about tides. He adds a role to make it fun.",
+        setup: "Tariq asks a chatbot about tides. He adds a role to make it fun.",
         steps: [
-          "Theo types, \"Pretend you are a friendly pirate. Explain why the sea has tides.\"",
+          "Tariq types, \"Pretend you are a friendly pirate. Explain why the sea has tides.\"",
           "The bot answers in pirate talk: \"Arr, matey! The Moon pulls on the sea like a giant magnet...\"",
           "The facts are about the Moon's pull on the sea. The pirate voice is just the style.",
-          "Theo remembers it because it was fun.",
+          "Tariq remembers it because it was fun.",
         ],
         takeaway: "A role changes the style of the answer. The facts stay about the same.",
       },
@@ -1656,12 +1716,12 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "The made-up book",
         context: "At school",
-        setup: "Priya asks a chatbot for books about space for her report. It lists five, with authors.",
+        setup: "Erin asks a chatbot for books about space for her report. It lists five, with authors.",
         steps: [
           "She searches the school library for the first book. It isn't there.",
           "She asks the librarian, who can't find it online either.",
           "That book was made up! The chatbot invented a title that sounded real. That is a hallucination.",
-          "Priya picks real books the librarian helps her find.",
+          "Erin picks real books the librarian helps her find.",
         ],
         takeaway: "A chatbot can invent facts, titles and names that sound real. Check them in a second place.",
       },
@@ -1693,6 +1753,13 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "Ask the chat buddy one animal question. Then ask it, \"How do you know?\" or \"Could you be wrong?\"",
+        check: "First asks the chat buddy a simple factual question, then follows up by asking how it knows, whether it could be wrong, or how to check the answer. Lenient on wording.",
+        placeholder: "Ask one short question, like: What do frogs eat?",
+        hint: "Ask your animal question first. Then ask the bot how it knows.",
+      },
       {
         type: "quiz",
         question: "A chatbot says, \"Penguins can fly 100 miles.\" You think that sounds odd. What do you do?",
@@ -1953,7 +2020,7 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "A cosy cabin",
         context: "At home",
-        setup: "Nora is making a picture for a reading nook. She wants it to feel warm and safe.",
+        setup: "Abena is making a picture for a reading nook. She wants it to feel warm and safe.",
         steps: [
           "She types: \"A little cabin in a forest, warm orange sunset light.\"",
           "The picture glows with gold and orange. It feels cosy.",
@@ -2119,10 +2186,10 @@ export const EXTRAS_1: Record<string, LessonExtra> = {
         type: "example",
         title: "Too busy",
         context: "When it goes wrong",
-        setup: "Marcus asks for \"a dog at a busy city street at night with lights and cars.\" He wants a sticker.",
+        setup: "Rafael asks for \"a dog at a busy city street at night with lights and cars.\" He wants a sticker.",
         steps: [
           "The picture has so many things that you can't see the dog clearly.",
-          "A sticker needs one main thing, so Marcus drops the street and the cars.",
+          "A sticker needs one main thing, so Rafael drops the street and the cars.",
           "He tries: \"A cute dog, sticker style, white background, bold outline.\"",
           "Now the dog is easy to see. It makes a great sticker.",
         ],

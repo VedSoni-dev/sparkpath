@@ -15,9 +15,9 @@ export const EXTRAS_FIELD_2: Record<string, LessonExtra> = {
       ex(
         "From sample to real file",
         "At work: finance team",
-        "Dana in finance pastes 20 rows of an expense export into a chatbot and asks for a formula to total travel by department.",
+        "Yasmin in finance pastes 20 rows of an expense export into a chatbot and asks for a formula to total travel by department.",
         [
-          "The chatbot assumes department is column B. In Dana's real file it is column D, so the formula returns zero.",
+          "The chatbot assumes department is column B. In Yasmin's real file it is column D, so the formula returns zero.",
           "She asks a coding agent in a terminal instead. Its first step is to read the real headers with pandas: Date, Employee, Category, Dept, Amount.",
           "It writes the SUMIFS using the actual columns and tests it on all 6,300 rows.",
           "It also reports that 48 rows have Dept in lowercase, which the sample never showed.",
@@ -27,11 +27,11 @@ export const EXTRAS_FIELD_2: Record<string, LessonExtra> = {
       ex(
         "The first command is a copy",
         "A freelancer's setup",
-        "Tomas, a freelance bookkeeper, wants an agent to restructure a client's workbook, and the client file must never be damaged.",
+        "Mateo, a freelance bookkeeper, wants an agent to restructure a client's workbook, and the client file must never be damaged.",
         [
           "He makes a folder work/ and tells the agent: 'Copy client.xlsx to work/client_v1.xlsx. Only edit files inside work/.'",
           "The agent runs cp client.xlsx work/client_v1.xlsx and works only on the copy.",
-          "When Tomas dislikes the result, he deletes work/client_v1.xlsx and starts again. The original in his client folder never changed.",
+          "When Mateo dislikes the result, he deletes work/client_v1.xlsx and starts again. The original in his client folder never changed.",
           "He also checks the file date of the original to confirm it was not touched.",
         ],
         "A copy makes every mistake recoverable. Overwriting from a script has no undo.",
@@ -39,9 +39,9 @@ export const EXTRAS_FIELD_2: Record<string, LessonExtra> = {
       ex(
         "The agent that said 'Done'",
         "When it goes wrong",
-        "Ines asks an agent to add a Total column to a payroll sheet and it replies 'Done, all totals added.'",
+        "Tessa asks an agent to add a Total column to a payroll sheet and it replies 'Done, all totals added.'",
         [
-          "Ines does not trust the summary and opens the file.",
+          "Tessa does not trust the summary and opens the file.",
           "The Total column exists, but the agent wrote the sum as pasted numbers, so changing an hourly rate does not update it.",
           "She also notices the last 12 rows are blank in the new column, because the agent stopped at row 480 of 492.",
           "She asks again: 'Use a live formula in every row to the last data row, then report row counts.' The second run lists 492 formulas.",
@@ -108,11 +108,11 @@ export const EXTRAS_FIELD_2: Record<string, LessonExtra> = {
       ex(
         "Making a long formula readable with LET",
         "Margin report",
-        "Priya has =(SUMIFS(Sales[Rev],Sales[Reg],A2)-SUMIFS(Sales[Cost],Sales[Reg],A2))/SUMIFS(Sales[Rev],Sales[Reg],A2) and nobody can read it.",
+        "Leila has =(SUMIFS(Sales[Rev],Sales[Reg],A2)-SUMIFS(Sales[Cost],Sales[Reg],A2))/SUMIFS(Sales[Rev],Sales[Reg],A2) and nobody can read it.",
         [
           "She asks the agent to rewrite it with LET and keep the result identical.",
           "It returns =LET(rev, SUMIFS(Sales[Rev],Sales[Reg],A2), cost, SUMIFS(Sales[Cost],Sales[Reg],A2), (rev-cost)/rev).",
-          "Priya compares the new column to the old one: =SUMPRODUCT(--(ROUND(B2:B20,6)<>ROUND(C2:C20,6))) returns 0 differences.",
+          "Leila compares the new column to the old one: =SUMPRODUCT(--(ROUND(B2:B20,6)<>ROUND(C2:C20,6))) returns 0 differences.",
           "She also asks what happens when rev is 0. The agent notes a divide-by-zero error and suggests IF(rev=0, \"\", (rev-cost)/rev).",
         ],
         "A rewrite is only safe if you prove the old and new results match, and ask about edge cases like zero.",
@@ -206,10 +206,10 @@ export const EXTRAS_FIELD_2: Record<string, LessonExtra> = {
       ex(
         "The tidy-looking mistake",
         "When it goes wrong",
-        "An agent was told to 'remove duplicates' from a customer list and Lena received a shorter, tidy file.",
+        "An agent was told to 'remove duplicates' from a customer list and Nadia received a shorter, tidy file.",
         [
           "The agent treated rows as duplicates if the name matched, so two different customers named Maria Lopez became one.",
-          "Lena noticed because the row count fell by 220 and the Removed sheet was empty. The agent had deleted rows without keeping them.",
+          "Nadia noticed because the row count fell by 220 and the Removed sheet was empty. The agent had deleted rows without keeping them.",
           "She asked for a rerun that matches on email plus name, keeps removed rows in a sheet, and logs counts.",
           "The second run removed 31 true duplicates, and rows in = rows out + removed.",
         ],

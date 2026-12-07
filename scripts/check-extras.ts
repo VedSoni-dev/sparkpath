@@ -20,7 +20,9 @@ function checkStep(w: string, s: Step, errors: string[]) {
     if (!s.goal || !s.check || !s.placeholder || !s.hint) errors.push(`${w}: chat needs goal, check, placeholder and hint`);
   } else if (s.type === "makeover") {
     if (!s.task || !s.weak || !s.weakReply || !s.check || !s.hint) errors.push(`${w}: makeover needs task, weak, weakReply, check and hint`);
-  } else errors.push(`${w}: practice must be quiz, sort, chat or makeover, got ${s.type}`);
+  } else if (s.type === "picture") {
+    if (!s.goal || !s.hint) errors.push(`${w}: picture needs goal and hint`);
+  } else errors.push(`${w}: practice must be quiz, sort, chat, makeover or picture, got ${s.type}`);
 }
 
 export function checkExtras(rec: Record<string, LessonExtra>) {

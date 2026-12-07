@@ -71,8 +71,8 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
         ],
         "happy",
         [
-          { label: "Weak", text: "write a reply to Dana" },
-          { label: "Strong", text: "Draft a polite 3-sentence reply to Dana, a client, asking to move our deadline from Wednesday to Friday. Warm but direct." },
+          { label: "Weak", text: "write a reply to Hana" },
+          { label: "Strong", text: "Draft a polite 3-sentence reply to Imani, a client, asking to move our deadline from Wednesday to Friday. Warm but direct." },
         ],
       ),
       mission("reply-client"),
@@ -289,7 +289,7 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
       chat(
         "Ask the AI for a one-page call brief: three goals for the call and two questions to ask the client.",
         "The learner asks for a call or meeting prep brief and mentions a client, a purpose or goals, or specific questions.",
-        "I have a 30-minute call with Dana about the project deadline. Give me 3 goals and 2 questions.",
+        "I have a 30-minute call with Imani about the project deadline. Give me 3 goals and 2 questions.",
         "Say who the client is and what you want out of the call.",
       ),
       quiz(

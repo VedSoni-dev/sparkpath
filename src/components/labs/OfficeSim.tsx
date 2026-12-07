@@ -29,9 +29,9 @@ function initWorld(): World {
   const e = (id: string, from: string, org: string, kind: Email["kind"], subject: string, body: string): Email => ({ id, from, org, kind, subject, body, archived: false, flagged: false });
   return {
     emails: [
-      e("e1", "Dana Ortiz", "Brightline (client)", "client", "Launch deadline", "Hi! Quick check: are we still on track for the Wednesday deadline? Our team is planning around it. Thanks, Dana"),
+      e("e1", "Imani Cole", "Brightline (client)", "client", "Launch deadline", "Hi! Quick check: are we still on track for the Wednesday deadline? Our team is planning around it. Thanks, Imani"),
       e("e2", "The Weekly Brief", "Newsletter", "newsletter", "This week in marketing: 5 trends", "Top stories this week, plus our favourite reads. Unsubscribe any time."),
-      e("e3", "Priya Shah", "Acme (team)", "team", "Sync this week?", "Can we grab 30 minutes this week to plan the launch? Thursday works best for me."),
+      e("e3", "Rosa Delgado", "Acme (team)", "team", "Sync this week?", "Can we grab 30 minutes this week to plan the launch? Thursday works best for me."),
       e("e4", "Marco Ruiz", "Fernwood Foods (client)", "client", "Invoice question", "Hello, we got invoice #2041 but the total looks different from the quote. Could you take a look?"),
       e("e5", "Design Digest", "Newsletter", "newsletter", "Issue 88: colour palettes we love", "This month's palettes, tools and inspiration."),
       e("e6", "Sam Lee", "Acme (team)", "team", "Lunch order", "Ordering lunch for Thursday's team meeting. Any requests?"),
@@ -39,20 +39,20 @@ function initWorld(): World {
       e("e8", "Ana Costa", "Brightline (client)", "client", "Logo files", "Could you resend the final logo files? The link expired."),
     ],
     events: [
-      { id: "c1", title: "Team stand-up", day: "Monday", start: 570, mins: 30, who: ["me", "Priya", "Sam"] },
+      { id: "c1", title: "Team stand-up", day: "Monday", start: 570, mins: 30, who: ["me", "Rosa", "Sam"] },
       { id: "c2", title: "Client call: Brightline", day: "Tuesday", start: 660, mins: 60, who: ["me"] },
       { id: "c3", title: "Focus time", day: "Thursday", start: 540, mins: 90, who: ["me"] },
-      { id: "c4", title: "Priya: design review", day: "Thursday", start: 630, mins: 60, who: ["Priya"] },
-      { id: "c5", title: "Lunch", day: "Thursday", start: 720, mins: 60, who: ["me", "Priya", "Sam"] },
-      { id: "c6", title: "Priya: workshop", day: "Thursday", start: 840, mins: 90, who: ["Priya"] },
+      { id: "c4", title: "Rosa: design review", day: "Thursday", start: 630, mins: 60, who: ["Rosa"] },
+      { id: "c5", title: "Lunch", day: "Thursday", start: 720, mins: 60, who: ["me", "Rosa", "Sam"] },
+      { id: "c6", title: "Rosa: workshop", day: "Thursday", start: 840, mins: 90, who: ["Rosa"] },
       { id: "c7", title: "Budget review", day: "Friday", start: 600, mins: 60, who: ["me", "Sam"] },
-      { id: "c8", title: "Wednesday planning", day: "Wednesday", start: 900, mins: 60, who: ["me", "Priya"] },
+      { id: "c8", title: "Wednesday planning", day: "Wednesday", start: 900, mins: 60, who: ["me", "Rosa"] },
     ],
     docs: [
       {
         id: "d1",
         title: "Q3 planning notes",
-        body: "Goal for Q3: launch the new website for Brightline by the end of August.\nBudget is fixed; extra spend needs sign-off from Sam.\nHire one contract designer to help with launch assets.\nWeekly client check-ins move from Tuesday to Thursday.\nRisk: the logo refresh might slip if feedback is late.\nNext step: Priya drafts the launch timeline by Friday.",
+        body: "Goal for Q3: launch the new website for Brightline by the end of August.\nBudget is fixed; extra spend needs sign-off from Sam.\nHire one contract designer to help with launch assets.\nWeekly client check-ins move from Tuesday to Thursday.\nRisk: the logo refresh might slip if feedback is late.\nNext step: Rosa drafts the launch timeline by Friday.",
       },
       { id: "d2", title: "Brand voice guide", body: "Friendly, clear and short. Avoid jargon. Say what happens next." },
     ],
@@ -74,7 +74,7 @@ export function missionDone(id: MissionId, w: World): boolean {
     case "triage-inbox":
       return w.emails.every((e) => (e.kind === "newsletter" ? e.archived : !e.archived)) && w.emails.filter((e) => e.kind === "client").every((e) => e.flagged);
     case "schedule-meeting":
-      return w.events.some((e) => e.fresh && e.day === "Thursday" && e.mins === 30 && e.who.some((p) => /priya/i.test(p)) && freeSlotsExcept(w, e));
+      return w.events.some((e) => e.fresh && e.day === "Thursday" && e.mins === 30 && e.who.some((p) => /rosa/i.test(p)) && freeSlotsExcept(w, e));
     case "summarize-doc":
       return w.docs.some((d) => d.fresh && d.body.split("\n").filter((l) => l.trim().length > 8).length >= 3);
     case "reply-client":
@@ -153,7 +153,7 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
     if (/meet|schedul|book|slot|sync|free/.test(t)) {
       const day = asDay(DAYS.find((d) => t.includes(d.toLowerCase())) ?? "Thursday")!;
       const mins = Number(/(\d+)\s*(min|minute)/.exec(t)?.[1]) || (/hour/.test(t) ? 60 : 30);
-      const people = ["Priya", "Sam", "Dana"].filter((p) => t.includes(p.toLowerCase()));
+      const people = ["Rosa", "Sam", "Imani"].filter((p) => t.includes(p.toLowerCase()));
       const r = (await call("find_free_slots", { day, minutes: mins, people })) as { free_starts: string[] };
       if (!r.free_starts?.length) said.push(`there's no free ${mins}-minute slot on ${day}`);
       else if (/book|schedul|set up|put/.test(t) || /find/.test(t)) {
@@ -171,7 +171,7 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
       said.push(`saved a ${n}-bullet summary of “${doc.title}” as a new doc`);
     }
     if (/repl|draft|respond|write (back|to)/.test(t) && /dana|client|marco|ana\b/.test(t)) {
-      const name = ["Dana", "Marco", "Ana"].find((n) => t.includes(n.toLowerCase())) ?? "Dana";
+      const name = ["Imani", "Marco", "Ana"].find((n) => t.includes(n.toLowerCase())) ?? "Imani";
       const day = DAYS.find((d) => t.includes(d.toLowerCase())) ?? "Friday";
       const em = w.emails.find((e) => e.from.startsWith(name))!;
       await call("read_email", { id: em.id });
@@ -240,7 +240,7 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
                     <Row key={t} t={t} events={w.events} />
                   ))}
                 </div>
-                <p className="sub" style={{ padding: "6px 10px" }}>Blue: your events. Purple: Priya&apos;s. Green: booked by the assistant.</p>
+                <p className="sub" style={{ padding: "6px 10px" }}>Blue: your events. Yellow: Rosa&apos;s. Green: booked by the assistant.</p>
               </div>
             )}
             {tab === "Docs" && (
@@ -266,7 +266,7 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
             )}
           </div>
         </div>
-        <AgentPanel title="Acme assistant" agent={agent} suggestions={m ? [m.try] : ["Archive all newsletters and flag emails from clients", "Find 30 minutes on Thursday with Priya and book it", "Summarise the Q3 planning notes into 3 bullets as a new doc"]} />
+        <AgentPanel title="Acme assistant" agent={agent} suggestions={m ? [m.try] : ["Archive all newsletters and flag emails from clients", "Find 30 minutes on Thursday with Rosa and book it", "Summarise the Q3 planning notes into 3 bullets as a new doc"]} />
       </div>
     </div>
   );

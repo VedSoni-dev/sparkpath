@@ -17,13 +17,13 @@ export const ENG_TOOLS_SANDBOX_GUARD: Record<string, Lesson[]> = {
         "Same goal, two tool sets",
         [
           "Thin API wrappers",
-          "Tools: list_users, list_calendar_events(user_id), create_event. Task: book 30 minutes with Priya this week.",
-          "Agent calls list_users (812 rows), scans for Priya, calls list_calendar_events for 7 days of raw events, works out gaps itself, picks a slot that overlaps a meeting it misread, then calls create_event. 6 calls, lots of tokens, one double booking.",
+          "Tools: list_users, list_calendar_events(user_id), create_event. Task: book 30 minutes with Abena this week.",
+          "Agent calls list_users (812 rows), scans for Abena, calls list_calendar_events for 7 days of raw events, works out gaps itself, picks a slot that overlaps a meeting it misread, then calls create_event. 6 calls, lots of tokens, one double booking.",
         ],
         [
           "Task-shaped tools",
           "Tools: find_people(query), find_free_slots(attendees, duration_min, window), schedule_event. Same task.",
-          "Agent calls find_people(\"Priya\"), then find_free_slots(attendees=[\"priya.n\"], duration_min=30, window=\"this_week\") which returns 3 open slots, then schedule_event. 3 calls, small results, no overlap.",
+          "Agent calls find_people(\"Abena\"), then find_free_slots(attendees=[\"abena.n\"], duration_min=30, window=\"this_week\") which returns 3 open slots, then schedule_event. 3 calls, small results, no overlap.",
         ],
         "Wrap workflows, not endpoints. Do the deterministic work (joins, filtering, gap finding) in code, and leave the judgment to the model.",
       ),

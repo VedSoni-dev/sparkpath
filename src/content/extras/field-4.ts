@@ -115,7 +115,7 @@ export const EXTRAS_FIELD_4: Record<string, LessonExtra> = {
         type: "example",
         title: "Two reports, two scopes",
         context: "Market sizing",
-        setup: "Tomas finds one report saying the market is USD 5bn and another saying USD 9bn.",
+        setup: "Idris finds one report saying the market is USD 5bn and another saying USD 9bn.",
         steps: [
           "He asks AI to compare how each report defines the market.",
           "The first counts only hardware. The second includes hardware plus services and subscriptions.",
@@ -367,7 +367,7 @@ export const EXTRAS_FIELD_4: Record<string, LessonExtra> = {
         type: "example",
         title: "Public versus private",
         context: "Research task",
-        setup: "Marcus is researching a competitor of his client.",
+        setup: "Felix is researching a competitor of his client.",
         steps: [
           "He pastes the competitor's public annual report into an AI tool. It is public, so the risk is low.",
           "He considers adding notes from a confidential client meeting about pricing plans. He does not.",
@@ -443,7 +443,7 @@ export const EXTRAS_FIELD_4: Record<string, LessonExtra> = {
         type: "example",
         title: "App store reviews",
         context: "Consumer app",
-        setup: "Maya manages a budgeting app and exports 400 recent reviews.",
+        setup: "Noor manages a budgeting app and exports 400 recent reviews.",
         steps: [
           "She removes usernames and asks AI for 6 themes with counts and two verbatim quotes each.",
           "Top theme: bank sync failing, 71 reviews. Second: confusing categories, 38 reviews.",

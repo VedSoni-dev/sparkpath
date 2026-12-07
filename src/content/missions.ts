@@ -13,8 +13,8 @@ export const MISSIONS: Record<MissionId, { lab: Lab; title: string; goal: string
   "schedule-meeting": {
     lab: "office",
     title: "Book a meeting",
-    goal: "Ask the assistant to find a 30-minute slot on Thursday when you and Priya are both free, and book it.",
-    try: "Find 30 minutes on Thursday when Priya and I are both free and book a sync",
+    goal: "Ask the assistant to find a 30-minute slot on Thursday when you and Rosa are both free, and book it.",
+    try: "Find 30 minutes on Thursday when Rosa and I are both free and book a sync",
   },
   "summarize-doc": {
     lab: "office",
@@ -25,8 +25,8 @@ export const MISSIONS: Record<MissionId, { lab: Lab; title: string; goal: string
   "reply-client": {
     lab: "office",
     title: "Reply to a client",
-    goal: "Ask the assistant to draft a polite reply to Dana asking to move the deadline to Friday.",
-    try: "Draft a polite reply to Dana asking if we can move the deadline to Friday",
+    goal: "Ask the assistant to draft a polite reply to Imani asking to move the deadline to Friday.",
+    try: "Draft a polite reply to Imani asking if we can move the deadline to Friday",
   },
   "connect-calendar": {
     lab: "mcp",

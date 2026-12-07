@@ -332,7 +332,7 @@ export const FIELD_3: Record<string, Lesson[]> = {
         [
           "Name only",
           "Give me a research brief on Brightwell Logistics for a sales call.",
-          "Brightwell Logistics is a mid-sized freight company with about 2,000 employees, recently raised a Series C, led by CEO Dana Whitfield. (None of this was provided, so every detail may be invented.)",
+          "Brightwell Logistics is a mid-sized freight company with about 2,000 employees, recently raised a Series C, led by CEO Ruth Whitfield. (None of this was provided, so every detail may be invented.)",
         ],
         [
           "Pasted sources",
@@ -393,10 +393,10 @@ export const FIELD_3: Record<string, Lesson[]> = {
         ],
         [
           "Trigger, value and my voice",
-          "Write 2 versions of a cold email under 80 words to Priya, ops manager at Brightwell. Trigger (from their press release): a second distribution center opened in March. Our value: customers like Harbor Freight Co cut dock wait times by 18% (use only this stat). Ask: a 15-minute call. My style: plain, no exclamation marks, no 'I hope this finds you well'. Sample of my writing: 'Short version: we fix dock scheduling. Worth a look?'",
-          "Priya, congrats on the second distribution center. Two sites usually means dock schedules start living in separate spreadsheets. Harbor Freight Co cut dock wait times 18% with us. Worth 15 minutes next week? (Version B is shorter, with a question as the opener.)",
+          "Write 2 versions of a cold email under 80 words to Keiko, ops manager at Brightwell. Trigger (from their press release): a second distribution center opened in March. Our value: customers like Harbor Freight Co cut dock wait times by 18% (use only this stat). Ask: a 15-minute call. My style: plain, no exclamation marks, no 'I hope this finds you well'. Sample of my writing: 'Short version: we fix dock scheduling. Worth a look?'",
+          "Keiko, congrats on the second distribution center. Two sites usually means dock schedules start living in separate spreadsheets. Harbor Freight Co cut dock wait times 18% with us. Worth 15 minutes next week? (Version B is shorter, with a question as the opener.)",
         ],
-        "A real trigger, one true proof point and your own voice. The first email could be sent to anyone, the second only to Priya.",
+        "A real trigger, one true proof point and your own voice. The first email could be sent to anyone, the second only to Keiko.",
       ),
       makeover(
         "Rewrite this outreach prompt so the draft is specific, short and not obviously AI.",
@@ -446,10 +446,10 @@ export const FIELD_3: Record<string, Lesson[]> = {
         [
           ["user", "Here is the transcript of my call with Brightwell. Draft a recap email and list the next steps."],
           ["call", "summarize_call{transcript: 'brightwell_call_0312.txt'}"],
-          ["result", "Summary: Priya (Ops) confirmed budget approved and a go-live target of June. Next step: send proposal Friday."],
-          ["think", "Cross-check against the transcript. Priya said: 'Finance will look at this next quarter, no budget yet.' And 'We would love a pilot in June, if it gets approved.'", "The summary changed 'if it gets approved' into 'approved'. This is the typical failure."],
+          ["result", "Summary: Keiko (Ops) confirmed budget approved and a go-live target of June. Next step: send proposal Friday."],
+          ["think", "Cross-check against the transcript. Keiko said: 'Finance will look at this next quarter, no budget yet.' And 'We would love a pilot in June, if it gets approved.'", "The summary changed 'if it gets approved' into 'approved'. This is the typical failure."],
           ["guard", "Check four things in the transcript: decision maker, timeline, budget, agreed next step.", "A short checklist catches the distortions that matter."],
-          ["result", "Corrected: budget NOT approved; Finance review next quarter. Priya is the champion, not the decision maker. Next step: send a one-page pilot proposal Friday."],
+          ["result", "Corrected: budget NOT approved; Finance review next quarter. Keiko is the champion, not the decision maker. Next step: send a one-page pilot proposal Friday."],
           ["human", "Rep reviews the draft recap email, softens one line, and sends it."],
           ["final", "Recap email sent. CRM updated with 'budget: pending Finance review' instead of 'approved'. Forecast stays honest."],
         ],
@@ -558,7 +558,7 @@ export const FIELD_3: Record<string, Lesson[]> = {
         [
           "Structured and quoted",
           "From this transcript write CRM notes with: attendees, pain points (quote), decision process, budget status, competitors mentioned, risks, next step with owner and date. If the transcript does not say, write 'not discussed'.",
-          "Attendees: Priya (Ops), Marco (IT). Pain: 'Dock slots live in three spreadsheets.' Decision: Finance review next quarter. Budget: not approved. Competitors: not discussed. Risk: champion has no budget authority. Next step: Rep sends pilot proposal Fri 3/15.",
+          "Attendees: Keiko (Ops), Marco (IT). Pain: 'Dock slots live in three spreadsheets.' Decision: Finance review next quarter. Budget: not approved. Competitors: not discussed. Risk: champion has no budget authority. Next step: Rep sends pilot proposal Fri 3/15.",
         ],
         "'Not discussed' is honest data. A confident vibe is not a note. Structured fields can be reported on, vibes cannot.",
       ),

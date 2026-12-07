@@ -26,12 +26,12 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Reading a competitor's pages",
         context: "Local bakery chain",
-        setup: "Aisha manages marketing for a three-shop bakery and wants to see how nearby rivals describe their cakes.",
+        setup: "Ingrid manages marketing for a three-shop bakery and wants to see how nearby rivals describe their cakes.",
         steps: [
           "She copies the text of two rivals' public cake-ordering pages into a chat.",
           "She asks: 'List the promises each page makes, the words they repeat, and what neither page mentions.'",
           "The AI notes both stress 'custom designs' and neither mentions same-day pickup, which her shops offer.",
-          "Aisha checks her own shops can reliably do same-day pickup before building a campaign around the gap.",
+          "Ingrid checks her own shops can reliably do same-day pickup before building a campaign around the gap.",
         ],
         takeaway: "AI is good at comparing text you hand it. A gap is an idea to test, and you still confirm you can deliver on it.",
       },
@@ -199,7 +199,7 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Keeping several writers aligned",
         context: "Agency team",
-        setup: "Marcus's agency has four writers using AI for one client's blog, newsletter and ads.",
+        setup: "Jonah's agency has four writers using AI for one client's blog, newsletter and ads.",
         steps: [
           "He creates one shared document: voice rules, banned words, approved product facts and three sample articles.",
           "Everyone starts a session by pasting it, or saves it as a project instruction if their tool supports that.",
@@ -680,9 +680,9 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
     practice: [
       {
         type: "chat",
-        goal: "You just finished a call with a customer, Dana. She liked the demo but needs budget approval before March. Ask the AI to draft the follow-up email, giving it only the facts and telling it what it must not make up.",
-        check: "The message states what was actually said (liked the demo, needs budget approval before March), asks for next steps tied to those facts, tells the AI not to promise pricing, features, discounts or dates that were not agreed, and asks it to flag anything unknown for Dana to confirm.",
-        placeholder: "Draft a follow-up email to Dana. On the call she said ...",
+        goal: "You just finished a call with a customer, Yasmin. She liked the demo but needs budget approval before March. Ask the AI to draft the follow-up email, giving it only the facts and telling it what it must not make up.",
+        check: "The message states what was actually said (liked the demo, needs budget approval before March), asks for next steps tied to those facts, tells the AI not to promise pricing, features, discounts or dates that were not agreed, and asks it to flag anything unknown for Yasmin to confirm.",
+        placeholder: "Draft a follow-up email to Yasmin. On the call she said ...",
         hint: "List what was really agreed, then say what the AI must leave out.",
       },
       {
@@ -801,7 +801,7 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         items: [
           { text: "'Budget: not discussed'", bin: 0 },
           { text: "'Very interested, will definitely buy'", bin: 1 },
-          { text: "'Champion Priya says Finance decides next quarter'", bin: 0 },
+          { text: "'Champion Zainab says Finance decides next quarter'", bin: 0 },
           { text: "'Competitor not a concern' with no evidence", bin: 1 },
           { text: "'Next step: send pilot proposal, Rep, Friday'", bin: 0 },
         ],
@@ -836,7 +836,7 @@ export const EXTRAS_FIELD_3: Record<string, LessonExtra> = {
         context: "Security review",
         setup: "A software company gets a 120-question security questionnaire from a prospective customer.",
         steps: [
-          "Lena, a solutions engineer, loads the company's approved answers into the AI and tells it to answer only from that library.",
+          "Paloma, a solutions engineer, loads the company's approved answers into the AI and tells it to answer only from that library.",
           "For 98 questions the library has a clear answer, and the AI drafts them quickly.",
           "For the rest, the AI writes 'Needs security team review' instead of guessing.",
           "The security team handles those, and a person signs off on the full response before it is sent.",

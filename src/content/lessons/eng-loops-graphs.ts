@@ -413,7 +413,7 @@ export const ENG_LOOPS_GRAPHS: Record<string, Lesson[]> = {
           {
             label: "Clean invoice",
             path: ["in", "extract", "validate", "post", "out"],
-            state: ["file=inv-881.pdf", "vendor=Northwind, lines=4, total=1,240.00", "sum(lines)=1,240.00, matches total", "ledger_entry=LE-5521", "status=posted"],
+            state: ["file=inv-881.pdf", "vendor=Larkhill, lines=4, total=1,240.00", "sum(lines)=1,240.00, matches total", "ledger_entry=LE-5521", "status=posted"],
             result: "Posted with one model call. Same path every time, easy to test.",
           },
           {

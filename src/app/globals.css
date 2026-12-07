@@ -304,7 +304,7 @@ table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-
 .cal .h { font-weight: 700; text-align: center; background: var(--card); }
 .ev { display: block; border-radius: 3px; padding: 1px 4px; font-size: 11px; background: #dbe7fd; color: #0b3d91; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ev.new { background: var(--green); color: #fff; animation: pop .4s ease; }
-.ev.p { background: #f6e1fb; color: #6b1d80; }
+.ev.p { background: var(--sun-l); color: #6b4a00; }
 .server { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .server .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
 .server.on .dot { background: var(--green); box-shadow: 0 0 0 4px var(--green-l); }
@@ -724,3 +724,15 @@ html:not([data-mode="kids"]) .coach h2 { font-size: clamp(24px, 3vw, 34px); }
 .studio-band-list b { color: #fff; }
 .studio-band-list span { color: #8b9bb0; font-size: 14px; }
 @media (max-width: 860px) { .studio-band-in { grid-template-columns: 1fr; } }
+
+/* ===== Taste pass (after taste-skill's system rules) =====
+   Buttons step on hover and press on click; linked cards lift 2px; every control is a 44px target on touch. */
+.btn { transition: background .12s ease, border-color .12s ease, transform .12s ease, box-shadow .12s ease; }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn:not(:disabled):active { transform: translateY(1px); }
+a.ccard { transition: transform .15s ease, border-color .15s ease; }
+a.ccard:hover { transform: translateY(-2px); }
+@media (pointer: coarse) {
+  .btn.small, .studio .btn { min-height: 44px; }
+  .search input { min-height: 44px; }
+}

@@ -40,7 +40,7 @@ export const DEEP_5: Record<string, DeepCard[]> = {
       example: [
         {
           label: "Request",
-          text: "Find 30 minutes with Dana (client, London) and Priya (our PM) this week, mornings for me, show times in both zones, and do not book until I confirm.",
+          text: "Find 30 minutes with Keiko (client, London) and Imani (our PM) this week, mornings for me, show times in both zones, and do not book until I confirm.",
         },
       ],
     },
@@ -50,7 +50,7 @@ export const DEEP_5: Record<string, DeepCard[]> = {
       body: [
         "A call brief has a different job from meeting notes. It is written before the call to keep you focused: why the call exists, what you need out of it, what the other person likely cares about, and what you must not forget to ask.",
         "Give the assistant real material, such as the last email thread or the project status, and ask for goals and questions based on it. Without that, you get generic advice about 'building rapport' that you could have written yourself.",
-        "Then edit it. The assistant does not know that Dana is annoyed about last month's delay, or that the budget is not up for discussion. You add that context, and the brief becomes a tool instead of a template.",
+        "Then edit it. The assistant does not know that Keiko is annoyed about last month's delay, or that the budget is not up for discussion. You add that context, and the brief becomes a tool instead of a template.",
       ],
       mood: "think",
     },

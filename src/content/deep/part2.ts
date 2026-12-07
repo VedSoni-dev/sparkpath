@@ -404,7 +404,7 @@ export const DEEP_2: Record<string, DeepCard[]> = {
         "The rule that follows: an AI's citation is a lead, never evidence. Evidence is the page you opened yourself and read, with the claim actually on it.",
       ],
       example: [
-        { label: "Looks real", text: "Okafor, T. (2019). Solar Adoption in Public Schools. Journal of Education Policy, 34(2), 112-130." },
+        { label: "Looks real", text: "Alvarez, T. (2019). Solar Adoption in Public Schools. Journal of Education Policy, 34(2), 112-130." },
         { label: "Your check", text: "Search the exact title. No result? Search the journal. Still nothing? Don't cite it." },
       ],
       mood: "oops",

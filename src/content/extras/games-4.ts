@@ -15,11 +15,11 @@ export const EXTRAS_GAMES_4: Record<string, LessonExtra> = {
       ex(
         "A clear ask",
         "At home",
-        "Amara opens the Dodge game and wants the player to look different.",
+        "Fatima opens the Dodge game and wants the player to look different.",
         [
           "She types: 'Make the player orange and a bit wider. Change only that, and tell me in plain words what you changed.'",
           "The agent answers: 'The player is now orange and a little wider. Nothing else changed.'",
-          "Amara presses Run and plays for 20 seconds. The player is orange and easy to see.",
+          "Fatima presses Run and plays for 20 seconds. The player is orange and easy to see.",
           "She notices the wider player is a bit harder to squeeze through gaps, so she asks for a small step back.",
         ],
         "A short, exact message gives a small change that is easy to check by playing.",
@@ -112,7 +112,7 @@ export const EXTRAS_GAMES_4: Record<string, LessonExtra> = {
       ex(
         "Juice that helps, juice that hurts",
         "Dodge: dust puffs",
-        "Priya asks for a puff of dust when the player changes direction, then a screen shake on every move.",
+        "Ingrid asks for a puff of dust when the player changes direction, then a screen shake on every move.",
         [
           "The dust puff is small and quick. Moving feels nicer, and she can still see the blocks.",
           "The shake is on every move. Now the whole screen wobbles and she cannot see the gaps.",
@@ -351,19 +351,19 @@ export const EXTRAS_GAMES_4: Record<string, LessonExtra> = {
       ex(
         "Quiet watching",
         "At home",
-        "Ines asks her older brother to try her Dodge game without saying anything.",
+        "Noor asks her older brother to try her Dodge game without saying anything.",
         [
           "He presses Run and waits. He does not know which keys to use.",
-          "Ines writes down: 'Did not know the keys.' She does not tell him yet.",
+          "Noor writes down: 'Did not know the keys.' She does not tell him yet.",
           "He tries the mouse, then the arrows, and finds them after ten seconds.",
-          "Ines asks the agent to add the words 'Arrow keys to move' at the bottom of the screen.",
+          "Noor asks the agent to add the words 'Arrow keys to move' at the bottom of the screen.",
         ],
         "Watch quietly and write down where the player gets stuck. Those spots are what to fix.",
       ),
       ex(
         "Undo to be safe",
         "Fixing a bug",
-        "Tomas asks the agent for a bigger game over message. After the change, the game will not start.",
+        "Idris asks the agent for a bigger game over message. After the change, the game will not start.",
         [
           "He opens the Console and reads what it says. He pastes the message to the agent.",
           "Instead, he first uses undo to go back to the last checkpoint, so he has a working game again.",
@@ -375,7 +375,7 @@ export const EXTRAS_GAMES_4: Record<string, LessonExtra> = {
       ex(
         "Sharing safely",
         "Showing the family",
-        "Aisha clicks Download and gets one file with her whole Dodge game.",
+        "Tessa clicks Download and gets one file with her whole Dodge game.",
         [
           "She asks her dad to look at it first. They open it in the browser and play together.",
           "They check that there is no home address or other private info in the game text.",

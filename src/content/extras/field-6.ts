@@ -13,7 +13,7 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Building a search string",
         context: "A first-year PhD student",
-        setup: "Amara is starting a review on sleep and teen mental health and does not know the field's vocabulary yet.",
+        setup: "Yasmin is starting a review on sleep and teen mental health and does not know the field's vocabulary yet.",
         steps: [
           "She asks the AI for synonyms and database search terms, not for papers: 'Suggest keywords and a PubMed-style Boolean query for sleep duration and adolescent depression.'",
           "The AI offers terms she had not thought of, such as 'sleep hygiene', 'circadian' and 'adolescent' versus 'teen', and shows how to combine them with AND and OR.",
@@ -39,7 +39,7 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "example",
         title: "The paper that was not there",
         context: "When it goes wrong",
-        setup: "Lucia's draft cites 'Okafor et al. 2018' on a drug's effect on memory, from a chatbot that had no search tool.",
+        setup: "Lucia's draft cites 'Haddad et al. 2018' on a drug's effect on memory, from a chatbot that had no search tool.",
         steps: [
           "She searches the title and author in the database and in the journal's website. Nothing matches.",
           "She asks the AI where it found the paper, and it apologises and offers another reference that also cannot be found.",
@@ -114,7 +114,7 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Fixing a unit mistake with a plot",
         context: "A chemistry group",
-        setup: "Ines asks an agent to fit a standard curve for absorbance versus concentration and the fit looks oddly poor.",
+        setup: "Erin asks an agent to fit a standard curve for absorbance versus concentration and the fit looks oddly poor.",
         steps: [
           "She asks the agent to plot the raw points before fitting anything.",
           "Three points sit far off the line. She sees that one set of concentrations is in micromolar and the rest are in millimolar.",
@@ -725,7 +725,7 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A fair test split",
         context: "A computational biology class",
-        setup: "Lena trains a model to predict whether a protein sequence belongs to a certain family.",
+        setup: "Camila trains a model to predict whether a protein sequence belongs to a certain family.",
         steps: [
           "She first splits the data randomly and gets 98 percent accuracy.",
           "Her instructor notes that many sequences are near-identical, so the test set shares siblings with the training set.",
@@ -751,7 +751,7 @@ export const EXTRAS_FIELD_6: Record<string, LessonExtra> = {
         type: "example",
         title: "The baseline they forgot",
         context: "When it goes wrong",
-        setup: "Tomas's team announces a deep learning model with 90 percent accuracy at predicting enzyme class.",
+        setup: "Yusuf's team announces a deep learning model with 90 percent accuracy at predicting enzyme class.",
         steps: [
           "A reviewer asks: 'How does a simple similarity search do on the same data?'",
           "They run it and it scores 91 percent.",

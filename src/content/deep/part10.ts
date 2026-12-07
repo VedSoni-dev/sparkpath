@@ -55,7 +55,7 @@ export const DEEP_10: Record<string, DeepCard[]> = {
         },
         {
           "label": "After",
-          "text": "{ \"name\": \"crm_search_contacts\", \"description\": \"Find contacts by name or email. Use for people, not companies (use crm_search_accounts). Returns up to 10 matches.\", \"parameters\": { \"query\": \"string, e.g. 'priya' or 'priya@acme.com'\", \"created_after\": \"string, ISO 8601 date, e.g. 2025-03-01\" } }"
+          "text": "{ \"name\": \"crm_search_contacts\", \"description\": \"Find contacts by name or email. Use for people, not companies (use crm_search_accounts). Returns up to 10 matches.\", \"parameters\": { \"query\": \"string, e.g. 'jordan' or 'jordan@example.com'\", \"created_after\": \"string, ISO 8601 date, e.g. 2025-03-01\" } }"
         }
       ]
     }
@@ -501,11 +501,11 @@ export const DEEP_10: Record<string, DeepCard[]> = {
       "example": [
         {
           "label": "Worth saving",
-          "text": "Maya prefers weekly summaries on Friday, in bullet form, no more than 150 words. (source: her message, 12 Mar)"
+          "text": "Sofia prefers weekly summaries on Friday, in bullet form, no more than 150 words. (source: her message, 12 Mar)"
         },
         {
           "label": "Not worth saving",
-          "text": "Maya asked what the weather was in Austin today."
+          "text": "Sofia asked what the weather was in Austin today."
         }
       ]
     }

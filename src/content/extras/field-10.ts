@@ -13,10 +13,10 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "Housing costs for a city report",
         "context": "At a city hall",
-        "setup": "Dana, an analyst, needs monthly rent data for a council briefing and asks an AI where to look.",
+        "setup": "Tessa, an analyst, needs monthly rent data for a council briefing and asks an AI where to look.",
         "steps": [
           "The AI lists a statistics office, a central bank portal and a regional housing agency as likely sources.",
-          "Dana opens each site herself. Two have a rent index; the third page does not exist.",
+          "Tessa opens each site herself. Two have a rent index; the third page does not exist.",
           "She notes the base year and seasonal adjustment from each source's methodology page.",
           "She picks the national index and writes down why, so a colleague can repeat her choice."
         ],
@@ -245,7 +245,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "Triage before reading",
         "context": "In a graduate seminar",
-        "setup": "Tomas has 12 papers for a literature review and a week.",
+        "setup": "Tariq has 12 papers for a literature review and a week.",
         "steps": [
           "He asks an AI for the question, method and main result of each abstract.",
           "He marks the 4 closest to his question and reads those fully.",
@@ -355,7 +355,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "From 20 pages to one",
         "context": "In a ministry",
-        "setup": "Aisha has a long report and a minister who has five minutes.",
+        "setup": "Ama has a long report and a minister who has five minutes.",
         "steps": [
           "She pastes the report text and asks for a one-page memo, recommendation first, using only facts in the text.",
           "The AI produces a draft with three options and page references.",
@@ -381,7 +381,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "Sensitive data in a prompt",
         "context": "When it goes wrong",
-        "setup": "Nora pastes a draft with unpublished confidential figures from a ministry into a public AI tool.",
+        "setup": "Keiko pastes a draft with unpublished confidential figures from a ministry into a public AI tool.",
         "steps": [
           "She realizes the figures are marked internal and the tool's data use is unclear.",
           "She stops, deletes the conversation if she can, and tells her supervisor.",
@@ -584,7 +584,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "Ten interviews",
         "context": "A solo founder",
-        "setup": "Priya wants to build a tool for dog walkers to schedule clients.",
+        "setup": "Zainab wants to build a tool for dog walkers to schedule clients.",
         "steps": [
           "She asks the AI for questions about the last time scheduling went wrong and current tools used.",
           "She interviews 10 dog walkers found through local groups.",
@@ -694,7 +694,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "A research agent",
         "context": "A solo founder",
-        "setup": "Maya needs a comparison of five competitors' pricing pages.",
+        "setup": "Ingrid needs a comparison of five competitors' pricing pages.",
         "steps": [
           "She gives the agent the five URLs and asks for a table of plans and prices with the page it came from.",
           "It returns a table with sources.",
@@ -943,7 +943,7 @@ export const EXTRAS_FIELD_10: Record<string, LessonExtra> = {
         "type": "example",
         "title": "Routing urgent tickets",
         "context": "A small online shop",
-        "setup": "Amara wants security and legal tickets flagged.",
+        "setup": "Nadia wants security and legal tickets flagged.",
         "steps": [
           "The assistant tags messages mentioning fraud, lawyers or data deletion.",
           "These go to her inbox immediately with a summary.",

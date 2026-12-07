@@ -46,6 +46,13 @@ Teach judgement, not trivia. Learners should leave knowing what good looks like,
 
 Wrong options must be tempting: the choice a smart person with weaker judgement would make, as specific and as long as the right one. The right option may be at most 20% longer than the longest wrong one. Answer positions are shuffled at render time, so write the right answer anywhere. `npx tsx scripts/check-quizzes.ts --files` enforces this.
 
+## Copy that doesn't read as model-written
+
+After the "copy tells" in [taste-skill](https://github.com/Leonxlnx/taste-skill). `npx tsx scripts/check-copy.ts` enforces the countable ones.
+- No em dashes. No hype words (delve, unlock, seamless, cutting-edge, revolutionary…) except when a lesson quotes them as a bad example.
+- No stock cast: never Priya, Maya, Dana, Marcus, Aisha, Lena, Tomas, Theo or the like. Pick names that fit the setting, vary them, and often use "you" instead. The Office Sim lab's people are Rosa Delgado, Imani Cole and Sam at Acme Co.
+- No invented statistics or neat unsourced figures. End paragraphs on information, not a moral or a quip. Let length follow the material instead of making every card the same size.
+
 ## Voice
 
 - Ages 5 to 7: very short words and sentences, read-aloud friendly, gentle; no typing-heavy chat goals (prefer sort, picture with chips, maze, quiz).
@@ -59,5 +66,6 @@ Wrong options must be tempting: the choice a smart person with weaker judgement 
 ```bash
 npx tsx scripts/validate-content.ts
 npx tsx scripts/check-quizzes.ts
+npx tsx scripts/check-copy.ts
 npx tsc --noEmit
 ```

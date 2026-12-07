@@ -432,7 +432,7 @@ export const DEEP_6: Record<string, DeepCard[]> = {
         "Share your own details carefully. A guest list with names and addresses does not need to be pasted into a chat to get a timeline. Use first names or labels, such as 'Guest A', if you want help with seating or invitations.",
       ],
       example: [
-        { label: "Delegate", text: "Draft the message: 'You're invited to Maya's 7th birthday, Saturday 2 to 4pm at our house. Please RSVP by the 10th and tell us about any food allergies.'" },
+        { label: "Delegate", text: "Draft the message: 'You're invited to Imani's 7th birthday, Saturday 2 to 4pm at our house. Please RSVP by the 10th and tell us about any food allergies.'" },
       ],
     },
   ],

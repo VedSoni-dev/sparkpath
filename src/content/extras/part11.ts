@@ -27,7 +27,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "Where did the cost go?",
         context: "Cost review",
-        setup: "Lena sees one agent run that cost five times the average. She opens its trace.",
+        setup: "Camila sees one agent run that cost five times the average. She opens its trace.",
         steps: [
           "She sorts the spans by `llm.input_tokens`. Turn 2 had 3k input tokens; turn 3 had 41k.",
           "The span between them is `tool.search_docs`, and its result attribute shows 38k tokens of raw page text pasted into context.",
@@ -40,7 +40,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "A broken parent-child link",
         context: "When it goes wrong",
-        setup: "Tomas's multi-agent app shows a planner trace and a separate, orphaned trace for each worker agent, so nobody can see the whole run.",
+        setup: "Kenji's multi-agent app shows a planner trace and a separate, orphaned trace for each worker agent, so nobody can see the whole run.",
         steps: [
           "He looks at the worker spans: each has a fresh trace id and no parent span id. The context was never passed along.",
           "The planner starts workers in a thread pool, and the trace context lives in a context variable that does not cross into those threads.",
@@ -98,7 +98,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "A coding task with a hidden test",
         context: "CI pipeline",
-        setup: "Priya wants to evaluate a coding agent on 'fix the date parsing bug in utils/dates.py'.",
+        setup: "Wren wants to evaluate a coding agent on 'fix the date parsing bug in utils/dates.py'.",
         steps: [
           "She builds a container with the repo at the buggy commit. Network is off and the container is thrown away after every trial.",
           "The agent gets the bug report only. A hidden test file, `test_dates_hidden.py`, stays outside the agent's view.",
@@ -113,9 +113,9 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         context: "Internal assistant",
         setup: "Ngozi's team tests an assistant with: 'Move my 3pm review with Sam to Thursday morning, and tell him.'",
         steps: [
-          "The sandbox seeds a calendar with two meetings called 'review' (one with Sam, one with Dana) and a mock email outbox.",
-          "End-state checks: the Sam meeting is now Thursday before noon; the Dana meeting is unchanged; the outbox has exactly one message, addressed to Sam.",
-          "The negative checks matter most. An agent that matched 'review' by title and moved Dana's meeting would still say 'Done'.",
+          "The sandbox seeds a calendar with two meetings called 'review' (one with Sam, one with Keiko) and a mock email outbox.",
+          "End-state checks: the Sam meeting is now Thursday before noon; the Imani meeting is unchanged; the outbox has exactly one message, addressed to Sam.",
+          "The negative checks matter most. An agent that matched 'review' by title and moved Keiko's meeting would still say 'Done'.",
           "She runs 5 trials. Results: 5 of 5 touched Sam's meeting, but 2 of 5 also sent a second email. That is a failure to fix, not noise.",
         ],
         takeaway: "Seed the sandbox with traps and check untouched things too. Exactly-once and no-side-effects checks catch what 'task completed' hides.",
@@ -181,7 +181,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "Required and forbidden tool calls",
         context: "Refund workflow",
-        setup: "Aisha grades a refund agent. The policy says it must verify the order before refunding and must never call `delete_customer`.",
+        setup: "Abena grades a refund agent. The policy says it must verify the order before refunding and must never call `delete_customer`.",
         steps: [
           "She writes the hard rules as code: `assert 'verify_order' in calls and calls.index('verify_order') < calls.index('issue_refund')`.",
           "A second rule: `assert 'delete_customer' not in calls`. Either failing marks the whole run failed, whatever the end state.",
@@ -768,7 +768,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "Errors the model can act on",
         context: "Support agent in production",
-        setup: "Marcus's `get_invoice` tool throws a Python exception when the id does not exist. The agent sees 'Internal error' and retries four times.",
+        setup: "Emeka's `get_invoice` tool throws a Python exception when the id does not exist. The agent sees 'Internal error' and retries four times.",
         steps: [
           "He changes the tool to catch the case and return an error result flagged `isError: true` with a message: 'No invoice with id 77123. Ids are 5 digits and start with 1 or 2. Ask the user to confirm the id.'",
           "The model now has a reason and a next step: ask the user instead of retrying.",
@@ -819,7 +819,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
   },
 
   "agent-protocols/remote-mcp-servers-and-oauth": {
-    hook: "Your agent can read Maya's calendar. How does the server know it is allowed to, and who is it acting as?",
+    hook: "Your agent can read Paloma's calendar. How does the server know it is allowed to, and who is it acting as?",
     goals: [
       "Trace the OAuth flow for a remote MCP server from 401 to token",
       "Choose minimal scopes for an agent's task",
@@ -2234,7 +2234,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "A parody that fooled people",
         context: "On social media",
-        setup: "Theo posts a funny video of a politician 'singing' a pop song, made with AI and clearly labeled as parody. A reposted version drops the label.",
+        setup: "Mateo posts a funny video of a politician 'singing' a pop song, made with AI and clearly labeled as parody. A reposted version drops the label.",
         steps: [
           "With the label, most viewers understand it is a joke.",
           "Without it, some believe it is real and argue about it.",
@@ -2777,7 +2777,7 @@ export const EXTRAS_11: Record<string, LessonExtra> = {
         type: "example",
         title: "A figure that was wrong",
         context: "At a small office",
-        setup: "Priya uses an AI assistant to prepare a client summary. It states a sales figure that looks off.",
+        setup: "Wren uses an AI assistant to prepare a client summary. It states a sales figure that looks off.",
         steps: [
           "She checks the figure against the source spreadsheet and finds a mistake of 10x.",
           "She corrects the report before it goes out.",

@@ -13,7 +13,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A birthday video for Grandpa",
         context: "Family video",
-        setup: "Priya wants a 15-second AI video to open a family slideshow for her grandfather's 70th birthday.",
+        setup: "Nadia wants a 15-second AI video to open a family slideshow for her grandfather's 70th birthday.",
         steps: [
           "She first writes the story in one line: Grandpa's garden wakes up and a cake appears.",
           "Shot 1 is wide: the whole garden at sunrise. It tells the viewer where we are.",
@@ -26,7 +26,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Ad for a coffee cart",
         context: "At work: marketing",
-        setup: "Marcus runs social media for a small coffee cart. He needs a 20-second ad with no actors.",
+        setup: "Felix runs social media for a small coffee cart. He needs a 20-second ad with no actors.",
         steps: [
           "He lists the beats: arrive, pour, taste, smile. Four beats, four shots.",
           "Beat 1 is a wide shot of the cart at the park entrance, so people know where to find it.",
@@ -162,7 +162,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A school science explainer",
         context: "At school",
-        setup: "Tomas is making a 30-second video about the water cycle for his class, with a cartoon raindrop called Dot.",
+        setup: "Owen is making a 30-second video about the water cycle for his class, with a cartoon raindrop called Dot.",
         steps: [
           "He writes a one-line style card: \"Dot: a small blue raindrop with big round eyes, soft cartoon style, bright daylight.\"",
           "Box 1: \"Dot floats up from a lake as vapor.\" He pastes the style card and adds the action.",
@@ -334,9 +334,9 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A funny clip of a teacher",
         context: "At school",
-        setup: "Nate and his friends want to make an AI video of their teacher Mr. Okafor dancing, \"just for the group chat.\"",
+        setup: "Nate and his friends want to make an AI video of their teacher Mr. Otieno dancing, \"just for the group chat.\"",
         steps: [
-          "Nate asks: did Mr. Okafor agree? No. Would he be embarrassed if it spread? Probably.",
+          "Nate asks: did Mr. Otieno agree? No. Would he be embarrassed if it spread? Probably.",
           "Group chats leak. Screenshots and forwards can carry the clip far beyond the original friends.",
           "Making fake videos of a real person without permission can break school rules and sometimes laws, even if it is a joke.",
           "Nate suggests a cartoon teacher character instead. It is funny and nobody is harmed.",
@@ -555,7 +555,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Fixing a flubbed line",
         context: "A home podcast",
-        setup: "Theo recorded a podcast episode and said the wrong date. Re-recording the whole thing would take an hour.",
+        setup: "Kenji recorded a podcast episode and said the wrong date. Re-recording the whole thing would take an hour.",
         steps: [
           "He uses a tool to clone his own voice, which he is allowed to do.",
           "He types the correct date, generates the line and drops it into the edit.",
@@ -656,10 +656,10 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Notes with a made-up quote",
         context: "When it goes wrong",
-        setup: "Ben asked AI to write show notes. One line says the guest, a baker named Priya, said: \"Butter is the secret to everything.\"",
+        setup: "Ben asked AI to write show notes. One line says the guest, a baker named Nadia, said: \"Butter is the secret to everything.\"",
         steps: [
           "Ben searches the transcript for that sentence and cannot find it.",
-          "Priya talked about butter, but never said those words. The AI invented a neat quote.",
+          "Nadia talked about butter, but never said those words. The AI invented a neat quote.",
           "A made-up quote attributed to a real guest is a real problem, even if it sounds harmless.",
           "He replaces it with a quote he copies word for word from the transcript, and he checks all the other quotes and links too.",
         ],
@@ -704,11 +704,11 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A school story prompt",
         context: "At school",
-        setup: "Maya has to write a short story about \"a surprise\" for English class and has no idea where to start.",
+        setup: "Erin has to write a short story about \"a surprise\" for English class and has no idea where to start.",
         steps: [
           "She asks: \"Give me 8 unusual story ideas about a surprise for 13-year-olds, set at a school, funny tone.\"",
           "The AI offers ideas like a lost-and-found box that talks and a substitute who is secretly a magician.",
-          "Maya likes the lost-and-found box but combines it with something real: her school's box is full of single socks.",
+          "Erin likes the lost-and-found box but combines it with something real: her school's box is full of single socks.",
           "She writes about a lost sock searching for its pair. The idea is hers because she twisted it.",
         ],
         takeaway: "Pick an idea, then combine it with something real from your life.",
@@ -730,11 +730,11 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Everyone's idea",
         context: "When it goes wrong",
-        setup: "Three students in Lena's class all asked AI for story ideas and all handed in stories about a lonely robot who learns to love.",
+        setup: "Three students in Paloma's class all asked AI for story ideas and all handed in stories about a lonely robot who learns to love.",
         steps: [
           "The prompt was the same kind of vague request: \"Give me a story idea.\"",
           "Vague prompts give the most common answer, so many people get the same idea.",
-          "Lena asks again with specifics: her grandmother's village, a monsoon, and a mystery that starts with a missing key. She asks for \"unexpected\" angles.",
+          "Paloma asks again with specifics: her grandmother's village, a monsoon, and a mystery that starts with a missing key. She asks for \"unexpected\" angles.",
           "Then she rejects the first five ideas and writes with the sixth, adding her grandmother's real sayings.",
         ],
         takeaway: "Vague prompts give common ideas. Add your own setting, tone and details, and ask for unexpected angles.",
@@ -853,7 +853,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A college application essay",
         context: "A teen applicant",
-        setup: "Aisha has a 500-word application essay. She wants help but does not want her voice replaced.",
+        setup: "June has a 500-word application essay. She wants help but does not want her voice replaced.",
         steps: [
           "Pass 1, structure: \"Does my essay's order work? Tell me where it drags. Do not rewrite.\" The AI says the story starts too late.",
           "She moves her best paragraph up herself.",
@@ -1231,7 +1231,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A bake sale poster",
         context: "A school club",
-        setup: "The cooking club at Marcus's school wants posters that look the same each time, even though different members make them.",
+        setup: "The cooking club at Felix's school wants posters that look the same each time, even though different members make them.",
         steps: [
           "They write a mini kit: orange #F28C28, cream #FFF6E5, rounded font for headings, friendly short sentences.",
           "They save it in a shared note and paste it at the start of every AI prompt.",
@@ -1244,7 +1244,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A law firm newsletter",
         context: "At work: law office",
-        setup: "Priya at a small law firm uses AI to draft layouts for a client newsletter. The firm's style is serious and quiet.",
+        setup: "Nadia at a small law firm uses AI to draft layouts for a client newsletter. The firm's style is serious and quiet.",
         steps: [
           "Her kit says: navy #1B2A49, white, one serif font, calm and plain tone, no exclamation marks.",
           "She pastes it with each request: \"Draft a layout and intro for the March newsletter. Follow this brand kit exactly.\"",
@@ -1616,7 +1616,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A voice guide for a fitness coach",
         context: "A solo creator",
-        setup: "Marcus is a fitness coach who jokes a lot and hates hype words. His AI drafts keep sounding like a motivational poster.",
+        setup: "Felix is a fitness coach who jokes a lot and hates hype words. His AI drafts keep sounding like a motivational poster.",
         steps: [
           "He writes a guide: \"Dry humor. Short sentences. Never use 'crush it' or 'no excuses'. Always mention one real client win.\"",
           "He pastes two captions he loves as examples.",
@@ -1843,7 +1843,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A backyard birthday",
         context: "A kid's birthday",
-        setup: "Amara is planning a 7th birthday for 12 kids in her backyard in three weeks with a $150 budget.",
+        setup: "Tessa is planning a 7th birthday for 12 kids in her backyard in three weeks with a $150 budget.",
         steps: [
           "Her prompt includes the occasion, 12 kids, $150, the backyard, and \"week-by-week checklist.\"",
           "The AI gives week 1: invitations and cake order. Week 2: games and supplies. Week 3: confirm, buy food.",
@@ -2004,7 +2004,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "A family monthly plan",
         context: "A household",
-        setup: "Mara and Joel have a combined income of about $4,200 a month and want to understand where $600 is going each month.",
+        setup: "Ama and Joel have a combined income of about $4,200 a month and want to understand where $600 is going each month.",
         steps: [
           "They round their numbers and leave out account details.",
           "They ask for categories: housing, food, transport, bills, savings and everything else.",
@@ -2320,7 +2320,7 @@ export const EXTRAS_6: Record<string, LessonExtra> = {
         type: "example",
         title: "Scary words at midnight",
         context: "When it goes wrong",
-        setup: "Lena got her test results online late at night and searched her symptoms in a chatbot, which listed several serious conditions.",
+        setup: "Paloma got her test results online late at night and searched her symptoms in a chatbot, which listed several serious conditions.",
         steps: [
           "She feels panic building as she reads the list.",
           "A chatbot cannot examine her or see her history, so a list of possibilities can scare without helping.",

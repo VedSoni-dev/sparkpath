@@ -283,7 +283,7 @@ export const EXTRAS_FIELD_7: Record<string, LessonExtra> = {
         type: "example",
         title: "A failure-mode warm-up",
         context: "Robotics club",
-        setup: "Amara's team is reviewing a gripper design for a competition robot.",
+        setup: "Camila's team is reviewing a gripper design for a competition robot.",
         steps: [
           "She writes a short description: servo-driven two-finger gripper, 3D-printed fingers, 2 kg object, 10 mm per second closing speed.",
           "She asks the AI for failure modes in a table: mode, cause, effect, how to detect it, mitigation.",

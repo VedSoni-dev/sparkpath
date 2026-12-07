@@ -12,7 +12,7 @@ export const DEEP_4: Record<string, DeepCard[]> = {
       ],
       example: [
         { label: "Prompt", text: "Give me three peer-reviewed studies on sleep and exam scores, with DOIs." },
-        { label: "What can come back", text: "Okafor and Lindqvist (2019), 'Sleep Duration and Academic Performance', Journal of Student Learning, 14(2), 55-71. It looks perfect. Searching the exact title finds nothing. The format was learned; the paper never existed." },
+        { label: "What can come back", text: "Alvarez and Lindqvist (2019), 'Sleep Duration and Academic Performance', Journal of Student Learning, 14(2), 55-71. It looks perfect. Searching the exact title finds nothing. The format was learned; the paper never existed." },
       ],
     },
     {
@@ -627,7 +627,7 @@ export const DEEP_4: Record<string, DeepCard[]> = {
       ],
       example: [
         { label: "Weak", text: "write a message about the meeting" },
-        { label: "Strong", text: "Write a short, friendly email to my manager, Priya. Facts: Thursday's 2pm meeting needs to move to Friday 10am because of a client call. Ask her to confirm by end of today. Under 80 words, no jargon." },
+        { label: "Strong", text: "Write a short, friendly email to my manager, Rosa. Facts: Thursday's 2pm meeting needs to move to Friday 10am because of a client call. Ask her to confirm by end of today. Under 80 words, no jargon." },
       ],
     },
     {

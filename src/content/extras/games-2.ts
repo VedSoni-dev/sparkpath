@@ -16,7 +16,7 @@ export const EXTRAS_GAMES_2: Record<string, LessonExtra> = {
       ex(
         "From moon walk to snappy",
         "In the studio",
-        "Priya plays her platformer and says the jump feels like walking on the moon. She wants it to feel quick and firm, but the full jump should still clear her tallest wall.",
+        "Ama plays her platformer and says the jump feels like walking on the moon. She wants it to feel quick and firm, but the full jump should still clear her tallest wall.",
         [
           "She drags the gravity slider up one notch and plays for ten seconds. The player comes down faster, but now the jump no longer clears the wall.",
           "She nudges the jump strength slider up a notch to buy the height back. She plays again and the wall is clearable.",
@@ -116,7 +116,7 @@ export const EXTRAS_GAMES_2: Record<string, LessonExtra> = {
       ex(
         "A coin that tells the player what to do",
         "In the studio",
-        "Lena watches her brother play her level without any hints. He keeps standing at the edge of the first gap and not jumping.",
+        "Keiko watches her brother play her level without any hints. He keeps standing at the edge of the first gap and not jumping.",
         [
           "She writes down what she saw: he stopped at the gap, looked around, and walked away from it. He did not know the gap was jumpable.",
           "She asks the agent for one change: put a coin floating above the middle of the first gap, so the coin shows where to jump.",

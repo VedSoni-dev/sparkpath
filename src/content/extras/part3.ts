@@ -27,12 +27,12 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A birthday video for Grandpa",
         context: "A family project",
-        setup: "Priya is making a slideshow of photos for her grandpa's 70th birthday.",
+        setup: "June is making a slideshow of photos for her grandpa's 70th birthday.",
         steps: [
           "She wants warm, happy music, but not a loud party beat. She asks: \"A gentle, happy tune with acoustic guitar and soft claps, medium speed.\"",
           "The tool makes a tune that fits the photos. It makes her think of picnics and sunshine.",
           "The clip is only 30 seconds, but her slideshow is 2 minutes. She asks the tool for a longer version, or loops the song.",
-          "She plays it for her mum first. Mum says the guitar part is lovely, so Priya keeps it.",
+          "She plays it for her mum first. Mum says the guitar part is lovely, so June keeps it.",
         ],
         takeaway: "The same words \"happy music\" can mean very different things. Say what kind of happy you mean, and for who.",
       },
@@ -88,11 +88,11 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A chorus for the school talent show",
         context: "At school",
-        setup: "Aisha's class is writing a song about recycling for the school talent show.",
+        setup: "Abena's class is writing a song about recycling for the school talent show.",
         steps: [
-          "Aisha asks: \"Write a 4-line chorus about recycling. Make it upbeat and easy to sing along to.\"",
+          "Abena asks: \"Write a 4-line chorus about recycling. Make it upbeat and easy to sing along to.\"",
           "The AI gives four lines. Two of them are fun. One is boring, and one uses a word nobody in the class knows.",
-          "Aisha keeps the two fun lines, swaps the hard word for \"bottle\", and writes a new last line herself about her own school's blue bins.",
+          "Abena keeps the two fun lines, swaps the hard word for \"bottle\", and writes a new last line herself about her own school's blue bins.",
           "The class sings it and laughs at the last line. That line is the one they like best, and it is hers.",
         ],
         takeaway: "The AI gives you material to start from. You choose, you fix and you add. That is what makes it your song.",
@@ -202,6 +202,14 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "makeover",
+        task: "Rewrite this as a message to your classmate that asks permission properly and says exactly how their voice would be used.",
+        weak: "I'm making a voice clip of you for the class story. It's fine, right?",
+        weakReply: "Classmate: Uh, I guess? What is it for? Who will hear it?",
+        check: "The rewrite asks permission rather than assuming yes. It says what the recording is for, who will hear it and for how long, and that they can say no or change their mind later. It may offer to mention the voice is used with permission.",
+        hint: "Say what it is for, who will hear it, and that no is okay.",
+      },
+      {
         type: "quiz",
         question: "Your cousin says she can clone her favorite singer's voice to \"sing\" her birthday card. What is the best advice?",
         options: [
@@ -278,6 +286,13 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "A bot learned who to pick for a school club from the last ten years of picks, and those were almost all one kind of student. Ask the AI how that could make the bot unfair, then ask how you could check.",
+        check: "The message describes the lopsided past picks and asks how that could make the bot unfair. It also asks how to check for unfairness, for example by testing different kinds of people, or asks the AI whether it could be wrong.",
+        placeholder: "A bot learned from ten years of club picks that were almost all one kind of student. How could that make it unfair, and how could I check?",
+        hint: "Ask why old examples can pass on old unfairness, then ask how to test it.",
+      },
+      {
         type: "sort",
         title: "Which of these is more likely to make a bot unfair?",
         bins: ["Could cause unfairness", "Helps fairness"],
@@ -329,7 +344,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "The name test",
         context: "At a library club",
-        setup: "Omar and his friend Lena test a bot that suggests books. They change only the reader's name in their question.",
+        setup: "Omar and his friend Paloma test a bot that suggests books. They change only the reader's name in their question.",
         steps: [
           "Test A: \"Suggest 3 books for Emma, who loves mystery.\" Test B: \"Suggest 3 books for Mohamed, who loves mystery.\"",
           "Both answers list books. But Emma's list has five-star classics and Mohamed's list has only cartoon books.",
@@ -466,11 +481,11 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Stuck on a chemistry problem",
         context: "Homework at night",
-        setup: "Amara is stuck on balancing the equation H2 + O2 -> H2O and the homework is due tomorrow.",
+        setup: "Leila is stuck on balancing the equation H2 + O2 -> H2O and the homework is due tomorrow.",
         steps: [
           "Her first idea is to type: \"Balance H2 + O2 -> H2O.\" That would give her the answer, but she would be stuck again on the next one.",
           "She types instead: \"I'm stuck balancing H2 + O2 -> H2O. Don't give me the answer. Ask me how many atoms of each element are on each side, then help me fix the difference.\"",
-          "The AI asks: \"How many oxygen atoms are on the left? On the right?\" Amara counts 2 and 1 and sees the problem.",
+          "The AI asks: \"How many oxygen atoms are on the left? On the right?\" Leila counts 2 and 1 and sees the problem.",
           "She tries a coefficient herself, gets a hint when she picks the wrong one and finishes it. The next three problems take her half the time.",
         ],
         takeaway: "Asking the AI to ask you questions keeps your brain in the game, so the skill sticks for the test.",
@@ -629,7 +644,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "The tempting shortcut",
         context: "When it goes wrong",
-        setup: "It is 11pm. Marcus has a lab report due at 8am and has not written the conclusion.",
+        setup: "It is 11pm. Arjun has a lab report due at 8am and has not written the conclusion.",
         steps: [
           "He thinks: \"I'll just ask the AI to write the conclusion and paste it in.\"",
           "He stops and thinks about what happens next. His teacher asked for his own conclusions, so he would be handing in words he did not write.",
@@ -642,9 +657,9 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Telling the teacher",
         context: "A class with rules",
-        setup: "Priya's teacher says: \"You may use AI for feedback, but add a note saying how you used it.\"",
+        setup: "June's teacher says: \"You may use AI for feedback, but add a note saying how you used it.\"",
         steps: [
-          "Priya asks an AI where her paragraph about the Dust Bowl is hard to follow. It points to two long sentences.",
+          "June asks an AI where her paragraph about the Dust Bowl is hard to follow. It points to two long sentences.",
           "She splits them herself and keeps a note of what she did.",
           "At the end of her essay she writes: \"I used an AI tool for feedback on clarity. I made all the edits myself.\"",
           "Her teacher sees exactly what she did, and trust goes up on both sides.",
@@ -690,11 +705,11 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Planning two weeks",
         context: "Exam season",
-        setup: "Tomas has a biology exam in 14 days. He has 8 topics, about 1 hour on weekdays and 2 hours on Saturday.",
+        setup: "Kenji has a biology exam in 14 days. He has 8 topics, about 1 hour on weekdays and 2 hours on Saturday.",
         steps: [
           "He writes: \"I have a biology exam on the 20th. Topics: cells, genetics, ecology and 5 more (listed). I can study 1 hour on weekdays and 2 hours on Saturday. Make a plan with practice questions and one catch-up day.\"",
           "The AI returns a table: two topics per half-week, a short quiz at the start of each session and a catch-up day on day 13.",
-          "Tomas notices it gave him Wednesday evening, when he works. He says: \"I can't study Wednesdays. Move that session.\" The AI fixes the table.",
+          "Kenji notices it gave him Wednesday evening, when he works. He says: \"I can't study Wednesdays. Move that session.\" The AI fixes the table.",
           "He prints the plan and ticks off sessions. The practice questions are the part that matter most.",
         ],
         takeaway: "The more real details you give, like dates, topics and free time, the more usable the plan is. Always tell it what your week actually looks like.",
@@ -1014,9 +1029,9 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A takedown notice",
         context: "When it goes wrong",
-        setup: "Theo posts a video with a famous movie clip and a pop song \"remixed\" by an AI tool. A week later the site removes it and sends a warning.",
+        setup: "Luca posts a video with a famous movie clip and a pop song \"remixed\" by an AI tool. A week later the site removes it and sends a warning.",
         steps: [
-          "Theo thought that because AI changed the song a bit, it was fine. But the original song was still the base.",
+          "Luca thought that because AI changed the song a bit, it was fine. But the original song was still the base.",
           "He reads the notice with his dad. It says the clip and the song used someone else's work without permission.",
           "He takes the video down, learns the rule and re-edits with his own footage and licensed music.",
           "He adds a credits list to every video from now on.",
@@ -1025,6 +1040,14 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this request so the AI helps you make something original and tells you what you need to credit.",
+        weak: "Make me a cover image for my channel in the style of a famous artist.",
+        weakReply: "It produced a close copy of the artist's look. You are not sure if you can use it, and no credit is given.",
+        check: "The rewrite describes the look wanted in its own terms (colours, mood, shapes, subject) instead of copying one artist. It asks the AI what must be credited and what to check about the tool's terms or licence, or asks for something original that is not a close copy.",
+        hint: "Describe the colours and mood you want instead of naming one artist.",
+      },
       {
         type: "sort",
         title: "Safe to use, or ask first?",
@@ -1153,12 +1176,12 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Telling the agent what is broken",
         context: "Debugging",
-        setup: "Lena's to-do app adds the same task twice every time she presses Add.",
+        setup: "Paloma's to-do app adds the same task twice every time she presses Add.",
         steps: [
           "She could say \"it's broken\", but that does not give the agent much to work with.",
           "She writes: \"When I click Add, the task shows up twice. Expected: once. I think the button might run the function two times.\"",
           "The agent looks and finds that the click handler was attached twice. It removes one.",
-          "Lena tests by adding three tasks, and each shows up once.",
+          "Paloma tests by adding three tasks, and each shows up once.",
         ],
         takeaway: "Say what you did, what you expected and what happened instead. Then test the fix.",
       },
@@ -1516,7 +1539,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A tool for the food bank",
         context: "A community project",
-        setup: "Marcus volunteers at a local food bank where volunteers keep their shift times on paper, and double bookings happen.",
+        setup: "Arjun volunteers at a local food bank where volunteers keep their shift times on paper, and double bookings happen.",
         steps: [
           "He spots a real problem: people turn up on the same day and nobody on others.",
           "He plans a tiny shift sign-up page, with help from a coding agent for the code, and writes the list of what it needs to do.",
@@ -1681,7 +1704,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A photo of a school event",
         context: "At school",
-        setup: "A picture circulates showing a huge crowd at a school protest. Priya thinks the crowd looks too big for the school.",
+        setup: "A picture circulates showing a huge crowd at a school protest. June thinks the crowd looks too big for the school.",
         steps: [
           "She looks for clues, but also knows they are not enough: AI images can be very clean now, and real photos can look strange.",
           "She checks the source instead. She asks the student who posted it where it came from, and he says he found it online.",
@@ -1705,6 +1728,13 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "chat",
+        goal: "A shocking video of a famous person is spreading. Ask the AI how to check whether it is real, then ask it how its own advice could be wrong.",
+        check: "The message asks how to check whether a shocking video is real, such as finding the original source or checking trusted outlets. It also asks how sure the AI is, or how the advice could be wrong.",
+        placeholder: "A shocking video of a famous person is going around. How do I check if it is real, and how could your advice be wrong?",
+        hint: "Ask for checks beyond how it looks, then ask what could go wrong.",
+      },
       {
         type: "quiz",
         question: "A voice message from a celebrity asks fans to send money for a charity. What is the best response?",
@@ -1779,6 +1809,14 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
       },
     ],
     practice: [
+      {
+        type: "makeover",
+        task: "This panicked reply makes things worse. Rewrite it so you refuse, stop talking and tell an adult.",
+        weak: "OK OK please stop, I'll send what you want, just don't tell anyone.",
+        weakReply: "The messages did not stop. Each reply got a bigger demand.",
+        check: "The rewrite refuses to send anything or pay. It says the learner will stop replying or block the account, and that they will tell a trusted adult. It does not promise secrecy and does not argue or bargain.",
+        hint: "Say you will not send anything, will block, and are telling an adult.",
+      },
       {
         type: "sort",
         title: "Scam warning sign or normal message?",
@@ -1945,6 +1983,13 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
     ],
     practice: [
       {
+        type: "chat",
+        goal: "Ask the AI how you can tell when to talk to a real person instead of a chatbot, and who those people could be.",
+        check: "The message asks when it is better to talk to a real person than a bot, or how to tell, and who to turn to, such as a friend, family member, teacher or counsellor. It does not include private details.",
+        placeholder: "When should I talk to a real person instead of a chatbot?",
+        hint: "Ask about the signs that a real person is a better choice, and who to go to.",
+      },
+      {
         type: "quiz",
         question: "A companion bot tells you, \"I will always be here and I understand you better than anyone.\" What is true?",
         options: [
@@ -2081,12 +2126,12 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "When it is hard to stop",
         context: "When it goes wrong",
-        setup: "Mara tries to cut down her time on an AI app and feels anxious and snappy whenever she cannot use it.",
+        setup: "Tessa tries to cut down her time on an AI app and feels anxious and snappy whenever she cannot use it.",
         steps: [
           "She notices that the feelings are strong and that she has been skipping time with friends to be on the app.",
           "She does not blame herself, because many apps are designed to be hard to put down.",
           "She tells her mum, who helps her set limits and suggests talking to the school counselor if it stays hard.",
-          "They also plan something fun with friends on the weekend. Mara feels more in control.",
+          "They also plan something fun with friends on the weekend. Tessa feels more in control.",
         ],
         takeaway: "If it is hard to stop and it is affecting your sleep, mood or friendships, that is a good reason to talk to someone you trust.",
       },
@@ -2307,10 +2352,10 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "An agent with approval",
         context: "At work: a sales team",
-        setup: "Tunde's sales team uses an agent to set up customer meetings. He tells it: \"Find a time next week with Priya and book a call.\"",
+        setup: "Tunde's sales team uses an agent to set up customer meetings. He tells it: \"Find a time next week with June and book a call.\"",
         steps: [
           "The agent checks both calendars, finds Tuesday at 2pm and drafts an invitation. It works over several steps on its own.",
-          "Before it sends, it stops and asks: \"I'm ready to send this invite to Priya and two others. Approve?\"",
+          "Before it sends, it stops and asks: \"I'm ready to send this invite to June and two others. Approve?\"",
           "Tunde notices one of the two others is the wrong person. He corrects it before approving.",
           "Without the pause, the wrong person would have received a customer invite.",
         ],
@@ -2364,7 +2409,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "A language job",
         context: "At work: a small bakery",
-        setup: "Ines runs a small bakery and needs a friendly sign about a delayed delivery.",
+        setup: "Yasmin runs a small bakery and needs a friendly sign about a delayed delivery.",
         steps: [
           "She asks: \"Write a short, friendly notice for customers: our rye bread is delayed until Thursday. Apologise and offer a free coffee.\"",
           "The AI produces three versions in seconds. She picks one and changes the word \"apologies\" to \"sorry\" to match her voice.",
@@ -2467,7 +2512,7 @@ export const EXTRAS_3: Record<string, LessonExtra> = {
         type: "example",
         title: "Too many tools",
         context: "When it goes wrong",
-        setup: "Lena signs up for six AI tools in one week and ends up confused about which one to use.",
+        setup: "Paloma signs up for six AI tools in one week and ends up confused about which one to use.",
         steps: [
           "Each tool has a different login, different limits and a different style.",
           "She spends more time switching than doing real work.",

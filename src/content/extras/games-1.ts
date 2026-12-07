@@ -15,7 +15,7 @@ export const EXTRAS_GAMES_1: Record<string, LessonExtra> = {
       ex(
         "The square that will not move",
         "In the studio",
-        "Priya opens the blank template and asks the agent to change how the square moves. Afterwards, pressing the arrow keys does nothing.",
+        "June opens the blank template and asks the agent to change how the square moves. Afterwards, pressing the arrow keys does nothing.",
         [
           "She asks herself: did the game fail to notice me, decide wrongly, or show wrongly? The square is still on screen, so showing works.",
           "She tells the agent: \"I press the right arrow and nothing happens, but the square is drawn fine. It feels like the game is not noticing my keys.\"",
@@ -27,10 +27,10 @@ export const EXTRAS_GAMES_1: Record<string, LessonExtra> = {
       ex(
         "Two monitors, two speeds",
         "At a friend's house",
-        "Tomas shows his dodge game on his cousin's gaming monitor. His own laptop screen is slower.",
+        "Kenji shows his dodge game on his cousin's gaming monitor. His own laptop screen is slower.",
         [
           "On the fast monitor the game feels more than twice as fast, and the blocks rain down in a panic.",
-          "Tomas realises the game takes one step per screen refresh, so a faster screen means more steps every second.",
+          "Kenji realises the game takes one step per screen refresh, so a faster screen means more steps every second.",
           "He asks the agent: \"Make movement follow real time so the game feels the same on any screen. Explain in plain words what you changed.\"",
           "He tests on both screens and his cousin says it feels the same as the laptop.",
         ],
@@ -39,10 +39,10 @@ export const EXTRAS_GAMES_1: Record<string, LessonExtra> = {
       ex(
         "The timer that said undefined",
         "When it goes wrong",
-        "Aisha asks the agent for a timer in the corner. The first run shows a word instead of a number.",
+        "Abena asks the agent for a timer in the corner. The first run shows a word instead of a number.",
         [
           "The corner says \"Time: undefined\". The game itself still plays.",
-          "Aisha tells the agent exactly that, copying the words from the screen.",
+          "Abena tells the agent exactly that, copying the words from the screen.",
           "The agent explains that it had drawn the timer but never started it at zero, fixes that, and shows a short list of what changed.",
           "She plays for ten seconds and watches it count up. Nothing else about the game changed.",
         ],
@@ -209,7 +209,7 @@ export const EXTRAS_GAMES_1: Record<string, LessonExtra> = {
       ex(
         "Controls that stop working",
         "When it goes wrong",
-        "Lena's game works, then suddenly the A key stops moving the player. She had pressed Caps Lock by accident.",
+        "Nadia's game works, then suddenly the A key stops moving the player. She had pressed Caps Lock by accident.",
         [
           "No error message appears. The game just seems to ignore the key.",
           "She tests: with Caps Lock on, A does nothing. With it off, A works.",
@@ -377,7 +377,7 @@ export const EXTRAS_GAMES_1: Record<string, LessonExtra> = {
       ex(
         "Sound that did not play",
         "When it goes wrong",
-        "Ines adds a beep, but she hears nothing when the game first starts.",
+        "Lucia adds a beep, but she hears nothing when the game first starts.",
         [
           "The first sounds only play after she presses a key.",
           "She asks the agent why. It explains in plain words that browsers block sound until the player has pressed a key or clicked.",

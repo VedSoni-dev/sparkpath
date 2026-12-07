@@ -521,7 +521,7 @@ export const GAMES_1: Record<string, Lesson[]> = {
         "happy",
         [
           { label: "Best score request", text: "\"Remember my best score so it is still there after I reload. If saving is not possible, the game must still work normally, just without remembering.\"" },
-          { label: "A playtest note", text: "\"Maya died at 6 seconds three times. The first block appeared right above her. Fix: nothing falls near the player for the first two seconds.\"" },
+          { label: "A playtest note", text: "\"June died at 6 seconds three times. The first block appeared right above her. Fix: nothing falls near the player for the first two seconds.\"" },
           { label: "Feel of the fix", text: "Before: players lose in six seconds and say it is unfair. After: a calm first two seconds, then a ramp, and players say \"okay, one more\"." },
         ],
       ),
