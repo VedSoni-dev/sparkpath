@@ -1,4 +1,5 @@
 import type { Band, Course, Subject } from "@/lib/types";
+import { CAPSTONE_NAMES, capstoneTitle } from "./capstones/names";
 
 export const SUBJECTS: Subject[] = [
   { id: "kids", name: "Kids", color: "#f2553a", who: "Ages 5–17, in four age bands" },
@@ -30,7 +31,8 @@ const c = (title: string, subject: string, level: string, units: string, widget:
   title,
   subject,
   level,
-  units: units.split("|"),
+  // Every course ends with a capstone: one finished thing the learner made.
+  units: [...units.split("|"), ...(CAPSTONE_NAMES[slugify(title)] ? [capstoneTitle(CAPSTONE_NAMES[slugify(title)])] : [])],
   widget,
   band,
 });
@@ -101,7 +103,7 @@ export const COURSES: Course[] = [
   c("Running Sparkpath in Class", "edu", "Beginner", "Classes and join codes|Assigning paths|Reading the dashboard|Tutor and safety settings", "Teacher Dashboard"),
   c("Parents' Guide to AI", "edu", "Beginner", "Talking to kids about AI|Family controls|Homework rules at home|Companion bots and wellbeing", "Safe or Not?"),
   // Builders
-  c("Vibe Coding 101", "build", "Beginner", "Describe an app, watch it build|Change one thing at a time|Fix bugs by describing them|Make it look good|Deploy to a real link", "Code Lab"),
+  c("Vibe Coding 101", "build", "Beginner", "Describe an app, watch it build|One change per ask|Fix bugs by describing them|Make it look good|Deploy to a real link", "Code Lab"),
   c("AI Coding IDEs", "build", "Beginner", "Editor, files and terminal tour|Autocomplete vs chat vs agent|Git in 15 minutes|How Cursor, Copilot and Claude Code work|Picking your tool", "Code Lab"),
   c("Working with Coding Agents", "build", "Intermediate", "Plan before code|Small tasks win|Reading diffs|Tests as guardrails|Steering when it's stuck|Context files: CLAUDE.md, AGENTS.md|Subagents and parallel agents|Reviewing agent pull requests", "Code Lab + Agent Trace"),
   c("MCP Deep Dive", "build", "Intermediate", "Tools, resources and prompts|Connecting servers|Permissions and trust|Build your own MCP server|Test it in the inspector|Publish and share", "MCP Lab"),
@@ -118,7 +120,7 @@ export const COURSES: Course[] = [
   // How AI works
   c("How Chatbots Think", "how", "Beginner", "Tokens|Predicting the next word|Training vs using|Why it sounds so sure|Context windows", "Token Slicer"),
   c("Models and Modes", "how", "Beginner", "Big vs small models|Reasoning models|Images, audio and video|Open vs closed models|AI on your own device", "Model Compare"),
-  c("How Machines Learn", "how", "Intermediate", "Learning from examples|Fine-tuning|Feedback from people|Where bias sneaks in", "Teach-a-Sorter"),
+  c("How Machines Learn", "how", "Intermediate", "Examples in, patterns out|Fine-tuning|Feedback from people|Where bias sneaks in", "Teach-a-Sorter"),
   c("What's New in AI", "how", "All levels", "This month's releases|What changed for you|Try it now|Hype vs real", "Chat Buddy"),
   // Agent Engineering
   c("Context Engineering", "eng", "Intermediate", "What the model actually sees|Budgeting the context window|Just-in-time retrieval vs stuffing|Compaction and summaries|Prompt caching and stable prefixes", "Agent Trace"),

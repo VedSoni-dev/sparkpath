@@ -108,13 +108,13 @@ export const DEEP_2: Record<string, DeepCard[]> = {
   "stay-safe-with-ai/healthy-screen-time": [
     {
       type: "card",
-      title: "Make a plan you can keep",
+      title: "Decide the stop before you start",
       body: [
-        "Some apps are made so it is hard to stop, like videos that keep playing. That is why you need a plan, not just good intentions.",
-        "Sit down with a grown-up and pick times that work, like screens off before bed. A plan you helped make is easier to keep.",
-        "Try a break trick: when the timer rings, stand up, stretch and get a drink of water.",
+        "Before you begin, say it out loud: \"When the timer rings, I stop, and then I will do this.\" Having a next thing ready makes stopping easier.",
+        "Put the timer where you can see it. When it rings, stand up, stretch and get a drink of water before you choose anything else.",
+        "If you keep going anyway, ask a grown-up to help you change the plan. That is not a reason to feel bad.",
       ],
-      example: [{ label: "A simple plan", text: "Homework first. One hour of fun screens. Off one hour before bed." }],
+      example: [{ label: "A simple plan", text: "Timer for 30 minutes. Then: scooter outside." }],
       mood: "happy",
     },
   ],
@@ -332,14 +332,15 @@ export const DEEP_2: Record<string, DeepCard[]> = {
   "ai-detective/is-this-bot-fair": [
     {
       type: "card",
-      title: "How a bot learns to be unfair",
+      title: "Averages hide who gets the mistakes",
       body: [
-        "Bots copy patterns in their training data. If most of the examples show one kind of person winning, the bot may think that kind of person is better.",
-        "The bot is not mean. It simply never saw the others. That is called bias, and the fix is more varied examples and careful checking.",
+        "A bot that is right most of the time can still be wrong for one group almost every time. The overall score never shows it.",
+        "So split the results. Count the mistakes for each kind of person or thing, then compare the piles.",
+        "If one pile has far more mistakes, the bot is not fair yet, whatever the average says.",
       ],
       example: [
-        { label: "Lopsided", text: "A team picker trained only on photos of past captains who were tall." },
-        { label: "Fix", text: "Train it on many kinds of players, and test it with new ones." },
+        { label: "Overall", text: "Most pages read correctly." },
+        { label: "Split by group", text: "Print pages: almost all right. Cursive pages: many wrong." },
       ],
       mood: "think",
     },

@@ -29,6 +29,8 @@ import { GAMES_1 } from "./games-1";
 import { GAMES_2 } from "./games-2";
 import { GAMES_3 } from "./games-3";
 import { GAMES_4 } from "./games-4";
+import { COURSES } from "@/content/catalog";
+import { CAPSTONES, capstoneLesson } from "@/content/capstones";
 
 /** All playable lessons, keyed by course slug, merged from every content file and sorted by unit. */
 export const LESSONS: Record<string, Lesson[]> = {};
@@ -38,6 +40,12 @@ for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, 
     const seen = new Set<string>();
     LESSONS[course] = merged.filter((l) => !seen.has(l.slug) && seen.add(l.slug)).sort((a, b) => a.unit - b.unit);
   }
+}
+
+// The capstone is each course's last unit (catalog.ts appends its title).
+for (const course of COURSES) {
+  const cap = CAPSTONES[course.slug];
+  if (cap && LESSONS[course.slug]) LESSONS[course.slug] = [...LESSONS[course.slug].filter((l) => l.slug !== "capstone"), capstoneLesson(cap, course.units.length - 1)];
 }
 
 /**

@@ -535,6 +535,12 @@ export const KIDS_A: Record<string, Lesson[]> = {
           body: ["Screens are fun. But your body needs a break.", "Play outside. Read. Draw. Hug someone."],
         },
         {
+          type: "card",
+          title: "Your body tells you",
+          mood: "think",
+          body: ["Rubbing your eyes? Yawning? Feeling grumpy? Your body is saying, \"Time for a rest!\"", "Listen to it. Then ask a grown-up what to do next."],
+        },
+        {
           type: "sort",
           title: "Screen time or screens-off? Tap a card, then tap where it goes.",
           bins: ["Screen time", "Screens off"],
@@ -553,6 +559,13 @@ export const KIDS_A: Record<string, Lesson[]> = {
           options: ["Play outside", "Stare at the wall", "Look for more screens"],
           answer: 0,
           explain: "Playing outside is fun and good for you.",
+        },
+        {
+          type: "quiz",
+          question: "Your eyes feel tired and you are yawning. What does your body want?",
+          options: ["A short rest from the screen", "A faster and more exciting game", "A brighter and much louder screen"],
+          answer: 0,
+          explain: "Tired eyes and yawns are body signals. A rest helps.",
         },
         { type: "celebrate", badge: "Balance Buddy", xp: 20, line: "You love screens-off time too." },
       ],

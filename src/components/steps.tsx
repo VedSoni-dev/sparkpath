@@ -11,7 +11,7 @@ type Props<T extends Step["type"]> = { step: Extract<Step, { type: T }>; kids: b
 
 const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-async function post<T>(url: string, body: unknown): Promise<T & { error?: string; message?: string; planUrl?: string }> {
+export async function post<T>(url: string, body: unknown): Promise<T & { error?: string; message?: string; planUrl?: string }> {
   try {
     const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     return await r.json();
@@ -52,7 +52,7 @@ function ReadAloud({ text }: { text: string }) {
   );
 }
 
-function PlanNotice({ message, planUrl }: { message: string; planUrl?: string }) {
+export function PlanNotice({ message, planUrl }: { message: string; planUrl?: string }) {
   return (
     <div className="bubble" style={{ marginTop: 12 }}>
       <p>{message}</p>

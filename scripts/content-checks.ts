@@ -54,10 +54,18 @@ export function checkContent(src: Record<string, Lesson[]>): { n: number; errors
             if (r.state && r.state.length !== r.path.length) errors.push(`${w} run ${ri}: state length != path length`);
           });
         }
-        if (s.type === "build") {
+        if (s.type === "build" && s.stages?.length) {
+          if (s.stages.length < 5 || s.stages.length > 8) errors.push(`${w}: staged build needs 5-8 stages`);
+          if (!s.goal.trim() || !s.title.trim()) errors.push(`${w}: build needs title and goal`);
+        } else if (s.type === "build") {
           if (s.checklist.length < 2 || s.checklist.length > 6) errors.push(`${w}: build checklist needs 2-6 items`);
           if (s.prompts.length < 1 || s.prompts.length > 4) errors.push(`${w}: build needs 1-4 prompts`);
           if (!s.goal.trim() || !s.title.trim()) errors.push(`${w}: build needs title and goal`);
+        }
+        if (s.type === "project") {
+          if (s.stages.length < 3 || s.stages.length > 6) errors.push(`${w}: project needs 3-6 stages`);
+          if (s.rubric.length < 3) errors.push(`${w}: project needs 3+ rubric items`);
+          for (const st of s.stages) if (!st.prompts.length || st.checklist.length < 2) errors.push(`${w}: project stage "${st.title}" needs prompts and 2+ checklist items`);
         }
         if (s.type === "celebrate" && i !== l.steps.length - 1) errors.push(`${w}: celebrate must be last`);
       });

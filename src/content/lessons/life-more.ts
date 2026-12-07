@@ -391,18 +391,52 @@ const CREATIVE: Record<string, Lesson[]> = {
       done("Sound Describer", 25, "You can describe a song so a tool can find it."),
     ]),
     lesson("lyrics-with-ai-help", "Lyrics with AI help", 1, 7, [
-      card("A co-writer, not a ghostwriter", [
-        "AI can suggest rhymes, rhythms, titles and verse ideas. It's best for getting unstuck.",
-        "The best songs have your real feeling in them. Use AI's lines as raw material and rewrite them in your own voice.",
-      ], "think"),
+      card("Lyrics have to be sung", [
+        "On the page a line can look perfect and still be hard to sing. If your melody has eight notes in a line, eleven syllables will not fit, and a stressed word landing on a weak beat sounds wrong even when the words are good.",
+        "So brief the AI like a lyricist with a tune in hand: which section, how many lines, how many syllables per line, and which lines rhyme.",
+      ], "think", [
+        { label: "Loose", text: "Write lyrics about moving to a new city." },
+        { label: "Briefed", text: "Verse: 4 lines, 8 syllables each, rhyme lines 2 and 4, plain words, about the first night in an empty flat." },
+      ]),
+      {
+        type: "makeover",
+        task: "Improve this lyric request so the AI can write words that fit your melody.",
+        weak: "write me a song about love",
+        weakReply: "Love is like a flower, blooming every hour. Love is like a star, shining from afar.",
+        check: "The better prompt names a song section (verse or chorus) AND gives a line count or syllable count or rhythm AND a rhyme pattern or a specific detail or situation.",
+        hint: "Pick a section, set the line length in syllables, say which lines rhyme, and add one real detail.",
+      },
+      {
+        type: "sort",
+        title: "Verse job or chorus job?",
+        bins: ["Verse", "Chorus"],
+        items: [
+          { text: "Sets the scene with specific details", bin: 0 },
+          { text: "Repeats a short hook people can sing back", bin: 1 },
+          { text: "Adds a new detail each time it comes round", bin: 0 },
+          { text: "States the main feeling in one plain line", bin: 1 },
+          { text: "Stays almost the same every time", bin: 1 },
+          { text: "Moves the story forward", bin: 0 },
+        ],
+        explain: "Verses carry the story and change. The chorus holds the one idea you want people to remember.",
+      },
       chat(
-        "Ask the AI for 5 rhyming words or line ideas for a chorus about a topic you care about.",
-        "The learner names a topic or feeling AND asks for lyrics, rhymes or line ideas.",
-        "Give me 5 line ideas for a chorus about driving home after a long day.",
-        "Pick a topic and ask for rhymes or lines.",
+        "Take one line that feels too long to sing and ask the AI for three versions with the same meaning and a set number of syllables.",
+        "The learner includes a line of lyrics AND asks for alternatives or versions with a specific syllable count, length or rhythm, keeping the meaning.",
+        "Give me three versions of this line in 8 syllables, same meaning: 'I wandered through the quiet halls of my old house at night'.",
+        "Paste the line, give a syllable count, ask for 3 options.",
       ),
-      quiz("What's a good way to use AI-suggested lyrics?", ["Use the best lines as they are and rewrite the rest", "Adapt them into your own words and voice", "Keep them as written, since the AI knows song structure"], 1, "Making them yours gives the song a real point of view."),
-      done("Lyric Partner", 25, "You use AI to spark lines, then make them yours."),
+      quiz(
+        "The AI's chorus has lines of 7, 11, 6 and 9 syllables, but your melody fits 8 per line. What is the best move?",
+        [
+          "Sing it anyway and bend the melody to fit whatever comes out",
+          "Ask for a longer chorus so the uneven lines even out over time",
+          "Ask it to rewrite every line at 8 syllables with strong words on the beat",
+        ],
+        2,
+        "Give the constraint and ask for a rewrite. The words should fit the tune, not the other way round.",
+      ),
+      done("Line Fixer", 25, "You brief the AI for singable lines and fix the ones that miss."),
     ]),
   ],
   "writing-with-ai": [
@@ -782,7 +816,7 @@ const HOW: Record<string, Lesson[]> = {
     ]),
   ],
   "how-machines-learn": [
-    lesson("learning-from-examples", "Learning from examples", 0, 6, [
+    lesson("learning-from-examples", "Examples in, patterns out", 0, 6, [
       card("Patterns, not rules", [
         "Instead of being told rules, machine learning systems are shown many examples and find patterns. Show it lots of labelled cat and dog photos, and it learns what tends to separate them.",
         "More varied, good examples usually give a better result.",

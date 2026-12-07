@@ -69,7 +69,9 @@ export type Step =
       runs: { label: string; path: string[]; state?: string[]; result: string }[];
     }
   /** Build in Game Studio: opens the studio on a starter game with a goal, prompts to try, and a checklist. */
-  | { type: "build"; title: string; template: "blank" | "dodge" | "platformer" | "shooter" | "ai-npc" | "ai-trivia"; goal: string; prompts: string[]; checklist: string[] }
+  | { type: "build"; title: string; template: "blank" | "dodge" | "platformer" | "shooter" | "ai-npc" | "ai-trivia"; goal: string; prompts: string[]; checklist: string[]; stages?: Stage[] }
+  /** Capstone project: build a finished thing part by part with AI help, then copy or download it. */
+  | { type: "project"; title: string; product: string; stages: Stage[]; rubric: string[] }
   /** Opening of a lesson: a hook question and what the learner will be able to do by the end. */
   | { type: "goals"; hook: string; goals: string[] }
   /** A worked example: one real situation, solved step by step (revealed one step at a time), with the lesson it teaches. */
@@ -77,6 +79,29 @@ export type Step =
   /** Close of a lesson: the main points, key words, and one thing to try. */
   | { type: "recap"; points: string[]; vocab?: { term: string; def: string }[]; tryIt?: string }
   | { type: "celebrate"; badge: string; xp: number; line: string };
+
+/** One part of a capstone. `prompts` are things to ask the AI; `checklist` is the taste check before moving on. */
+export type Stage = { title: string; goal: string; why: string; prompts: string[]; checklist: string[]; placeholder?: string };
+
+/** A course's final project, turned into its last lesson (src/content/capstones). */
+export type Capstone = {
+  /** What the learner ships, as a short noun phrase: "your own dodge game", "a one-page pitch". */
+  name: string;
+  hook: string;
+  goals: string[];
+  /** Card: what you will make, who it is for, what good looks like. */
+  brief: string[];
+  /** Optional weak vs strong examples shown on the brief card. */
+  bar?: { label: string; text: string }[];
+  /** game: a staged Game Studio build from the blank template. project: a staged write-up assembled into one document. */
+  kind: "game" | "project";
+  stages: Stage[];
+  /** Final taste check before calling it done. */
+  rubric: string[];
+  recap: string[];
+  tryIt: string;
+  badge: string;
+};
 
 /** Extra teaching for one lesson, merged into its steps (src/content/extras). */
 /** Longer teaching cards ("deep dives") added after a lesson's first card, keyed course/lesson. */

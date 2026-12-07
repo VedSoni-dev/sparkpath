@@ -776,26 +776,28 @@ export const DEEP_5: Record<string, DeepCard[]> = {
   "music-voice-and-podcasts/lyrics-with-ai-help": [
     {
       type: "card",
-      title: "What AI is good at in a lyric",
+      title: "Give it a template, not a topic",
       body: [
-        "AI is useful for the mechanical parts of songwriting: lists of rhymes, near-rhymes, alternative words with the right number of syllables, title ideas, and ways to say one thing five different ways. It helps when you are stuck on a line or need options fast.",
-        "It is weaker on what makes a lyric land, which is a specific detail from real life. Left alone, it produces smooth, general lines about 'dreams' and 'tonight' that sound like many other songs. The more concrete material you give it, the less generic it gets.",
-        "So give it your raw material: the true story, the odd detail, the feeling you cannot name. Ask for line ideas around that, not for a finished song.",
+        "A lyric has a shape before it has meaning. Tap the rhythm of your melody on a table, count the syllables per line, and note which lines rhyme. Then hand the AI that shape along with your raw material, such as the true story or the odd detail.",
+        "Syllable count is only half of singability. Stress matters too: in a natural phrase, some syllables are heavier than others, and those need to land on the strong beats. A line of the right length can still sound wrong if a small word like \"of\" sits on the downbeat.",
       ],
       example: [
-        { label: "Generic ask", text: "Write a chorus about missing home." },
-        { label: "Specific ask", text: "My room back home smells like toast and my dad's old coat hangs by the door. Give me 8 chorus line ideas about missing that, each about 8 syllables, plain words, no clichés about 'dreams'." },
+        { label: "Topic only", text: "Write a chorus about missing home." },
+        { label: "Template", text: "Chorus, 4 lines, 8 syllables each, rhyme lines 2 and 4, the key word on the first beat of line 1. Detail: my dad's coat by the door." },
       ],
+      mood: "think",
     },
     {
       type: "card",
-      title: "Make the song yours",
+      title: "Diagnose the line, don't just regenerate",
       body: [
-        "Treat the AI's lines as a pile of options. Highlight the one or two that feel true, and rewrite the rest in your own words. Read them out loud, because a line that looks fine on a page can be awkward to sing. Check the stresses fall on the beats of the melody.",
-        "Cut clichés on purpose. Phrases like 'heart on fire' or 'broken wings' appear because the model has seen them thousands of times. Replace them with something only you could say.",
-        "If you plan to share or release the song, remember that you are responsible for what is in it. Check that nothing resembles an existing song too closely, and be honest about how it was made where a platform or contest asks. A lyric with your real point of view is both better and safer.",
+        "When a line fails, \"try again\" gives you a random new line. Say what is wrong instead: too many syllables, a stress on a weak word, a rhyme that was forced, or a chorus that does not say its one idea. The AI can fix a named problem far better than a vague one.",
+        "Keep verses and choruses doing different jobs. Verses add specific details and move the story on. The chorus repeats the one feeling in plain words, so it can survive being sung ten times.",
       ],
-      mood: "think",
+      example: [
+        { label: "Vague", text: "Make line 3 better." },
+        { label: "Specific", text: "Line 3 has 11 syllables and puts the stress on \"of\". Give three versions with 8 syllables and \"home\" on the stressed beat." },
+      ],
     },
   ],
   "music-voice-and-podcasts/ai-voices-and-consent": [

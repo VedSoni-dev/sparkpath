@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import { LESSONS } from "../src/content/lessons/index";
 import type { LessonExtra, Step } from "../src/lib/types";
 
-const ids = new Set(Object.entries(LESSONS).flatMap(([c, ls]) => ls.map((l) => `${c}/${l.slug}`)));
+// Capstones are built from src/content/capstones and carry their own goals and recap.
+const ids = new Set(Object.entries(LESSONS).flatMap(([c, ls]) => ls.filter((l) => l.slug !== "capstone").map((l) => `${c}/${l.slug}`)));
 const words = (s: string) => s.trim().split(/\s+/).length;
 
 function checkStep(w: string, s: Step, errors: string[]) {

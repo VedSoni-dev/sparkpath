@@ -49,23 +49,24 @@ export const DEEP_8: Record<string, DeepCard[]> = {
   "working-with-coding-agents/reading-diffs": [
     {
       type: "card",
-      title: "How to read a diff quickly",
+      title: "Three passes, in this order",
       body: [
-        "Start with the file list, not the code. Does it match what you asked for? A change to a button colour should not touch the database layer. Then scan for the lines marked removed: deleted code is where silent damage hides, such as a validation check or an error handler that vanished.",
-        "Next, read the added lines against the request, asking one question per hunk: why is this here? Anything you can't explain is worth asking the agent about. Large formatting-only changes bury the real edits, so ask for them to be separated.",
+        "First pass: size. Does the number of files and lines match what you asked for? If not, stop and ask why. Second pass: noise. Reformatting, reordered imports and mechanical renames bury the real edits, so ask the agent to split them into their own change.",
+        "Third pass: what a person would notice. Read the parts that change behaviour, such as rules, defaults, wording and what happens when something goes wrong. These lines are short, but they decide what your users experience, and they are the ones a quick skim most often misses.",
       ],
       mood: "think",
     },
     {
       type: "card",
-      title: "The changes that deserve extra suspicion",
+      title: "A diff tells you where to try it",
       body: [
-        "Some edits are more dangerous than their size suggests: tests, config and build files, dependency lists, permissions, and anything about authentication or secrets. An agent under pressure to make something pass can loosen a test or skip a check without saying so.",
-        "When you find something odd, ask a direct question and read the answer against the diff. A good answer names the line and the reason. A vague answer is a reason to revert that hunk and try again with a tighter request. A habit that pays off: read the diff before running the code, so you judge the change on its merits and not on whether it happened to work once.",
+        "Reading a diff does not replace using the result. Use it to choose what to try: the empty state, the failure, the slow connection. A change that looks correct line by line can still read badly or leave a user stuck.",
+        "Treat each change as one of three kinds: asked for, needed to support what you asked for, or unrelated. Keep the first two, and move the third into its own change so it gets its own review. A good reviewer writes this label next to each hunk before approving, because it forces a decision instead of a skim.",
       ],
       example: [
-        { label: "Diff snippet", text: "- expect(total).toBe(42)\n+ expect(total).toBeGreaterThan(0)" },
-        { label: "Your question", text: "You weakened this assertion. Why? Restore the exact check and fix the code that produces 42." },
+        { label: "You asked", text: "Show a message when the upload fails." },
+        { label: "Diff shows", text: "New text: \"Error.\" No hint of what happened or what to do next." },
+        { label: "Your note", text: "Say what failed and what the user can try. Keep it under two sentences." },
       ],
     },
   ],

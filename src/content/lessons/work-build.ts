@@ -785,7 +785,7 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
       ),
       cel("First Build", 30, "You told an agent what to build and reviewed the change."),
     ]),
-    lesson("change-one-thing-at-a-time", "Change one thing at a time", 1, 8, [
+    lesson("change-one-thing-at-a-time", "One change per ask", 1, 8, [
       card(
         "Small steps keep control",
         [
@@ -1082,31 +1082,44 @@ export const WORK_BUILD: Record<string, Lesson[]> = {
     ]),
     lesson("reading-diffs", "Reading diffs", 2, 8, [
       card(
-        "The diff is the truth",
+        "Size the diff against the ask",
         [
-          "A diff shows lines removed and lines added. The agent's summary says what it meant to do; the diff shows what it did.",
-          "Skim for files you didn't expect, deleted code, and changes to config or tests that weren't part of the request.",
+          "Before you read a line, compare how big the diff is with how big your request was. A one-line fix that touches forty files is already telling you something.",
+          "Big diffs are often noise: reformatting, reordered imports, a rename applied everywhere. Ask the agent to pull the noise apart from the real change, so what is left is small enough to review properly.",
         ],
         "think",
       ),
       mission("change-colors"),
       sort(
-        "Diff red flag, or fine?",
-        ["Look closer", "Looks fine"],
+        "Noise to skim, or a real change to read?",
+        ["Skim", "Read closely"],
         [
-          ["Edits to files unrelated to the task", 0],
-          ["A test deleted so the build passes", 0],
-          ["A changed colour value in the stylesheet you asked about", 1],
-          ["Secrets or keys added to the code", 0],
-          ["A new function that matches your request", 1],
+          ["Spacing and line breaks changed across many files", 0],
+          ["A new rule for when a discount applies", 1],
+          ["Imports reordered alphabetically", 0],
+          ["The message shown to users when a payment fails, reworded", 1],
+          ["A helper renamed in every place it appears", 0],
+          ["A default for how long a login lasts, quietly changed", 1],
         ],
-        "Unrelated edits, removed tests and secrets are the things to catch.",
+        "Formatting and mechanical renames rarely change behaviour. Rules, wording and defaults decide what users experience.",
       ),
       quiz(
-        "The agent says it only changed one file but the diff shows seven. What now?",
-        ["Trust the summary, since the agent wrote the code", "Accept the extra changes if the tests pass", "Trust the diff and ask the agent why"], 2, "The diff is evidence. A mismatch with the summary needs an explanation.",
+        "You asked for a retry when an upload fails. The diff is small and tidy. What is the best next check?",
+        [
+          "Approve it, because a small and tidy diff usually means little risk",
+          "Fail an upload on purpose and see what a user would see",
+          "Ask the agent to rewrite it in a shorter and neater way first",
+        ],
+        1,
+        "A tidy diff can still behave badly. Reading tells you where to look, and trying it tells you what users get.",
       ),
-      cel("Diff Reader", 30, "You verify changes instead of trusting summaries."),
+      chat(
+        "A diff came back with formatting changes in thirty files. Write the message you would send the agent: how do you get a reviewable change?",
+        "The learner asks the agent to separate or undo formatting or noise changes from the real change, and asks it to explain or justify the remaining changes.",
+        "Undo the formatting changes and resend only the spacing fix. Then explain each remaining change in one line.",
+        "Ask it to split noise from the real change, then explain what is left.",
+      ),
+      cel("Diff Triager", 30, "You size a diff against the ask and review what matters."),
     ]),
     lesson("tests-as-guardrails", "Tests as guardrails", 3, 8, [
       card(

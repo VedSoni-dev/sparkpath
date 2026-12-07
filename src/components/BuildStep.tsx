@@ -3,24 +3,32 @@
 import { useEffect, useState } from "react";
 import type { Step } from "@/lib/types";
 import { templateById } from "@/lib/studio/templates";
-import { missionStore } from "@/lib/studio/projects";
+import { atStage, missionStore, type Mission } from "@/lib/studio/projects";
 import { Coach, type Report } from "./steps";
 
+type Build = Extract<Step, { type: "build" }>;
+
 /** A Game Studio build: open the studio on a starter game with this goal, then tick off the checklist. */
-export function BuildStep({ step, kids, report }: { step: Extract<Step, { type: "build" }>; kids: boolean; report: Report }) {
+export function BuildStep({ step, kids, report }: { step: Build; kids: boolean; report: Report }) {
+  if (step.stages?.length) return <StagedBuild step={step} kids={kids} report={report} />;
+  return <SingleBuild step={step} kids={kids} report={report} />;
+}
+
+const lessonPath = () => location.pathname.replace(/^\/play\//, "");
+
+function SingleBuild({ step, kids, report }: { step: Build; kids: boolean; report: Report }) {
   const [local, setLocal] = useState<boolean[]>(() => step.checklist.map(() => false));
   const [opened, setOpened] = useState(false);
   // Ticks made in the studio's checklist count here too.
   const { mission } = missionStore.use();
-  const done = mission?.title === step.title && mission.done?.length === local.length ? mission.done : local;
+  const done = mission?.title === step.title && !mission.stages && mission.done?.length === local.length ? mission.done : local;
   const all = done.every(Boolean);
   useEffect(() => {
     report(all ? "good" : "pending", all ? (kids ? "Awesome build!" : "Nice work. Keep that project: the next lessons build on it.") : undefined);
   }, [all, kids, report]);
 
   const open = () => {
-    const lesson = location.pathname.replace(/^\/play\//, "");
-    missionStore.set(() => ({ mission: { title: step.title, goal: step.goal, prompts: step.prompts, checklist: step.checklist, template: step.template, lesson, done } }));
+    missionStore.set(() => ({ mission: { title: step.title, goal: step.goal, prompts: step.prompts, checklist: step.checklist, template: step.template, lesson: lessonPath(), done } }));
     window.open("/studio?mission=1", "_blank", "noopener");
     setOpened(true);
   };
@@ -53,6 +61,60 @@ export function BuildStep({ step, kids, report }: { step: Extract<Step, { type: 
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** A whole game from a blank page, one stage at a time. Progress lives in the studio's mission bar; this step follows it. */
+function StagedBuild({ step, kids, report }: { step: Build; kids: boolean; report: Report }) {
+  const stages = step.stages ?? [];
+  const { mission } = missionStore.use();
+  const mine = mission?.title === step.title && mission.stages?.length === stages.length ? mission : null;
+  const at = mine?.stage ?? 0;
+  const finished = !!mine?.finished;
+  useEffect(() => {
+    report(finished ? "good" : "pending", finished ? (kids ? "You made a whole game!" : "Finished, from a blank page. Download it and send it to someone.") : undefined);
+  }, [finished, kids, report]);
+
+  const open = () => {
+    if (!mine) {
+      const fresh: Mission = { title: step.title, goal: "", prompts: [], checklist: [], template: step.template, lesson: lessonPath(), stages };
+      missionStore.set(() => ({ mission: atStage(fresh, 0) }));
+    }
+    window.open("/studio?mission=1", "_blank", "noopener");
+  };
+  const restart = () => {
+    if (!confirm("Start the build over at stage 1? Your game in the studio stays as it is.")) return;
+    missionStore.set(() => ({ mission: null }));
+  };
+
+  return (
+    <div className="build-step">
+      <Coach mood="cheer">
+        <span className="eyebrow">{kids ? "Your big build" : "Capstone build"}</span>
+        <h2>{step.title}</h2>
+      </Coach>
+      <p style={{ fontSize: kids ? 20 : 18, fontWeight: 600 }}>{step.goal}</p>
+      <p className="sub">
+        {kids
+          ? "You start with an empty game. Each stage adds one thing. Tick the checklist in Game Studio, then press Next stage."
+          : "You start from an empty page. Each stage adds one piece, and you play-test it before moving on. The checklist and the Next stage button live in Game Studio, above the game."}
+      </p>
+      <ol className="stage-list">
+        {stages.map((s, i) => (
+          <li key={i} className={finished || i < at ? "past" : mine && i === at ? "now" : ""}>
+            <div>
+              <b>{s.title}</b>
+              <span>{s.goal}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="row" style={{ gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+        <button className="btn go" onClick={open}>{finished ? "Open my finished game" : mine ? `Continue at stage ${at + 1}` : "Start building in Game Studio"} ↗</button>
+        {mine && <button className="btn ghost small" onClick={restart}>Start over</button>}
+        <span className="sub">{finished ? "Done. Use Download in Game Studio to keep it." : "Opens in a new tab. Come back here when the last stage is done."}</span>
+      </div>
     </div>
   );
 }

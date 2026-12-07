@@ -318,15 +318,15 @@ export const DEEP_1: Record<string, DeepCard[]> = {
   "draw-with-words-2/who-where-when": [
     {
       type: "card",
-      title: "Three details, three guesses removed",
+      title: "Change one slot at a time",
       mood: "think",
       body: [
-        "Who is in the picture? Where are they? When is it: morning, night, winter?",
-        "If you skip one, the picture maker picks for you. Say all three and you stay in charge. A short picture request is a lot of guessing for the machine.",
+        "If you swap two things at once, you cannot tell which one made the change. Swap one slot, look, then swap another.",
+        "A new WHEN changes the light. A new WHERE changes everything around the hero. A new WHO changes the star of the picture.",
       ],
       example: [
-        { label: "Short", text: "A robot." },
-        { label: "Who + where + when", text: "A tiny robot in a forest at sunrise." },
+        { label: "Swap WHEN", text: "A tiny robot in a forest at sunrise. Now at midnight." },
+        { label: "Swap WHERE", text: "A tiny robot on a beach at sunrise." },
       ],
     },
   ],

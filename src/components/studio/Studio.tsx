@@ -9,7 +9,7 @@ import { openPlan } from "@/lib/plan";
 import { modeStore } from "@/lib/mode";
 import { applyTweak, bundle, findTweaks, type Tweak } from "@/lib/studio/bundle";
 import { TEMPLATES, templateById, type Files, type TemplateId } from "@/lib/studio/templates";
-import { createProject, deleteProject, missionStore, openProject, projectStore, saveProject, type Project } from "@/lib/studio/projects";
+import { atStage, createProject, deleteProject, missionStore, openProject, projectStore, saveProject, type Project } from "@/lib/studio/projects";
 
 const CodeEditor = dynamic(() => import("./CodeEditor"), { ssr: false, loading: () => <div className="studio-editor loading">Loading editor…</div> });
 
@@ -37,7 +37,15 @@ export default function Studio() {
   useEffect(() => {
     if (new URLSearchParams(location.search).get("mission") !== "1") return;
     const m = missionStore.read().mission;
-    if (m && !projectStore.read().projects.some((p) => p.id === projectStore.read().current && p.template === m.template)) createProject(m.template);
+    const { projects: all, current: cur } = projectStore.read();
+    if (m?.stages) {
+      // A capstone builds one game from scratch: its own project, reopened on every visit.
+      if (m.project && all.some((p) => p.id === m.project)) projectStore.set((s) => ({ ...s, current: m.project! }));
+      else {
+        const p = createProject(m.template, m.title);
+        missionStore.set((s) => (s.mission ? { mission: { ...s.mission, project: p.id } } : s));
+      }
+    } else if (m && !all.some((p) => p.id === cur && p.template === m.template)) createProject(m.template);
     history.replaceState(null, "", "/studio");
   }, []);
 
@@ -331,7 +339,7 @@ The learner currently has ${active} open.${mission ? `\nThe learner's current le
         </div>
       </header>
 
-      {mission && <MissionBar />}
+      {mission && <MissionBar onDownload={download} />}
 
       <nav className="studio-tabs" aria-label="Studio panels">
         {(["code", "game", "agent"] as const).map((p) => (
@@ -405,22 +413,38 @@ The learner currently has ${active} open.${mission ? `\nThe learner's current le
   );
 }
 
-function MissionBar() {
+function MissionBar({ onDownload }: { onDownload: () => void }) {
   const { mission } = missionStore.use();
   const [open, setOpen] = useState(true);
   if (!mission) return null;
   const done = mission.done ?? mission.checklist.map(() => false);
   const tick = (i: number) => missionStore.set((s) => (s.mission ? { mission: { ...s.mission, done: done.map((d, j) => (j === i ? !d : d)) } } : s));
   const all = done.every(Boolean);
+  const stages = mission.stages ?? [];
+  const at = mission.stage ?? 0;
+  const last = at >= stages.length - 1;
+  const next = () => missionStore.set((s) => (s.mission ? { mission: last ? { ...s.mission, finished: true } : atStage(s.mission, at + 1) } : s));
   return (
     <div className={`studio-mission${all ? " done" : ""}`}>
       <div className="row" style={{ gap: 10, alignItems: "center" }}>
         <b>{all ? "✓ " : "★ "}{mission.title}</b>
-        <span className="sub" style={{ flex: 1 }}>{mission.goal}</span>
+        {stages.length > 0 && <span className="studio-stage">Stage {at + 1} of {stages.length}: {stages[at]?.title}</span>}
+        {stages.length ? <span style={{ flex: 1 }} /> : <span className="sub" style={{ flex: 1 }}>{mission.goal}</span>}
         <button className="btn small ghost" onClick={() => setOpen(!open)}>{open ? "Hide" : "Checklist"}</button>
         {mission.lesson && <Link className="btn small" href={`/play/${mission.lesson}`}>Back to lesson</Link>}
         <button className="btn small ghost" onClick={() => missionStore.set(() => ({ mission: null }))} aria-label="Close mission">×</button>
       </div>
+      {open && stages.length > 0 && (
+        <ol className="studio-stages" aria-label="Stages">
+          {stages.map((st, i) => (
+            <li key={i} className={i < at || mission.finished ? "past" : i === at ? "now" : ""}>
+              <button disabled={i > (mission.reached ?? at)} onClick={() => missionStore.set((s) => (s.mission ? { mission: atStage(s.mission, i) } : s))} title={i > (mission.reached ?? at) ? "Finish the stages before this one first" : st.goal}>{i + 1}. {st.title}</button>
+            </li>
+          ))}
+        </ol>
+      )}
+      {stages.length > 0 && <p className="studio-goal">{mission.goal}</p>}
+      {open && stages[at]?.why && <p className="sub studio-why">{stages[at].why}</p>}
       {open && (
         <ul className="studio-checklist">
           {mission.checklist.map((c, i) => (
@@ -429,6 +453,19 @@ function MissionBar() {
             </li>
           ))}
         </ul>
+      )}
+      {stages.length > 0 && all && !mission.finished && (
+        <div className="row" style={{ gap: 10, marginTop: 8, alignItems: "center" }}>
+          <button className="btn small go" onClick={next}>{last ? "Finish my game" : `Next stage: ${stages[at + 1]?.title} →`}</button>
+          <span className="sub">{last ? "Every stage works. Time to ship it." : "This stage works. Save a moment to play it once more first."}</span>
+        </div>
+      )}
+      {mission.finished && (
+        <div className="row" style={{ gap: 10, marginTop: 8, alignItems: "center" }}>
+          <b>Your game is finished.</b>
+          <button className="btn small go" onClick={onDownload}>Download it as one file</button>
+          <span className="sub">It opens in any browser. Send it to a friend and watch them play without helping.</span>
+        </div>
       )}
     </div>
   );

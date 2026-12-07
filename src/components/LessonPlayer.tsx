@@ -11,6 +11,7 @@ import { MazeStep, MissionStep } from "./steps2";
 import { GraphStep, TraceStep } from "./steps3";
 import { ExampleStep, GoalsStep, RecapStep } from "./steps4";
 import { BuildStep } from "./BuildStep";
+import { ProjectStep } from "./ProjectStep";
 import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, SortStep, TokensStep, type Report } from "./steps";
 
 type Status = { state: "good" | "bad" | "pending"; feedback?: string };
@@ -124,6 +125,7 @@ export function LessonPlayer({
           {step.type === "trace" && <TraceStep step={step} {...props} />}
           {step.type === "graph" && <GraphStep step={step} {...props} />}
           {step.type === "build" && <BuildStep step={step} {...props} />}
+          {step.type === "project" && <ProjectStep step={step} {...props} />}
           {step.type === "goals" && <GoalsStep step={step} {...props} />}
           {step.type === "example" && <ExampleStep step={step} {...props} />}
           {step.type === "recap" && <RecapStep step={step} {...props} />}
