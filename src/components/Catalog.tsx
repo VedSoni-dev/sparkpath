@@ -19,7 +19,8 @@ export function Catalog({ initial, initialQ = "" }: { initial: string; initialQ?
   const [q, setQ] = useState(initialQ);
   const match = (text: string) => !q.trim() || text.toLowerCase().includes(q.trim().toLowerCase());
   const shown = COURSES.filter((c) => (s === "all" || c.subject === s) && match(`${c.title} ${c.units.join(" ")} ${c.widget} ${c.level}`));
-  const subjects = SUBJECTS.filter((x) => shown.some((c) => c.subject === x.id));
+  // Kids courses come last for everyone else; kids mode links straight to ?s=kids.
+  const subjects = [...SUBJECTS.filter((x) => x.id !== "kids"), ...SUBJECTS.filter((x) => x.id === "kids")].filter((x) => shown.some((c) => c.subject === x.id));
 
   return (
     <>
@@ -27,7 +28,7 @@ export function Catalog({ initial, initialQ = "" }: { initial: string; initialQ?
         <input className="field" style={{ maxWidth: 380 }} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: pictures, MCP, email, safety…" aria-label="Search courses" />
       </div>
       <div className="chips" role="group" aria-label="Filter by subject">
-        {[{ id: "all", name: "All" }, ...SUBJECTS].map((x) => (
+        {[{ id: "all", name: "All" }, ...SUBJECTS.filter((x) => x.id !== "kids"), ...SUBJECTS.filter((x) => x.id === "kids")].map((x) => (
           <button key={x.id} className="btn small" aria-pressed={s === x.id} onClick={() => setS(x.id)}>
             {x.name}
           </button>
@@ -37,7 +38,6 @@ export function Catalog({ initial, initialQ = "" }: { initial: string; initialQ?
       {subjects.map((sub) => (
         <section key={sub.id} style={{ marginTop: 34 }}>
           <h2 className="row" style={{ gap: 12 }}>
-            <span style={{ width: 6, height: 26, borderRadius: 3, background: sub.color, display: "inline-block" }} />
             {sub.name}
           </h2>
           <p className="sub" style={{ marginTop: 4 }}>{sub.who}</p>

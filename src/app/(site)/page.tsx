@@ -1,141 +1,159 @@
 import Link from "next/link";
-import { BANDS, COURSES, SUBJECTS, courseBySlug } from "@/content/catalog";
+import { BANDS, COURSES, courseBySlug } from "@/content/catalog";
 import { LESSONS, PLAYABLE_COUNT } from "@/content/lessons/index";
 import { Sparky } from "@/components/Sparky";
-import { ContinuePath, Islands } from "@/components/HomeClient";
+import { TopoMap } from "@/components/TopoMap";
+import { ContinuePath, Islands, RouteList, RouteStops, type Stop } from "@/components/HomeClient";
+import { KidsModeButton } from "@/components/KidsModeButton";
 
-const TRY = [
-  { course: "talking-to-chatbots", lesson: "add-details", who: "Kids 8–10", what: "Get a better story by adding details" },
-  { course: "draw-with-words-2", lesson: "who-where-when", who: "Kids 8–10", what: "Turn words into a picture" },
-  { course: "prompting-essentials", lesson: "say-the-task-clearly", who: "Grown-ups", what: "Give a weak prompt a makeover" },
+const count = (slug: string) => LESSONS[slug]?.length ?? 0;
+
+/** The route on the map: the order most people actually pick these skills up. */
+const ROUTE: Omit<Stop, "lessons">[] = [
+  { slug: "prompting-essentials", label: "Ask well", x: 8, y: 66 },
+  { slug: "research-and-fact-checking", label: "Check the answer", x: 24, y: 34 },
+  { slug: "thinking-with-ai-not-instead-of-it", label: "Think with it", x: 41, y: 62 },
+  { slug: "core-work-skills", label: "Use it at work", x: 58, y: 30 },
+  { slug: "vibe-coding-101", label: "Build things", x: 75, y: 64 },
+  { slug: "loop-engineering", label: "Engineer agents", x: 91, y: 32 },
+];
+const STOPS: Stop[] = ROUTE.map((s) => ({ ...s, lessons: count(s.slug) }));
+
+const STARTS = [
+  { who: "High school", why: "Homework help that still makes you smarter, and spotting what's fake.", courses: ["ai-for-school-honestly", "deepfakes-scams-and-you", "ai-and-your-future"] },
+  { who: "College", why: "Research, writing and studying with AI without outsourcing your brain.", courses: ["learn-anything", "research-and-fact-checking", "writing-with-ai"] },
+  { who: "First job", why: "The everyday AI skills teams expect: email, docs, meetings, automations.", courses: ["job-hunting", "monday-at-acme", "automations-without-code"] },
+  { who: "Building", why: "From your first app with a coding agent to agents in production.", courses: ["vibe-coding-101", "build-with-the-api", "context-engineering"] },
 ];
 
 const LABS = [
-  { href: "/labs/office", name: "Office Sim", what: "A pretend company with an inbox, calendar and docs. Ask an AI assistant to sort email, book meetings and write replies." },
-  { href: "/labs/mcp", name: "MCP Lab", what: "Plug tools into an assistant, watch every tool call, and decide what it's allowed to do." },
-  { href: "/labs/code", name: "Code Lab", what: "A real web page and a coding agent. Ask for changes, read the diff, accept or reject." },
-  { href: "/labs/agent", name: "Agent Builder", what: "Give an agent a goal, pick its tools and rules, and replay how it thinks step by step." },
+  { href: "/labs/office", name: "Office Sim", what: "A pretend company inbox, calendar and docs. Get an assistant to do real work." },
+  { href: "/labs/mcp", name: "MCP Lab", what: "Plug tools into an assistant and watch every call it makes." },
+  { href: "/labs/code", name: "Code Lab", what: "A live web page and a coding agent. Read the diff, then accept or reject." },
+  { href: "/labs/agent", name: "Agent Builder", what: "Give an agent a goal, tools and rules, then replay its run step by step." },
 ];
 
 export default function Home() {
+  const first = LESSONS[ROUTE[0].slug]?.[0]?.slug;
   return (
     <main>
-      <section className="band hero">
-        <div className="wrap feature">
-          <div>
-            <span className="eyebrow">Free · in your browser · ages 5 to grown-up</span>
-            <h1 style={{ marginTop: 10 }}>Learn to use AI, for real.</h1>
-            <p className="lead" style={{ marginTop: 14 }}>
-              Hands-on lessons on chatbots, image makers, agents, MCP and AI at work. Every lesson has something live to try, and you can start anywhere.
-            </p>
-            <div className="row" style={{ marginTop: 22 }}>
-              <Link href="/start" className="btn go">Find my path</Link>
-              <Link href="/learn" className="btn">Browse all courses</Link>
-              <Link href="/learn?s=kids" className="btn">For kids</Link>
+      {/* ===== Standard home ===== */}
+      <div className="std-only">
+        <section className="band home-hero">
+          <div className="wrap hero-top">
+            <div>
+              <h1>Learn to use AI the way people actually use it.</h1>
+              <p className="lead">
+                Short, hands-on lessons for school, college and your first job: prompting, research, writing, coding and agents. Every lesson has worked examples and something live to try.
+              </p>
             </div>
-            <div className="row" style={{ marginTop: 26, gap: 30 }}>
-              <span className="stat"><b>{COURSES.length}</b><span className="sub">courses</span></span>
-              <span className="stat"><b>{PLAYABLE_COUNT}</b><span className="sub">playable lessons</span></span>
-              <span className="stat"><b>{SUBJECTS.length}</b><span className="sub">subjects</span></span>
-              <span className="stat"><b>4</b><span className="sub">live labs</span></span>
-            </div>
-          </div>
-          <div className="shot">
-            <div className="chrome"><i /><i /><i /></div>
-            <div style={{ padding: 18, display: "grid", gap: 10 }}>
-              <div className="row" style={{ alignItems: "flex-end", flexWrap: "nowrap" }}>
-                <Sparky mood="wave" size={72} />
-                <div className="bubble">Pick a lesson and try it right now. No sign-up needed.</div>
+            <div style={{ display: "grid", gap: 18, justifyItems: "start" }}>
+              <div className="figures">
+                <span><b>{COURSES.length}</b><span>courses</span></span>
+                <span><b>{PLAYABLE_COUNT}</b><span>lessons</span></span>
+                <span><b>{LABS.length}</b><span>labs</span></span>
               </div>
-              {TRY.map((t) => {
-                const c = courseBySlug(t.course)!;
-                const l = LESSONS[t.course]?.find((x) => x.slug === t.lesson);
-                if (!l) return null;
-                return (
-                  <Link key={t.lesson} href={`/play/${t.course}/${t.lesson}`} className="unit" style={{ textDecoration: "none", padding: "12px 14px" }}>
-                    <span className="row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}>
-                      <span>
-                        <span className="sub">{t.who} · {c.title}</span>
-                        <b style={{ display: "block" }}>{t.what}</b>
-                      </span>
-                      <span className="btn small go">{l.minutes} min</span>
-                    </span>
-                  </Link>
-                );
-              })}
+              <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
+                <Link href={first ? `/play/${ROUTE[0].slug}/${first}` : "/learn"} className="btn route">Start at stop 1</Link>
+                <Link href="/start" className="btn">Find my path</Link>
+              </div>
             </div>
           </div>
+        </section>
+        <div className="map">
+          <TopoMap stops={ROUTE} />
+          <RouteStops stops={STOPS} />
+          <span className="map-legend"><span><i />Suggested route</span><span>Click a stop to open the course</span></span>
         </div>
-      </section>
+        <RouteList stops={STOPS} />
 
-      <ContinuePath />
+        <ContinuePath />
 
-      <section className="band">
-        <div className="wrap">
-          <span className="eyebrow">Subjects</span>
-          <h2 style={{ marginTop: 6 }}>Something for everyone</h2>
-          <p className="lead" style={{ marginTop: 6 }}>Mostly non-technical, with a full track for people who want to build with AI.</p>
-          <div className="grid" style={{ marginTop: 18 }}>
-            {SUBJECTS.map((s) => {
-              const list = COURSES.filter((c) => c.subject === s.id);
-              const ready = list.reduce((n, c) => n + (LESSONS[c.slug]?.length ?? 0), 0);
-              return (
-                <Link key={s.id} href={`/learn?s=${s.id}`} className="ccard" style={{ ["--c" as string]: s.color }}>
-                  <h3>{s.name}</h3>
-                  <span className="sub">{s.who}</span>
-                  <span className="sub" style={{ marginTop: "auto", color: "var(--blue)", fontWeight: 700 }}>
-                    {list.length} courses · {ready} lessons →
-                  </span>
-                </Link>
-              );
-            })}
+        <section className="band">
+          <div className="wrap">
+            <h2>Where are you starting from?</h2>
+            <p className="lead" style={{ marginTop: 6, marginBottom: 20 }}>Pick the column that sounds like you. Every course is free to open.</p>
+            <div className="starts">
+              {STARTS.map((s) => (
+                <div key={s.who}>
+                  <h3>{s.who}</h3>
+                  <p>{s.why}</p>
+                  <ul>
+                    {s.courses.map((slug) => {
+                      const c = courseBySlug(slug);
+                      return c ? (
+                        <li key={slug}>
+                          <Link href={`/learn/${slug}`}>{c.title}<span>{count(slug)} lessons</span></Link>
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p style={{ marginTop: 18 }}><Link href="/learn" style={{ fontWeight: 800 }}>All {COURSES.length} courses</Link></p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="band muted-bg">
-        <div className="wrap">
-          <span className="eyebrow">Labs</span>
-          <h2 style={{ marginTop: 6 }}>Practise on safe pretend tools</h2>
-          <p className="lead" style={{ marginTop: 6 }}>Agents, MCP and coding assistants, with nothing to install and nothing real to break.</p>
-          <div className="grid" style={{ marginTop: 18 }}>
-            {LABS.map((l) => (
-              <Link key={l.href} href={l.href} className="ccard" style={{ ["--c" as string]: "#1865f2" }}>
-                <h3>{l.name}</h3>
-                <span className="sub">{l.what}</span>
-                <span className="sub" style={{ marginTop: "auto", color: "var(--blue)", fontWeight: 700 }}>Open lab →</span>
-              </Link>
+        <section className="band" style={{ background: "var(--card)" }}>
+          <div className="wrap">
+            <h2>Practise on tools that can&apos;t break anything</h2>
+            <p className="lead" style={{ marginTop: 6, marginBottom: 20 }}>Labs are pretend versions of real setups: an office, an MCP server, a codebase, an agent.</p>
+            <div className="labs-row">
+              {LABS.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  <b>{l.name}</b>
+                  <span>{l.what}</span>
+                  <em>Open lab</em>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="band">
+          <div className="wrap split">
+            <div>
+              <h2>Teaching a class?</h2>
+              <p className="lead" style={{ marginTop: 6 }}>Make a class, share a 6-character code, and see which lessons each student has finished.</p>
+              <Link className="btn go" href="/teach" style={{ marginTop: 8 }}>Open the teacher dashboard</Link>
+            </div>
+            <div>
+              <h2>Younger kids at home?</h2>
+              <p className="lead" style={{ marginTop: 6 }}>Kids mode turns Sparkpath into a picture-book world for ages 5 to 13, with read-aloud, big buttons and grown-up controls.</p>
+              <KidsModeButton />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ===== Kids mode home ===== */}
+      <div className="kids-only">
+        <section className="band kids-hero">
+          <div className="wrap">
+            <Sparky mood="wave" size={130} />
+            <div>
+              <h1>Hi! Let&apos;s learn about AI together.</h1>
+              <p className="lead" style={{ marginTop: 10, color: "var(--ink)" }}>Every course is an island. Play a lesson and the island lights up.</p>
+              <div className="row" style={{ marginTop: 16 }}>
+                <Link className="btn go" href="/play/hello-ai/ai-is-a-helper-tool">Play the first lesson</Link>
+                <Link className="btn" href="/parents">For grown-ups</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="band kids">
+          <div className="wrap">
+            {BANDS.filter((b) => b.id !== "teens").map((b) => (
+              <div key={b.id} style={{ marginBottom: 26 }}>
+                <h2>{b.name} <span className="sub">{b.ages}</span></h2>
+                <p className="sub" style={{ margin: "4px 0 12px" }}>{b.how}</p>
+                <Islands band={b.id} />
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="band kids">
-        <div className="wrap">
-          <span className="eyebrow">Kids</span>
-          <h2 style={{ marginTop: 6 }}>The kids world map</h2>
-          <p className="lead" style={{ marginTop: 6 }}>Every course is an island. Finish a lesson and it lights up. Grown-ups can set limits on the <Link href="/parents">parents page</Link>.</p>
-          {BANDS.filter((b) => b.id !== "teens").map((b) => (
-            <div key={b.id} style={{ marginTop: 24 }}>
-              <h3>
-                {b.name} <span className="sub">· {b.ages}</span>
-              </h3>
-              <p className="sub" style={{ margin: "4px 0 12px" }}>{b.how}</p>
-              <Islands band={b.id} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="band phead">
-        <div className="wrap row" style={{ justifyContent: "space-between" }}>
-          <div>
-            <h2>Teaching a class?</h2>
-            <p className="lead" style={{ marginTop: 6 }}>Assign courses, share a join code and see who finished what.</p>
-          </div>
-          <Link className="btn white" href="/teach">Open the teacher dashboard</Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

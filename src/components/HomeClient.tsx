@@ -60,3 +60,42 @@ export function ContinuePath() {
     </section>
   );
 }
+
+export type Stop = { slug: string; label: string; x: number; y: number; lessons: number };
+
+/** The stations on the home map, marked once you've finished a lesson in that course. */
+export function RouteStops({ stops }: { stops: Stop[] }) {
+  const p = useProgress();
+  const started = (slug: string) => lessonsFor(slug).some((l) => p.done[lessonId(slug, l.slug)]);
+  return (
+    <>
+      {stops.map((s, i) => (
+        <Link key={s.slug} href={`/learn/${s.slug}`} className={`stn${s.y > 55 ? " up" : ""}${started(s.slug) ? " done" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+          <i style={s.y > 55 ? { gridArea: "i" } : undefined} />
+          <b style={s.y > 55 ? { gridArea: "b" } : undefined}>{s.label}</b>
+          <small style={s.y > 55 ? { gridArea: "s" } : undefined}>Stop {i + 1} · {s.lessons} lessons</small>
+        </Link>
+      ))}
+    </>
+  );
+}
+
+export function RouteList({ stops }: { stops: Stop[] }) {
+  const p = useProgress();
+  return (
+    <ol className="route-list">
+      {stops.map((s) => {
+        const on = lessonsFor(s.slug).some((l) => p.done[lessonId(s.slug, l.slug)]);
+        return (
+          <li key={s.slug}>
+            <Link href={`/learn/${s.slug}`}>
+              <i style={on ? { background: "var(--route)", borderColor: "var(--route)" } : undefined} />
+              <b>{s.label}</b>
+              <span>{s.lessons} lessons</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

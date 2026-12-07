@@ -49,13 +49,13 @@ export function CourseMeter({ course }: { course: Course }) {
   return (
     <div style={{ display: "grid", gap: 8 }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <b style={{ color: "#fff" }}>Course progress: {pct}%</b>
+        <b>Course progress: {pct}%</b>
         <span className="sub">{done} of {lessons.length || course.units.length} lessons</span>
       </div>
       <span className="meter big" aria-hidden>
         {course.units.map((u, i) => {
           const l = lessons.find((x) => x.unit === i);
-          return <i key={u} className={l ? (p.done[lessonId(course.slug, l.slug)] ? "done" : "ready") : ""} style={{ borderColor: "#ffffff55", background: l && p.done[lessonId(course.slug, l.slug)] ? "#7ee38a" : "#ffffff14" }} />;
+          return <i key={u} className={l ? (p.done[lessonId(course.slug, l.slug)] ? "done" : "ready") : ""} style={{ borderColor: "#13242e40", background: l && p.done[lessonId(course.slug, l.slug)] ? "var(--route)" : "#ffffff80" }} />;
         })}
       </span>
     </div>
@@ -70,7 +70,7 @@ export function CourseUnits({ course }: { course: Course; color?: string }) {
       {course.units.map((u, i) => {
         const l = lessons.find((x) => x.unit === i);
         const done = l && p.done[lessonId(course.slug, l.slug)];
-        const kinds = l ? [...new Set(l.steps.map((s) => KIND[s.type]).filter(Boolean))] : [];
+        const kinds = l ? ["Worked examples", ...new Set(l.steps.map((s) => KIND[s.type]).filter(Boolean))] : [];
         return (
           <section key={u} id={`unit-${i + 1}`} className="unit">
             <div className="head">
@@ -90,7 +90,7 @@ export function CourseUnits({ course }: { course: Course; color?: string }) {
                 <span style={{ display: "grid" }}>
                   <b>{l.title}</b>
                   <span className="sub">
-                    {l.minutes} min · {l.steps.length} steps{kinds.length ? ` · ${kinds.join(", ")}` : ""}
+                    {l.minutes} min{kinds.length ? ` · ${kinds.join(", ")}` : ""}
                   </span>
                 </span>
               </Link>

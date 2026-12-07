@@ -13,7 +13,7 @@ export default function LearnPage() {
         <div className="wrap">
           <h1>All courses</h1>
           <p className="lead" style={{ marginTop: 8 }}>
-            {COURSES.length} courses from age 5 to the office. Jump into anything, or let <Link href="/start">For You</Link> pick a path.
+            {COURSES.length} courses, from your first prompt to agents in production. Jump into anything, or let <Link href="/start">Find a path</Link> pick for you.
           </p>
         </div>
       </section>

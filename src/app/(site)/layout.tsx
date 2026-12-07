@@ -10,7 +10,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <div className="wrap" style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", fontSize: 14 }}>
           <div>
             <b style={{ color: "#fff", fontSize: 18 }}>Sparkpath</b>
-            <p style={{ marginTop: 6 }}>Free lessons on using AI, from age 5 to the office. Everything runs in your browser.</p>
+            <p style={{ marginTop: 6 }}>Hands-on lessons on using AI well, for school, college and work. Kids mode for younger learners.</p>
           </div>
           {[
             ["Learn", [["/learn", "All courses"], ["/learn?s=kids", "Kids"], ["/start", "Find my path"], ["/me", "My progress"]]],
