@@ -32,3 +32,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Each browser's anonymous ID is the user ID; the module's record is a sealed httpOnly cookie (`src/lib/server/publik-session.ts`).
 - Server env: `PUBLIK_APP_TOKEN`, `PUBLIK_INSTALL_SECRET` (never in a browser bundle).
 - Live classes: `src/app/api/class/route.ts` keeps classes and members in a private Vercel Blob store (`BLOB_READ_WRITE_TOKEN`). Only SHA-256 hashes of the teacher's and members' keys are stored; the keys live in synced browser storage (`sparkpath:class`, `sparkpath:seats`).
+
+## Lesson depth
+A full lesson (built server-side in `src/content/lessons/full.ts`) is: goals, first card, deep-dive cards
+(`src/content/deep/`), worked examples, activities, practice, recap. Check with `npx tsx scripts/check-deep.ts`,
+`npx tsx scripts/check-extras.ts`, and see the thinnest lessons with `npx tsx scripts/audit-depth.ts 30`.
+New lessons should have 150+ words of card teaching (kids: 50+) or a deep-dive entry.

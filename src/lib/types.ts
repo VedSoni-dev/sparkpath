@@ -77,6 +77,9 @@ export type Step =
   | { type: "celebrate"; badge: string; xp: number; line: string };
 
 /** Extra teaching for one lesson, merged into its steps (src/content/extras). */
+/** Longer teaching cards ("deep dives") added after a lesson's first card, keyed course/lesson. */
+export type DeepCard = Extract<Step, { type: "card" }>;
+
 export type LessonExtra = {
   hook: string;
   goals: string[];

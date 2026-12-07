@@ -1,4 +1,4 @@
-import type { Lesson, LessonExtra, Step } from "@/lib/types";
+import type { DeepCard, Lesson, LessonExtra, Step } from "@/lib/types";
 import { PHASE1 } from "./phase1";
 import { KIDS_A } from "./kids-a";
 import { EXPLORERS } from "./explorers";
@@ -40,16 +40,17 @@ for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, 
  * Builds a full lesson the way a school lesson runs: goals, teach, two worked examples, the lesson's activities,
  * one more worked example in a new setting, a check for understanding, then a summary.
  */
-export function withExtra(lesson: Lesson, x: LessonExtra | undefined): Lesson {
-  if (!x) return lesson;
+export function withExtra(lesson: Lesson, x: LessonExtra | undefined, deep: DeepCard[] = []): Lesson {
   const body = lesson.steps.filter((s) => s.type !== "celebrate");
   const end = lesson.steps.filter((s) => s.type === "celebrate");
   const firstCard = body.findIndex((s) => s.type === "card");
   const cut = firstCard >= 0 ? firstCard + 1 : 0;
+  if (!x) return { ...lesson, steps: [...body.slice(0, cut), ...deep, ...body.slice(cut), ...lesson.steps.filter((s) => s.type === "celebrate")] };
   const [e1, e2, ...more] = x.examples;
   const steps: Step[] = [
     { type: "goals", hook: x.hook, goals: x.goals },
     ...body.slice(0, cut),
+    ...deep,
     ...[e1, e2].filter((e) => !!e),
     ...body.slice(cut),
     ...more,
