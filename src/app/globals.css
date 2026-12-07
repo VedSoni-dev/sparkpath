@@ -431,3 +431,20 @@ iframe.preview { width: 100%; height: 100%; min-height: 300px; border: 0; backgr
 .xg-result { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
 @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .xg-par { color: var(--mute); font-size: 13px; }
+
+/* School-style lesson steps: goals, worked examples, recap */
+.pop-in { animation: pop .25s ease-out both; }
+.goals-box { padding: 18px 20px; }
+.goals-box ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 8px; font-size: 17px; line-height: 1.45; }
+.ex-setup { padding: 16px 18px; font-size: 17px; line-height: 1.5; background: var(--panel); border-left: 5px solid var(--blue); margin-bottom: 14px; }
+.ex-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.ex-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 16px; line-height: 1.5; }
+.ex-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--blue-l); color: var(--blue-d); }
+.ex-take { padding: 14px 18px; border-radius: 12px; background: var(--sun-l); border: 1px solid #f3d27a; margin-top: 4px; }
+.ex-take b { display: block; margin-bottom: 4px; }
+.ex-take p { margin: 0; line-height: 1.5; }
+.recap-points { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; font-size: 17px; line-height: 1.5; }
+.recap-vocab { padding: 16px 18px; margin-bottom: 14px; }
+.recap-vocab dl { margin: 10px 0 0; display: grid; gap: 10px; }
+.recap-vocab dt { font-weight: 800; }
+.recap-vocab dd { margin: 2px 0 0; color: var(--mute); line-height: 1.45; }

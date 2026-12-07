@@ -10,7 +10,7 @@ import { reloaders } from "./local";
  * plus one when the tab is hidden if there's something new.
  */
 const PROGRESS = "sparkpath:v1";
-const SYNCED = [PROGRESS, "sparkpath:parents", "sparkpath:class", "sparkpath:drafts"] as const;
+const SYNCED = [PROGRESS, "sparkpath:parents", "sparkpath:class", "sparkpath:drafts", "sparkpath:seats"] as const;
 const META = "sparkpath:sync";
 const QUIET_MS = 45_000;
 const MIN_GAP_MS = 10 * 60_000;

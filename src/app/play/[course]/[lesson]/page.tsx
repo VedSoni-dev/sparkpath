@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { courseBySlug, isKids } from "@/content/catalog";
+import { fullLesson } from "@/content/lessons/full";
 import { LESSONS, lessonFor, lessonId, lessonsFor } from "@/content/lessons/index";
 import { LessonPlayer } from "@/components/LessonPlayer";
 
@@ -16,10 +17,10 @@ export async function generateMetadata({ params }: PageProps<"/play/[course]/[le
 export default async function PlayPage({ params }: PageProps<"/play/[course]/[lesson]">) {
   const { course: cs, lesson: ls } = await params;
   const course = courseBySlug(cs);
-  const lesson = lessonFor(cs, ls);
+  const lesson = fullLesson(cs, ls);
   if (!course || !lesson) notFound();
   const all = lessonsFor(cs);
-  const next = all[all.indexOf(lesson) + 1];
+  const next = all[all.findIndex((l) => l.slug === ls) + 1];
   return (
     <LessonPlayer
       lesson={lesson}

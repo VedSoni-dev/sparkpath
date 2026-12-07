@@ -68,7 +68,24 @@ export type Step =
       /** Each run is one input walked through the graph: node ids in order, with a state line per node. */
       runs: { label: string; path: string[]; state?: string[]; result: string }[];
     }
+  /** Opening of a lesson: a hook question and what the learner will be able to do by the end. */
+  | { type: "goals"; hook: string; goals: string[] }
+  /** A worked example: one real situation, solved step by step (revealed one step at a time), with the lesson it teaches. */
+  | { type: "example"; title: string; context: string; setup: string; steps: string[]; takeaway: string }
+  /** Close of a lesson: the main points, key words, and one thing to try. */
+  | { type: "recap"; points: string[]; vocab?: { term: string; def: string }[]; tryIt?: string }
   | { type: "celebrate"; badge: string; xp: number; line: string };
+
+/** Extra teaching for one lesson, merged into its steps (src/content/extras). */
+export type LessonExtra = {
+  hook: string;
+  goals: string[];
+  examples: Extract<Step, { type: "example" }>[];
+  practice: Step[];
+  recap: string[];
+  vocab: { term: string; def: string }[];
+  tryIt?: string;
+};
 
 export type TraceKind = "user" | "think" | "call" | "result" | "guard" | "error" | "human" | "final";
 export type NodeKind = "start" | "end" | "llm" | "tool" | "router" | "human" | "guard" | "state";

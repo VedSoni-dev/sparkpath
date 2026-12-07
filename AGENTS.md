@@ -31,3 +31,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Module: `src/lib/server/publik.server.ts` (hosted web app). Gate: `src/proxy.ts` runs `ensureUser` before every page.
 - Each browser's anonymous ID is the user ID; the module's record is a sealed httpOnly cookie (`src/lib/server/publik-session.ts`).
 - Server env: `PUBLIK_APP_TOKEN`, `PUBLIK_INSTALL_SECRET` (never in a browser bundle).
+- Live classes: `src/app/api/class/route.ts` keeps classes and members in a private Vercel Blob store (`BLOB_READ_WRITE_TOKEN`). Only SHA-256 hashes of the teacher's and members' keys are stored; the keys live in synced browser storage (`sparkpath:class`, `sparkpath:seats`).

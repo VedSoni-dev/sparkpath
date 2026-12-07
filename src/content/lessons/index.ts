@@ -1,4 +1,4 @@
-import type { Lesson } from "@/lib/types";
+import type { Lesson, LessonExtra, Step } from "@/lib/types";
 import { PHASE1 } from "./phase1";
 import { KIDS_A } from "./kids-a";
 import { EXPLORERS } from "./explorers";
@@ -25,6 +25,33 @@ for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, 
     LESSONS[course] = merged.filter((l) => !seen.has(l.slug) && seen.add(l.slug)).sort((a, b) => a.unit - b.unit);
   }
 }
+
+/**
+ * Builds a full lesson the way a school lesson runs: goals, teach, two worked examples, the lesson's activities,
+ * one more worked example in a new setting, a check for understanding, then a summary.
+ */
+export function withExtra(lesson: Lesson, x: LessonExtra | undefined): Lesson {
+  if (!x) return lesson;
+  const body = lesson.steps.filter((s) => s.type !== "celebrate");
+  const end = lesson.steps.filter((s) => s.type === "celebrate");
+  const firstCard = body.findIndex((s) => s.type === "card");
+  const cut = firstCard >= 0 ? firstCard + 1 : 0;
+  const [e1, e2, ...more] = x.examples;
+  const steps: Step[] = [
+    { type: "goals", hook: x.hook, goals: x.goals },
+    ...body.slice(0, cut),
+    ...[e1, e2].filter((e) => !!e),
+    ...body.slice(cut),
+    ...more,
+    ...x.practice,
+    { type: "recap", points: x.recap, vocab: x.vocab, tryIt: x.tryIt },
+    ...end,
+  ];
+  return { ...lesson, steps };
+}
+/** Rough length of the school-style teaching every lesson gets (see withExtra), for course pages that list minutes. */
+const EXTRA_MINUTES = 8;
+for (const [course, list] of Object.entries(LESSONS)) LESSONS[course] = list.map((l) => ({ ...l, minutes: l.minutes + EXTRA_MINUTES }));
 
 export const lessonsFor = (course: string) => LESSONS[course] ?? [];
 export const lessonFor = (course: string, lesson: string) => lessonsFor(course).find((l) => l.slug === lesson);

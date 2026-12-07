@@ -92,3 +92,6 @@ export function setProfile(profile: Profile) {
 export function resetProgress() {
   write(EMPTY);
 }
+
+/** Current progress outside React. */
+export const readProgress = (): Progress => read();

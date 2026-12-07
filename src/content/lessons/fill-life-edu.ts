@@ -598,19 +598,20 @@ export const FILL_LIFE_EDU: Record<string, Lesson[]> = {
     lesson("reading-the-dashboard", "Reading the dashboard", 2, 8, [
       card("The progress grid at a glance", [
         "On your teacher page at /teach, the Progress tab shows one grid per assigned course. Each row is a learner, each column is a lesson (L1, L2, and so on), and the last column shows the percent done.",
-        "Each cell shows done, started or not started, with a small legend under the grid. Until class accounts with Sign in with publik are switched on, the grid shows sample learners so you can learn how it reads.",
+        "A filled cell means that lesson is done. The Last seen column shows when the learner's progress last arrived. Students appear once they sign in and join with your 6-character code, and progress arrives a few seconds after each lesson they finish.",
+        "You see first names and which lessons in your assigned courses are done. Nothing else from a student's account is shared with you.",
       ], "think"),
-      quiz("Most of the class has L1 and L2 done, but almost everyone is stuck on \"started\" at L3. What does that suggest?", [
+      quiz("A week in, most of the class has L1 and L2 done, but almost nobody has finished L3. What does that suggest?", [
         "L3 may need a class walkthrough or more time",
         "The students are not trying",
         "Delete the course and assign another",
-      ], 0, "A whole column stuck at started points to the lesson, not individuals. Try it yourself and introduce it together."),
+      ], 0, "A whole empty column points to the lesson, not individuals. Try it yourself and introduce it together."),
       sort("What does the pattern suggest?", ["Check in with one student", "Adjust for the whole class"], [
         ["One learner has not started anything", 0],
         ["Every row stops at the same lesson", 1],
         ["One learner is far ahead of everyone", 0],
         ["Nobody has opened the newest course", 1],
-        ["A learner started L1 days ago but never finished", 0],
+        ["A learner was last seen two weeks ago", 0],
       ], "Single rows tell you about a student. Whole columns tell you about the lesson or the plan."),
       quiz("Where do you add or remove a course from the grid?", [
         "The Assignments tab on /teach",

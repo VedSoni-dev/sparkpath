@@ -22,7 +22,7 @@ export function checkContent(src: Record<string, Lesson[]>): { n: number; errors
       if (l.unit < 0 || l.unit >= course.units.length) errors.push(`${at}: unit ${l.unit} out of range (0-${course.units.length - 1})`);
       if (units.has(l.unit)) errors.push(`${at}: two lessons for unit ${l.unit}`);
       units.add(l.unit);
-      if (l.steps.length < 3 || l.steps.length > 9) errors.push(`${at}: ${l.steps.length} steps (want 3-9)`);
+      if (l.steps.length < 3 || l.steps.length > 9) errors.push(`${at}: ${l.steps.length} base steps (want 3-9)`);
       if (l.steps[l.steps.length - 1]?.type !== "celebrate") errors.push(`${at}: last step must be celebrate`);
       l.steps.forEach((s, i) => {
         const w = `${at} step ${i}`;

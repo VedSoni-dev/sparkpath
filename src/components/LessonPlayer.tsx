@@ -9,9 +9,13 @@ import { Confetti } from "./Confetti";
 import { Sparky } from "./Sparky";
 import { MazeStep, MissionStep } from "./steps2";
 import { GraphStep, TraceStep } from "./steps3";
+import { ExampleStep, GoalsStep, RecapStep } from "./steps4";
 import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, SortStep, TokensStep, type Report } from "./steps";
 
 type Status = { state: "good" | "bad" | "pending"; feedback?: string };
+
+/** Steps that just teach: no green "correct" footer. */
+const QUIET = new Set<string>(["card", "tokens", "goals", "example", "recap"]);
 
 export function LessonPlayer({
   lesson,
@@ -118,6 +122,9 @@ export function LessonPlayer({
           {step.type === "maze" && <MazeStep step={step} {...props} />}
           {step.type === "trace" && <TraceStep step={step} {...props} />}
           {step.type === "graph" && <GraphStep step={step} {...props} />}
+          {step.type === "goals" && <GoalsStep step={step} {...props} />}
+          {step.type === "example" && <ExampleStep step={step} {...props} />}
+          {step.type === "recap" && <RecapStep step={step} {...props} />}
           {step.type === "celebrate" && (
             <div className="celebrate">
               <Confetti />
@@ -132,9 +139,9 @@ export function LessonPlayer({
         )}
       </main>
 
-      <div className={`footer-bar ${status.state === "good" && step.type !== "card" && step.type !== "tokens" ? "good" : status.state === "bad" ? "bad" : ""}`}>
+      <div className={`footer-bar ${status.state === "good" && !QUIET.has(step.type) ? "good" : status.state === "bad" ? "bad" : ""}`}>
         <div className="feedback" aria-live="polite">
-          {step.type !== "card" && step.type !== "celebrate" && status.feedback}
+          {(step.type === "tokens" || !QUIET.has(step.type)) && step.type !== "celebrate" && status.feedback}
         </div>
         {last ? (
           <div className="row">
