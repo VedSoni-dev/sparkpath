@@ -17,7 +17,7 @@ for (const [c, ls] of Object.entries(LESSONS)) for (const l of ls) {
   const base = words(l.steps);
   const teach = words(full.steps.filter((s) => s.type === "card"));
   const flags: string[] = [];
-  if (!x) flags.push("no-extras");
+  if (!x && l.slug !== "capstone") flags.push("no-extras");
   if (teach < (kids.has(c) ? 40 : 120)) flags.push(`thin-cards(${teach})`);
   if (l.steps.filter((s) => s.type !== "celebrate").length < 4) flags.push("few-base-steps");
   if (x && x.examples.some((e) => words(e.steps) < 30)) flags.push("short-example");

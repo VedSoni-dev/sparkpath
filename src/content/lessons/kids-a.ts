@@ -732,6 +732,20 @@ export const KIDS_A: Record<string, Lesson[]> = {
           explain: "Colour and light words change how a picture feels.",
         },
         {
+          type: "compare",
+          title: "Same cabin, two moods",
+          a: { label: "Warm", prompt: "a cabin in the woods, golden sunset light", reply: "A cabin glowing orange, with long warm shadows. It feels like someone is about to light a fire and make hot chocolate." },
+          b: { label: "Cool", prompt: "a cabin in the woods, misty blue moonlight", reply: "The same cabin, but silver and blue. Fog hangs between the trees. It feels quiet and a little spooky." },
+          takeaway: "Only the light and colour words changed, and the whole feeling of the picture changed with them.",
+        },
+        {
+          type: "quiz",
+          question: "You want your dragon picture to feel friendly, not scary. Which words help most?",
+          options: ["warm sunny colours and a bright meadow", "dark stormy sky and red glowing eyes", "just a dragon, with no colour words"],
+          answer: 0,
+          explain: "Warm, bright words make a picture feel friendly. Dark, stormy words make it feel scary. With no mood words at all, the AI has to guess.",
+        },
+        {
           type: "picture",
           goal: "Describe a scene and add a colour or mood word, like golden, cosy, misty or moonlit.",
           chips: false,

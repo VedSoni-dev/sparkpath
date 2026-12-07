@@ -164,6 +164,9 @@ a.ccard:hover { box-shadow: 0 4px 14px var(--shadow); border-color: color-mix(in
 .side .num.done { background: var(--blue); border-color: var(--blue); color: #fff; }
 .unit { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: 18px 20px; display: grid; gap: 10px; scroll-margin-top: 80px; }
 .unit + .unit { margin-top: 14px; }
+.unit.final { border: 2px solid var(--ink); background: var(--sun-l); }
+.unit.final .eyebrow { color: var(--ink); }
+.course-cap { margin: 12px 0 0; max-width: 60ch; font-size: 17px; line-height: 1.45; padding: 10px 14px; border-left: 4px solid var(--sun); background: rgba(255,255,255,.55); border-radius: 0 6px 6px 0; }
 .unit .head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
 .unit .les { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; background: var(--card); text-decoration: none; }
 .unit .les:hover { background: var(--blue-l); }

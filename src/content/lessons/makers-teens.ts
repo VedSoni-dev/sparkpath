@@ -442,6 +442,30 @@ export const MAKERS_TEENS: Record<string, Lesson[]> = {
           ],
           explain: "Match the tool to the job: numbers, places or pictures.",
         },
+        {
+          type: "card",
+          title: "A tool is only as good as what you give it",
+          mood: "think",
+          body: [
+            "A calculator never makes a sum mistake, but if the agent types 21 stickers instead of 12, the answer is still wrong. A map finds a fast route, but only to the place you asked for.",
+            "So a good agent checks two things: did I pick the right tool, and did I give it the right information? You can check the same way when you watch an agent work.",
+          ],
+          example: [
+            { label: "Right tool, wrong input", text: "The agent uses the map, but types \"Park Road\" when you meant \"Park Lane\". Fast route, wrong place." },
+            { label: "Right tool, right input", text: "The agent uses the calculator with 12 stickers at 50p each and gets £6." },
+          ],
+        },
+        {
+          type: "quiz",
+          question: "An agent must plan a picnic: the way to the park, and what the snacks will cost. What should it do?",
+          options: [
+            "Use the map for the way there and the calculator for the cost",
+            "Use the paint tool to draw the way there and write the cost",
+            "Guess both answers, because tools take too long to use",
+          ],
+          answer: 0,
+          explain: "Two jobs, two tools. The map is built for places and the calculator for numbers. Guessing or drawing would look finished but could be wrong.",
+        },
         { type: "maze", level: 4 },
         done("Tool Picker", 25, "You matched tools to jobs."),
       ],

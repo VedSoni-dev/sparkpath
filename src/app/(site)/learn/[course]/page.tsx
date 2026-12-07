@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BANDS, COURSES, courseBySlug, subjectById } from "@/content/catalog";
 import { lessonsFor } from "@/content/lessons/index";
+import { CAPSTONES } from "@/content/capstones";
 import { CourseMeter, CourseSidebar, CourseUnits } from "@/components/CourseUnits";
 import { CourseCard } from "@/components/CourseCard";
 import { Sparky } from "@/components/Sparky";
@@ -28,6 +29,7 @@ export default async function CoursePage({ params }: PageProps<"/learn/[course]"
   const subject = subjectById(course.subject);
   const band = course.band ? BANDS.find((b) => b.id === course.band) : null;
   const lessons = lessonsFor(course.slug);
+  const cap = CAPSTONES[course.slug];
   const related = COURSES.filter((c) => c.subject === course.subject && c.slug !== course.slug && (!course.band || c.band === course.band)).slice(0, 3);
   const kids = course.subject === "kids" && course.band !== "teens";
 
@@ -57,6 +59,11 @@ export default async function CoursePage({ params }: PageProps<"/learn/[course]"
             <p className="lead" style={{ marginTop: 8 }}>
               {course.units.length} units · hands-on with {course.widget} · {course.level}
             </p>
+            {cap && (
+              <p className="course-cap">
+                <b>You&apos;ll finish by making {cap.name}.</b> {cap.hook}
+              </p>
+            )}
             {lessons[0] && (
               <Link className="btn white" style={{ marginTop: 14 }} href={`/play/${course.slug}/${lessons[0].slug}`}>
                 Start course

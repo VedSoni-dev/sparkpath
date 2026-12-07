@@ -7,7 +7,7 @@ import { useProgress } from "@/lib/progress";
 
 const KIND: Partial<Record<Step["type"], string>> = {
   chat: "Live chat", makeover: "Prompt makeover", compare: "Side by side", picture: "Picture Maker", sort: "Sorting game",
-  tokens: "Token slicer", mission: "Lab mission", maze: "Robot maze", quiz: "Quiz",
+  tokens: "Token slicer", mission: "Lab mission", maze: "Robot maze", quiz: "Quiz", build: "Game Studio build", project: "Make it, part by part",
 };
 
 function Check() {
@@ -70,12 +70,13 @@ export function CourseUnits({ course }: { course: Course; color?: string }) {
       {course.units.map((u, i) => {
         const l = lessons.find((x) => x.unit === i);
         const done = l && p.done[lessonId(course.slug, l.slug)];
-        const kinds = l ? ["Worked examples", ...new Set(l.steps.map((s) => KIND[s.type]).filter(Boolean))] : [];
+        const final = l?.slug === "capstone";
+        const kinds = l ? [...(final ? [] : ["Worked examples"]), ...new Set(l.steps.map((s) => KIND[s.type]).filter(Boolean))] : [];
         return (
-          <section key={u} id={`unit-${i + 1}`} className="unit">
+          <section key={u} id={`unit-${i + 1}`} className={`unit${final ? " final" : ""}`}>
             <div className="head">
               <div>
-                <span className="eyebrow">Unit {i + 1}</span>
+                <span className="eyebrow">{final ? "Final project" : `Unit ${i + 1}`}</span>
                 <h3 style={{ marginTop: 2 }}>{u}</h3>
               </div>
               {l && (
