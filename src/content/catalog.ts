@@ -10,6 +10,7 @@ export const SUBJECTS: Subject[] = [
   { id: "build", name: "Builders", color: "#15183a", who: "Coding with AI: IDEs, agents, MCP" },
   { id: "eng", name: "Agent Engineering", color: "#0b7a5c", who: "Developers shipping agents: loops, graphs, sandboxes, guardrails" },
   { id: "field", name: "AI in Your Field", color: "#c8106f", who: "Finance, Excel, law, medicine, science, marketing and more: how each discipline really uses AI" },
+  { id: "games", name: "Game Studio", color: "#e85d04", who: "Make real games with a coding agent, in your browser" },
   { id: "how", name: "How AI Works", color: "#c99a00", who: "Curious people, no math" },
   { id: "society", name: "AI and Society", color: "#5b6478", who: "Ethics, safety and the future" },
 ];
@@ -52,6 +53,7 @@ export const COURSES: Course[] = [
   // Kids: Makers
   c("Build a Bot", "kids", "Makers", "Name and personality|Rules: always and never|Give it knowledge|Test it with friends|Fix what breaks", "Block Bot", "makers"),
   c("Make a Game with AI", "kids", "Makers", "Describe your game|Watch the AI build it|Change one thing at a time|Squash bugs by explaining|Publish to the class arcade", "Code Lab (kids)", "makers"),
+  c("Game Studio Jr", "kids", "Makers", "Describe it, build it|Make it move|Add a score|Make it yours with sliders|Share it with a grown-up", "Game Studio", "makers"),
   c("My First Agent", "kids", "Makers", "Plans and steps|Tools: calculator, map, paint|Agent maze race|When agents get stuck|Agents need permission", "Agent Maze", "makers"),
   c("Comic Creator", "kids", "Makers", "Plan your panels|Keep a character the same|Speech bubbles|Print your comic", "Picture Maker", "makers"),
   c("AI Music and Voices", "kids", "Makers", "Describe a beat|Write lyrics together|Voice clones need permission", "Beat Describer", "makers"),
@@ -109,6 +111,10 @@ export const COURSES: Course[] = [
   c("Evals: Does It Actually Work?", "build", "Advanced", "Test sets|Code graders|AI graders and rubrics|Regression checks|Comparing models", "Eval Runner"),
   c("AI Security", "build", "Advanced", "Prompt injection|Data leaks|Tool permissions|Sandboxing agents|Red-teaming your app", "Injection Game"),
   c("Ship It", "build", "Intermediate", "Deploying|Environment variables and keys|Rate limits and costs|Monitoring|Getting users", "Code Lab"),
+  // Game Studio
+  c("Your First Real Game", "games", "Beginner", "How games actually work|Plan it with an agent|Player and controls|Collisions, score and game over|Juice: feel, sound and polish|Playtest and ship", "Game Studio"),
+  c("Build a Platformer with an Agent", "games", "Intermediate", "Gravity and jumping|Levels as data|Enemies and hazards|Camera and bigger worlds|Menus, saving and polish", "Game Studio"),
+  c("Making AI-Powered Games", "games", "Intermediate", "What AI adds to a game|Characters that talk|AI as level designer|AI as judge and game master|Safe, fast and fair AI|Ship your AI game", "Game Studio"),
   // How AI works
   c("How Chatbots Think", "how", "Beginner", "Tokens|Predicting the next word|Training vs using|Why it sounds so sure|Context windows", "Token Slicer"),
   c("Models and Modes", "how", "Beginner", "Big vs small models|Reasoning models|Images, audio and video|Open vs closed models|AI on your own device", "Model Compare"),

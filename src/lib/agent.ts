@@ -54,11 +54,25 @@ export class Agent {
       onEvent: (e: AgentEvent) => void;
       approve: Approver;
       kids?: boolean;
+      /** Relay route; Game Studio uses /api/studio. */
+      endpoint?: string;
+      maxTurns?: number;
+      /** Max characters of one tool result sent back to the model. */
+      resultLimit?: number;
+      /** Pause before each tool runs, so learners can follow along. */
+      stepDelay?: number;
     },
   ) {}
 
+  private stopped = false;
+
   reset() {
     this.history = [];
+  }
+
+  /** Ends the current run after the step in progress. */
+  stop() {
+    this.stopped = true;
   }
 
   private async exec(name: string, args: Record<string, unknown>): Promise<{ ok: boolean; result: unknown }> {
@@ -73,7 +87,7 @@ export class Agent {
       this.opts.onEvent({ kind: "denied", name });
       return { ok: false, result: { error: "The user denied this action." } };
     }
-    await wait(350);
+    await wait(this.opts.stepDelay ?? 350);
     try {
       const result = await tool.run(args);
       this.opts.onEvent({ kind: "result", name, result });
@@ -86,15 +100,21 @@ export class Agent {
   }
 
   async send(text: string): Promise<void> {
+    this.stopped = false;
     this.opts.onEvent({ kind: "user", text });
     this.history.push({ role: "user", content: text });
     const tools = this.opts.tools();
     const defs = tools.map((t) => ({ type: "function" as const, function: { name: t.name, description: t.description, parameters: t.parameters } }));
 
-    for (let turn = 0; turn < 8; turn++) {
+    for (let turn = 0; turn < (this.opts.maxTurns ?? 8); turn++) {
+      if (this.stopped) {
+        this.history.push({ role: "user", content: "(The learner pressed Stop. Wait for their next message.)" });
+        this.opts.onEvent({ kind: "assistant", text: "Stopped. Tell me what to do next." });
+        return;
+      }
       let data: { demo?: boolean; content?: string | null; tool_calls?: ToolCallT[]; error?: string; message?: string; planUrl?: string };
       try {
-        const res = await fetch("/api/agent", {
+        const res = await fetch(this.opts.endpoint ?? "/api/agent", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ system: this.opts.system(), messages: this.history, tools: defs, kids: this.opts.kids }),
@@ -127,7 +147,7 @@ export class Agent {
           args = JSON.parse(c.function.arguments || "{}");
         } catch {}
         const { result } = await this.exec(c.function.name, args);
-        this.history.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(result).slice(0, 12000) });
+        this.history.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(result).slice(0, this.opts.resultLimit ?? 12000) });
       }
     }
     this.opts.onEvent({ kind: "assistant", text: "I stopped after several steps. Try a more specific request." });

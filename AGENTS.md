@@ -38,3 +38,10 @@ A full lesson (built server-side in `src/content/lessons/full.ts`) is: goals, fi
 (`src/content/deep/`), worked examples, activities, practice, recap. Check with `npx tsx scripts/check-deep.ts`,
 `npx tsx scripts/check-extras.ts`, and see the thinnest lessons with `npx tsx scripts/audit-depth.ts 30`.
 New lessons should have 150+ words of card teaching (kids: 50+) or a deep-dive entry.
+
+## Game Studio
+
+- `/studio` lives in `src/components/studio/` and `src/lib/studio/`. Templates are in `templates.ts`; `bundle.ts` turns files into one page for the sandboxed iframe (`sandbox="allow-scripts allow-pointer-lock"`, no same-origin).
+- The iframe talks to the page only through `postMessage` with `{__studio:1}`: console, errors (line numbers corrected per file), saves, and `sparkpath.ai()` calls, which go to `/api/game-ai`. Exported games get a stub that rejects with "In-game AI only works inside Sparkpath Game Studio."
+- The agent runs through `/api/studio` with the `code` model tier; its tools are list/read/write/edit/delete file and run_game. Delete always asks first.
+- A lesson `build` step stores a mission (`sparkpath:studio-mission`) and opens `/studio?mission=1`. Keep checklists 2 to 6 items and prompts 1 to 4.

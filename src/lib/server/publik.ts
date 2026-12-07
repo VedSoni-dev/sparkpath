@@ -19,6 +19,8 @@ async function currentKey(): Promise<string> {
 export const MODELS = {
   kids: process.env.PUBLIK_MODEL_KIDS || "publik-fast",
   chat: process.env.PUBLIK_MODEL_CHAT || "publik-balanced",
+  /** Game Studio's coding agent writes whole files, so it gets the strongest tier. */
+  code: process.env.PUBLIK_MODEL_CODE || "publik-smart",
   grader: process.env.PUBLIK_MODEL_GRADER || "publik-fast",
   image: process.env.PUBLIK_IMAGE_MODEL || "",
 };
@@ -37,13 +39,13 @@ export class PublikError extends Error {
   }
 }
 
-async function call(path: string, body: unknown): Promise<unknown> {
+async function call(path: string, body: unknown, timeoutMs = 60_000): Promise<unknown> {
   const KEY = await currentKey();
   const res = await fetch(`${BASE}${path}`, {
     method: "POST",
     headers: { authorization: `Bearer ${KEY}`, "content-type": "application/json" },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   const data = (await res.json().catch(() => ({}))) as {
     error?: { message?: string; plan_embed_url?: string; embed_url?: string; top_up_url?: string; why?: string; features?: string[] };
@@ -110,8 +112,8 @@ export type AgentMsg =
 export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
 export type ToolDef = { type: "function"; function: { name: string; description: string; parameters: Record<string, unknown> } };
 
-export async function agentTurn(model: string, messages: AgentMsg[], tools: ToolDef[], maxTokens = 1200) {
-  const data = (await call("/chat/completions", { model, messages, tools: tools.length ? tools : undefined, max_tokens: maxTokens })) as {
+export async function agentTurn(model: string, messages: AgentMsg[], tools: ToolDef[], maxTokens = 1200, timeoutMs = 60_000) {
+  const data = (await call("/chat/completions", { model, messages, tools: tools.length ? tools : undefined, max_tokens: maxTokens }, timeoutMs)) as {
     choices?: { message?: { content?: string | null; tool_calls?: ToolCall[] } }[];
   };
   const m = data.choices?.[0]?.message ?? {};

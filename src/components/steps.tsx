@@ -67,6 +67,10 @@ function PlanNotice({ message, planUrl }: { message: string; planUrl?: string })
 }
 
 /* ---------- card ---------- */
+/** Card examples that are code (a file name label, or code-looking text) show as code, not as a quote. */
+const isCode = (label: string, text: string) =>
+  /\.(js|ts|tsx|py|html|css|json|sql)\b|console|code|terminal|log/i.test(label) || /[{};]\s*$|=>|^\s*(const|let|function|if|for|import|def|SELECT)\b/m.test(text);
+
 export function CardStep({ step, kids, report }: Props<"card">) {
   useEffect(() => {
     report("good");
@@ -86,7 +90,11 @@ export function CardStep({ step, kids, report }: Props<"card">) {
           {step.example.map((e) => (
             <div key={e.label} className="panel" style={{ padding: 16 }}>
               <span className="tag">{e.label}</span>
-              <p style={{ margin: "8px 0 0", fontWeight: 700 }}>&ldquo;{e.text}&rdquo;</p>
+              {isCode(e.label, e.text) ? (
+                <pre className="code-ex">{e.text}</pre>
+              ) : (
+                <p style={{ margin: "8px 0 0", fontWeight: 700 }}>&ldquo;{e.text}&rdquo;</p>
+              )}
             </div>
           ))}
         </div>

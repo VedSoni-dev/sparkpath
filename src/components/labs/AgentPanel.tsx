@@ -22,7 +22,9 @@ export function useWorld<T>(init: () => T) {
 
 type Pending = { name: string; args: Record<string, unknown>; resolve: (ok: boolean) => void };
 
-export function useAgent(opts: { system: () => string; tools: () => ToolSpec[]; demo: DemoPlanner; kids?: boolean }) {
+type AgentConfig = { endpoint?: string; maxTurns?: number; resultLimit?: number; stepDelay?: number };
+
+export function useAgent(opts: { system: () => string; tools: () => ToolSpec[]; demo: DemoPlanner; kids?: boolean; config?: AgentConfig }) {
   const [events, setEvents] = useState<AgentEvent[]>([]);
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -38,6 +40,7 @@ export function useAgent(opts: { system: () => string; tools: () => ToolSpec[]; 
       tools: () => optsRef.current.tools(),
       demo: (t, c) => optsRef.current.demo(t, c),
       kids: optsRef.current.kids,
+      ...optsRef.current.config,
       onEvent: (e) => setEvents((l) => [...l, e]),
       approve: (name, args) => new Promise<boolean>((resolve) => setPending({ name, args, resolve })),
     }));
@@ -58,7 +61,11 @@ export function useAgent(opts: { system: () => string; tools: () => ToolSpec[]; 
     getAgent().reset();
     setEvents([]);
   };
-  return { events, busy, pending, send, answer, reset };
+  const stop = () => {
+    agentRef.current?.stop();
+    if (pending) answer(false);
+  };
+  return { events, busy, pending, send, answer, reset, stop };
 }
 
 const short = (v: unknown, n = 140) => {

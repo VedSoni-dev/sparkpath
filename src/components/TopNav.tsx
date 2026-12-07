@@ -11,6 +11,7 @@ import { Sparky } from "./Sparky";
 
 const STD = [
   ["/learn", "Courses"],
+  ["/studio", "Game Studio"],
   ["/labs", "Labs"],
   ["/start", "Find a path"],
   ["/teach", "Teachers"],
@@ -18,6 +19,7 @@ const STD = [
 ] as const;
 const KIDS = [
   ["/learn?s=kids", "Kids courses"],
+  ["/studio", "Make a game"],
   ["/me", "My stars"],
   ["/parents", "Grown-ups"],
 ] as const;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { LABS } from "@/content/labs";
 import { LabShell } from "@/components/labs/LabShell";
 
@@ -16,8 +16,9 @@ export async function generateMetadata({ params }: PageProps<"/labs/[lab]">): Pr
 
 export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
   const { lab: id } = await params;
+  if (id === "studio") redirect("/studio");
   const lab = LABS.find((x) => x.id === id);
-  if (!lab) notFound();
+  if (!lab || lab.id === "studio") notFound();
   return (
     <main>
       <section className="band phead" style={{ paddingBlock: 24 }}>

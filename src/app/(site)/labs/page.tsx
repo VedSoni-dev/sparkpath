@@ -16,7 +16,7 @@ export default function LabsPage() {
       <section className="band">
         <div className="wrap grid">
           {LABS.map((l) => (
-            <Link key={l.id} href={`/labs/${l.id}`} className="ccard">
+            <Link key={l.id} href={l.id === "studio" ? "/studio" : `/labs/${l.id}`} className="ccard">
               <span className="tag">{l.tag}</span>
               <h3>{l.name}</h3>
               <span className="sub">{l.what}</span>

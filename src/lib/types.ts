@@ -68,6 +68,8 @@ export type Step =
       /** Each run is one input walked through the graph: node ids in order, with a state line per node. */
       runs: { label: string; path: string[]; state?: string[]; result: string }[];
     }
+  /** Build in Game Studio: opens the studio on a starter game with a goal, prompts to try, and a checklist. */
+  | { type: "build"; title: string; template: "blank" | "dodge" | "platformer" | "shooter" | "ai-npc" | "ai-trivia"; goal: string; prompts: string[]; checklist: string[] }
   /** Opening of a lesson: a hook question and what the learner will be able to do by the end. */
   | { type: "goals"; hook: string; goals: string[] }
   /** A worked example: one real situation, solved step by step (revealed one step at a time), with the lesson it teaches. */

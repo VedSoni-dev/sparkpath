@@ -38,6 +38,8 @@ export const picture = (goal: string, hint: string, mustIncludeAny?: string[], c
 export const tokens = (title: string, sample: string, body: string): Step => ({ type: "tokens", title, sample, body });
 export const mission = (m: MissionId): Step => ({ type: "mission", mission: m });
 export const maze = (level: 1 | 2 | 3 | 4 | 5): Step => ({ type: "maze", level });
+/** Game Studio build: open `template`, do `goal`. `prompts` are example things to ask the agent; `checklist` the learner ticks off. */
+export const build = (title: string, template: Extract<Step, { type: "build" }>["template"], goal: string, prompts: string[], checklist: string[]): Step => ({ type: "build", title, template, goal, prompts, checklist });
 export const cel = (badge: string, xp: number, line: string): Step => ({ type: "celebrate", badge, xp, line });
 
 /**

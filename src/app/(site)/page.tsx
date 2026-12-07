@@ -27,6 +27,7 @@ const STARTS = [
 ];
 
 const LABS = [
+  { href: "/studio", name: "Game Studio", what: "Make a real game with a coding agent: editor, live preview, console and sliders." },
   { href: "/labs/office", name: "Office Sim", what: "A pretend company inbox, calendar and docs. Get an assistant to do real work." },
   { href: "/labs/mcp", name: "MCP Lab", what: "Plug tools into an assistant and watch every call it makes." },
   { href: "/labs/code", name: "Code Lab", what: "A live web page and a coding agent. Read the diff, then accept or reject." },
@@ -92,6 +93,25 @@ export default function Home() {
               ))}
             </div>
             <p style={{ marginTop: 18 }}><Link href="/learn" style={{ fontWeight: 800 }}>All {COURSES.length} courses</Link></p>
+          </div>
+        </section>
+
+        <section className="band studio-band">
+          <div className="wrap studio-band-in">
+            <div>
+              <span className="eyebrow">Game Studio</span>
+              <h2>Make a real game with a coding agent</h2>
+              <p className="lead">A code editor, a live preview, a console and a coding agent in your browser. Describe a change, read the diff, play it. The code is real JavaScript you can download and keep.</p>
+              <div className="row" style={{ gap: 10, marginTop: 14 }}>
+                <Link className="btn go" href="/studio">Open Game Studio</Link>
+                <Link className="btn" href="/learn/your-first-real-game">Start the course</Link>
+              </div>
+            </div>
+            <ul className="studio-band-list">
+              <li><b>Your First Real Game</b><span>Game loop, controls, collisions, juice, playtesting</span></li>
+              <li><b>Build a Platformer with an Agent</b><span>Gravity, levels as data, enemies, cameras</span></li>
+              <li><b>Making AI-Powered Games</b><span>Characters that talk, AI level design, AI game masters</span></li>
+            </ul>
           </div>
         </section>
 

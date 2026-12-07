@@ -54,6 +54,11 @@ export function checkContent(src: Record<string, Lesson[]>): { n: number; errors
             if (r.state && r.state.length !== r.path.length) errors.push(`${w} run ${ri}: state length != path length`);
           });
         }
+        if (s.type === "build") {
+          if (s.checklist.length < 2 || s.checklist.length > 6) errors.push(`${w}: build checklist needs 2-6 items`);
+          if (s.prompts.length < 1 || s.prompts.length > 4) errors.push(`${w}: build needs 1-4 prompts`);
+          if (!s.goal.trim() || !s.title.trim()) errors.push(`${w}: build needs title and goal`);
+        }
         if (s.type === "celebrate" && i !== l.steps.length - 1) errors.push(`${w}: celebrate must be last`);
       });
     }
