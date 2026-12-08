@@ -13,6 +13,9 @@ AI chat steps, coding-agent labs and a browser Game Studio.
 - Shared-key mode: when Vercel has `PUBLIK_API_KEY` set, that one key powers all AI and `src/proxy.ts` lets
   everyone into lessons and labs without signing in. It is meant to be temporary; remove the variable and
   redeploy to go back to Sign in with publik.
+- Own key (for now): on `/signin` anyone can paste their own publik `pk_` key instead of signing in.
+  `/api/publik/key` checks it with publik and keeps it in the sealed httpOnly cookie `sp_key`; `personKey()`
+  falls back to it, so AI, sync and classes run on it, and the proxy lets that browser in. Sign out removes it.
 
 ## Stack
 - Next.js 16.5 (App Router, Turbopack, cacheComponents), React 19.3, TypeScript. Read

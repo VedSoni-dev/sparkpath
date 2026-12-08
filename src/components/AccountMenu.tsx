@@ -61,7 +61,7 @@ export function AccountMenu() {
       {open && (
         <div className="acct-pop" role="menu">
           <div className="acct-head">
-            <span className="acct-badge">Signed in with publik</span>
+            <span className="acct-badge">{a.byKey ? "Using your publik API key" : "Signed in with publik"}</span>
             <b>{label}</b>
             {a.name && a.email && <span className="sub">{a.email}</span>}
           </div>

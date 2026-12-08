@@ -32,19 +32,19 @@ bindStore({
 
 const cipherKey = () => createHash("sha256").update(`sparkpath-session\n${process.env.PUBLIK_INSTALL_SECRET ?? ""}`).digest();
 
-function seal(u: PublikUser): string {
+function seal(u: unknown): string {
   const iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", cipherKey(), iv);
   const body = Buffer.concat([c.update(JSON.stringify(u), "utf8"), c.final()]);
   return Buffer.concat([iv, c.getAuthTag(), body]).toString("base64url");
 }
-function unseal(v: string | undefined): PublikUser | null {
+function unseal<T = PublikUser>(v: string | undefined): T | null {
   if (!v) return null;
   try {
     const b = Buffer.from(v, "base64url");
     const d = createDecipheriv("aes-256-gcm", cipherKey(), b.subarray(0, 12));
     d.setAuthTag(b.subarray(12, 28));
-    return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8")) as PublikUser;
+    return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8")) as T;
   } catch {
     return null;
   }
@@ -72,10 +72,26 @@ export async function withPublik<T>(read: CookieReader, fn: (userId: string) => 
   return { result, apply };
 }
 
-/** The signed-in person's publik key for a server-side AI call, or null. Never send it to the browser. */
+/**
+ * Bring your own key (for now): a person can paste their own publik API key instead of signing in. It is kept
+ * in its own httpOnly cookie, sealed like the record, so the browser never reads it back.
+ */
+export const KEY_COOKIE = "sp_key";
+export const KEY_SHAPE = /^pk_[A-Za-z0-9_-]{16,200}$/;
+
+export function ownKey(read: CookieReader): string | null {
+  const k = unseal<{ k?: unknown }>(read.get(KEY_COOKIE)?.value)?.k;
+  return typeof k === "string" && KEY_SHAPE.test(k) ? k : null;
+}
+
+export function setOwnKey(out: CookieWriter, key: string) {
+  out.set(KEY_COOKIE, seal({ k: key }), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: YEAR });
+}
+
+/** The person's publik key for a server-side AI call (signed in, else their own pasted key), or null. Never send it to the browser. */
 export function personKey(read: CookieReader): string | null {
   const rec = unseal(read.get(REC_COOKIE)?.value);
-  return rec?.claimed ? rec.key : null;
+  return rec?.claimed ? rec.key : ownKey(read);
 }
 
 /** True when this browser's sealed record says the person signed in with publik (no network call). */
@@ -87,4 +103,5 @@ export function signedIn(read: CookieReader): boolean {
 export function signOut(out: CookieWriter) {
   out.delete(REC_COOKIE);
   out.delete(UID_COOKIE);
+  out.delete(KEY_COOKIE);
 }

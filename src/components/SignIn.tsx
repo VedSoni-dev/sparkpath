@@ -25,6 +25,32 @@ export function SignIn() {
   const next = safeNext(useSearchParams().get("next"));
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [key, setKey] = useState("");
+  const [keyNote, setKeyNote] = useState<string | null>(null);
+
+  const useKey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setKeyNote(null);
+    try {
+      const r = await fetch("/api/publik/key", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ key: key.trim() }),
+      }).catch(() => null);
+      const d = (await r?.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (r?.ok && d?.ok) {
+        setKey("");
+        await refreshAccount();
+        router.replace(next);
+        return;
+      }
+      setKeyNote(d?.error ?? "That didn't work. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const go = async () => {
     setBusy(true);
@@ -62,6 +88,24 @@ export function SignIn() {
           {busy ? "Opening…" : "Sign in with publik"}
         </button>
         {note && <p className="signin-note" role="status">{note}</p>}
+        <form className="signin-key" onSubmit={useKey}>
+          <label htmlFor="pk-key">Or use your own publik API key</label>
+          <div className="signin-key-row">
+            <input
+              id="pk-key"
+              className="field"
+              type="password"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="pk_..."
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+            />
+            <button className="btn small" type="submit" disabled={busy || !key.trim()}>Use key</button>
+          </div>
+          {keyNote && <p className="signin-note" role="status">{keyNote}</p>}
+          <p className="signin-fine">Your key stays on Sparkpath&apos;s server in a locked cookie for this browser. AI in lessons and labs runs on it. Sign out removes it.</p>
+        </form>
         <p className="signin-fine">Sign-in opens right here, over this page. New to publik? You can make an account in the same window. Under 13? Ask a grown-up to sign in for you.</p>
         <Link href="/learn" className="signin-back">← Keep browsing courses</Link>
       </div>

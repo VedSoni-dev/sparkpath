@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ensureUser, trackActive } from "@/lib/server/publik.server";
-import { gateEnabled, signedIn, withPublik } from "@/lib/server/publik-session";
+import { gateEnabled, ownKey, signedIn, withPublik } from "@/lib/server/publik-session";
 
 /**
  * Sign in with publik. Anyone can look around (home, catalog, course pages, labs list).
@@ -19,7 +19,8 @@ const SHARED_KEY = !!process.env.PUBLIK_API_KEY;
 
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
-  const gated = MEMBERS_ONLY.test(path) && !SHARED_KEY;
+  // Someone who pasted their own publik API key on /signin is let in too; their key pays for their AI.
+  const gated = MEMBERS_ONLY.test(path) && !SHARED_KEY && !ownKey(req.cookies);
   if (!gateEnabled()) {
     if (gated && process.env.NODE_ENV === "production") return new NextResponse("Sign in with publik is not configured on this server.", { status: 503 });
     return NextResponse.next(); // local development without publik credentials

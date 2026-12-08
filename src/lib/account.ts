@@ -8,6 +8,8 @@ export type Account = {
   loaded: boolean;
   signedIn: boolean;
   configured?: boolean;
+  /** True when AI runs on a publik API key the person pasted, not a sign-in. */
+  byKey?: boolean;
   name?: string | null;
   email?: string | null;
   plan?: string | null;
