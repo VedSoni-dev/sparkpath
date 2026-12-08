@@ -57,6 +57,7 @@ export default function Home() {
         <section className="band home-hero">
           <div className="wrap hero-top">
             <div>
+              <Link href="/studio" className="announce"><span>New</span>Game Studio with a coding agent<i aria-hidden="true">→</i></Link>
               <h1>Learn to use AI the way people actually use it.</h1>
               <p className="lead">
                 Short, hands-on lessons for school, college and your first job: prompting, research, writing, coding and agents. Every lesson has worked examples and something live to try.
