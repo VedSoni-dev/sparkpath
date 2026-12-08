@@ -10,6 +10,9 @@ AI chat steps, coding-agent labs and a browser Game Studio.
   each in its own clone, so pull before you start and push small commits.
 - Vercel project `vedsoni-tamuedus-projects/sparkpath`, prod https://sparkpath-flax.vercel.app.
   Deploy with `vercel --prod --yes` only when the user asks. `/play` and `/studio` need sign-in on prod.
+- Shared-key mode: when Vercel has `PUBLIK_API_KEY` set, that one key powers all AI and `src/proxy.ts` lets
+  everyone into lessons and labs without signing in. It is meant to be temporary; remove the variable and
+  redeploy to go back to Sign in with publik.
 
 ## Stack
 - Next.js 16.5 (App Router, Turbopack, cacheComponents), React 19.3, TypeScript. Read

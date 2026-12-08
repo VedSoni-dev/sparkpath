@@ -10,9 +10,16 @@ import { gateEnabled, signedIn, withPublik } from "@/lib/server/publik-session";
  */
 const MEMBERS_ONLY = /^\/(play|create|teach|me|parents|join)(\/|$)|^\/labs\/[^/]+/;
 
+/**
+ * Shared key: while the server has its own PUBLIK_API_KEY, that key powers every AI call, so lessons,
+ * labs and Game Studio open without signing in (meant for a limited time; remove the variable to end it).
+ * Signing in still syncs progress and is needed for classes. The AI routes keep their per-IP rate limit.
+ */
+const SHARED_KEY = !!process.env.PUBLIK_API_KEY;
+
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
-  const gated = MEMBERS_ONLY.test(path);
+  const gated = MEMBERS_ONLY.test(path) && !SHARED_KEY;
   if (!gateEnabled()) {
     if (gated && process.env.NODE_ENV === "production") return new NextResponse("Sign in with publik is not configured on this server.", { status: 503 });
     return NextResponse.next(); // local development without publik credentials
