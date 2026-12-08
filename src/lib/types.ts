@@ -72,6 +72,10 @@ export type Step =
   | { type: "build"; title: string; template: "blank" | "dodge" | "platformer" | "shooter" | "ai-npc" | "ai-trivia"; goal: string; prompts: string[]; checklist: string[]; stages?: Stage[] }
   /** Capstone project: build a finished thing part by part with AI help, then copy or download it. */
   | { type: "project"; title: string; product: string; stages: Stage[]; rubric: string[] }
+  /** Opening of a studio lesson: the challenge, what you'll make, and the one idea you need to start. */
+  | { type: "brief"; hook: string; make?: string; idea?: { title: string; body: string[]; mood?: Mood } }
+  /** The lesson's product: one small finished piece made with AI help, saved to the course's project folder. `id` is course/lesson. */
+  | { type: "make"; id: string; piece: Piece }
   /** Opening of a lesson: a hook question and what the learner will be able to do by the end. */
   | { type: "goals"; hook: string; goals: string[] }
   /** A worked example: one real situation, solved step by step (revealed one step at a time), with the lesson it teaches. */
@@ -82,6 +86,18 @@ export type Step =
 
 /** One part of a capstone. `prompts` are things to ask the AI; `checklist` is the taste check before moving on. */
 export type Stage = { title: string; goal: string; why: string; prompts: string[]; checklist: string[]; placeholder?: string };
+
+/** A lesson's piece. `feeds` is the index of the capstone stage it gives a head start on. */
+export type Piece = Stage & { feeds?: number };
+
+/** Everything a lesson teaches by reading, kept out of the main path and opened on demand. */
+export type Toolbox = {
+  cards: Extract<Step, { type: "card" }>[];
+  examples: Extract<Step, { type: "example" }>[];
+  points?: string[];
+  vocab?: { term: string; def: string }[];
+  tryIt?: string;
+};
 
 /** A course's final project, turned into its last lesson (src/content/capstones). */
 export type Capstone = {
@@ -126,6 +142,8 @@ export type Lesson = {
   unit: number;
   minutes: number;
   steps: Step[];
+  /** Studio lessons keep their reading here (see studioLesson). */
+  toolbox?: Toolbox;
 };
 
 export type Course = {

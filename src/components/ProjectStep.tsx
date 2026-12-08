@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Step } from "@/lib/types";
 import { Coach, PlanNotice, post, type Report } from "./steps";
 import { parentStore } from "@/lib/store";
+import { courseFromPath, readFolder, type FolderPiece } from "@/lib/folder";
 
 type Project = Extract<Step, { type: "project" }>;
 type Saved = { at: number; parts: string[]; ticks: boolean[][]; rubric: boolean[]; done: boolean };
@@ -39,6 +40,7 @@ export function ProjectStep({ step, kids, report }: { step: Project; kids: boole
   const [note, setNote] = useState<string | null>(null);
   const [plan, setPlan] = useState<{ message: string; planUrl?: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [folder, setFolder] = useState<FolderPiece[]>([]);
   // A grown-up can turn live chat off for kids; the project still works, just without the AI helper.
   const aiOff = kids && !parentStore.use().liveChat;
 
@@ -47,6 +49,7 @@ export function ProjectStep({ step, kids, report }: { step: Project; kids: boole
     const saved = load(step);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from localStorage
     setS(saved);
+    setFolder(readFolder(courseFromPath()));
     setAsk(step.stages[Math.min(saved.at, step.stages.length - 1)].prompts[0] ?? "");
     setReady(true);
   }, [step]);
@@ -130,6 +133,15 @@ export function ProjectStep({ step, kids, report }: { step: Project; kids: boole
           <span className="sub">Part {s.at + 1} of {step.stages.length}</span>
           <h3 style={{ margin: "4px 0" }}>{stage.goal}</h3>
           <p className="why">{stage.why}</p>
+          {folder.filter((p) => p.feeds === s.at).map((p) => (
+            <div key={p.lesson} className="folder-pick">
+              <b>{kids ? "From your folder: " : "From your project folder: "}{p.title}</b>
+              <p>{p.text}</p>
+              <button className="btn small ghost" disabled={s.parts[s.at].includes(p.text)} onClick={() => setS((x) => ({ ...x, parts: x.parts.map((q, i) => (i === x.at ? (q.trim() ? `${q}\n\n${p.text}` : p.text) : q)) }))}>
+                {s.parts[s.at].includes(p.text) ? "Added" : "Add it to this part"}
+              </button>
+            </div>
+          ))}
 
           {!aiOff && (<>
           <h4>{kids ? "1. Ask the AI for ideas" : "1. Get a first draft from the AI"}</h4>

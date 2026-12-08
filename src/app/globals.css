@@ -778,3 +778,29 @@ a.ccard:hover { transform: translateY(-2px); }
 .project-step .ai-reply { white-space: pre-wrap; background: var(--card); border: 1px dashed var(--line); border-radius: 6px; padding: 12px 14px; margin: 10px 0; font-size: 16px; line-height: 1.5; max-height: 340px; overflow: auto; }
 .project-step h4 { margin: 18px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
 .project-step .final { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; font-size: 16px; line-height: 1.55; max-height: 460px; overflow: auto; }
+
+/* ---------- Studio lessons: brief, toolbox, make, project folder ---------- */
+.brief-make { display: flex; flex-direction: column; gap: 2px; border-left: 4px solid var(--green); padding: 10px 16px; margin: 0 0 18px; background: var(--card); border-radius: 0 6px 6px 0; }
+.brief-make span { font-size: 14px; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.brief-make b { font: 700 20px/1.3 var(--display); }
+.brief-idea { padding: 16px 20px; margin-bottom: 14px; }
+.brief-idea h3 { margin: 4px 0 8px; font-size: 20px; }
+.brief-idea p { margin: 0 0 10px; font-size: 17px; line-height: 1.55; max-width: 68ch; }
+.toolbox-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.toolbox { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(560px, 100vw); max-width: 100vw; border: 0; border-left: 1px solid var(--line); padding: 0; background: var(--panel); color: var(--ink); }
+.toolbox::backdrop { background: rgb(10 20 26 / .35); }
+.toolbox-in { padding: 18px 22px 40px; }
+.toolbox-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--panel); padding: 4px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.toolbox section { margin-top: 18px; }
+.toolbox h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); margin-bottom: 6px; }
+.toolbox details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.toolbox summary { cursor: pointer; font-weight: 700; }
+.toolbox details p, .toolbox li, .toolbox dd { font-size: 16px; line-height: 1.55; }
+.toolbox dt { font-weight: 700; margin-top: 8px; }
+.toolbox dd { margin: 0; color: var(--mute); }
+.tb-ex { border-left: 3px solid var(--line); padding-left: 10px; margin: 8px 0; }
+.tb-ex p { margin: 2px 0; }
+.folder { margin-top: 18px; }
+.folder ol { padding-left: 20px; display: grid; gap: 4px; }
+.folder-pick { border: 1px dashed var(--green); border-radius: 6px; padding: 10px 14px; margin: 6px 0 12px; }
+.folder-pick p { margin: 4px 0; font-size: 15px; white-space: pre-wrap; max-height: 120px; overflow: auto; }

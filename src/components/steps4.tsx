@@ -102,3 +102,30 @@ export function RecapStep({ step, kids, report }: Props<"recap">) {
     </div>
   );
 }
+
+/** Opening of a studio lesson: the challenge, the piece you'll make, and the one idea you need to start. */
+export function BriefStep({ step, kids, report }: Props<"brief">) {
+  useEffect(() => report("good"), [report]);
+  return (
+    <div className="goals brief">
+      <Coach mood={step.idea?.mood ?? "wave"}>
+        <span className="eyebrow">{kids ? "Today's mission" : "Today's challenge"}</span>
+        <h2>{step.hook}</h2>
+      </Coach>
+      {step.make && (
+        <div className="brief-make">
+          <span>{kids ? "You'll make" : "By the end you'll have made"}</span>
+          <b>{step.make}</b>
+        </div>
+      )}
+      {step.idea && (
+        <div className="panel brief-idea">
+          <span className="eyebrow">{kids ? "The big idea" : "The one idea you need"}</span>
+          <h3>{step.idea.title}</h3>
+          {step.idea.body.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+      )}
+      <p className="sub">{kids ? "Stuck? Tap Help book at the top." : "You'll learn by doing. Stuck at any point? Open the Toolbox at the top for worked examples and the full explanation."}</p>
+    </div>
+  );
+}

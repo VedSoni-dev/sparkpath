@@ -18,7 +18,7 @@ const TELLS: Record<string, { re: RegExp; max: number }> = {
   "virtue-word": { re: VIRTUE, max: 80 },
 };
 
-const dirs = ["src/content/lessons", "src/content/extras", "src/content/deep", "src/content/capstones"];
+const dirs = ["src/content/lessons", "src/content/extras", "src/content/deep", "src/content/capstones", "src/content/makes"];
 const files = dirs.flatMap((d) => readdirSync(d).filter((f) => f.endsWith(".ts") && f !== "index.ts" && !f.startsWith("_")).map((f) => `${d}/${f}`));
 // Only text inside string literals counts, not code.
 const strings = (src: string) => (src.match(/"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g) ?? []).join("\n");

@@ -9,7 +9,9 @@ import { Confetti } from "./Confetti";
 import { Sparky } from "./Sparky";
 import { MazeStep, MissionStep } from "./steps2";
 import { GraphStep, TraceStep } from "./steps3";
-import { ExampleStep, GoalsStep, RecapStep } from "./steps4";
+import { BriefStep, ExampleStep, GoalsStep, RecapStep } from "./steps4";
+import { MakeStep } from "./MakeStep";
+import { Toolbox } from "./Toolbox";
 import { BuildStep } from "./BuildStep";
 import { ProjectStep } from "./ProjectStep";
 import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, SortStep, TokensStep, type Report } from "./steps";
@@ -17,7 +19,7 @@ import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, S
 type Status = { state: "good" | "bad" | "pending"; feedback?: string };
 
 /** Steps that just teach: no green "correct" footer. */
-const QUIET = new Set<string>(["card", "tokens", "goals", "example", "recap"]);
+const QUIET = new Set<string>(["card", "tokens", "goals", "example", "recap", "brief"]);
 
 export function LessonPlayer({
   lesson,
@@ -37,6 +39,8 @@ export function LessonPlayer({
   const [i, setI] = useState(0);
   const [rawStatus, setStatus] = useState<Status>({ state: "pending" });
   const [firstTime, setFirstTime] = useState(true);
+  const [tools, setTools] = useState(false);
+  const made = lesson.steps.some((s) => s.type === "make");
   const saved = useRef(false);
   const step = lesson.steps[i];
   const last = i === lesson.steps.length - 1;
@@ -95,7 +99,14 @@ export function LessonPlayer({
         <span className="sub">
           {i + 1} / {lesson.steps.length}
         </span>
+        {lesson.toolbox && (
+          <button className="btn small ghost toolbox-btn" onClick={() => setTools(true)} aria-haspopup="dialog">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+            <span>{kids ? "Help book" : "Toolbox"}</span>
+          </button>
+        )}
       </div>
+      {lesson.toolbox && <Toolbox box={lesson.toolbox} kids={kids} open={tools} onClose={() => setTools(false)} />}
 
       <main id="main" className={`stage${step.type === "mission" || step.type === "graph" ? " wide" : ""}`}>
         <p className="sub" style={{ marginBottom: 14 }}>
@@ -126,6 +137,8 @@ export function LessonPlayer({
           {step.type === "graph" && <GraphStep step={step} {...props} />}
           {step.type === "build" && <BuildStep step={step} {...props} />}
           {step.type === "project" && <ProjectStep step={step} {...props} />}
+          {step.type === "brief" && <BriefStep step={step} {...props} />}
+          {step.type === "make" && <MakeStep step={step} {...props} />}
           {step.type === "goals" && <GoalsStep step={step} {...props} />}
           {step.type === "example" && <ExampleStep step={step} {...props} />}
           {step.type === "recap" && <RecapStep step={step} {...props} />}
@@ -137,6 +150,7 @@ export function LessonPlayer({
               <div className="badge">{step.badge}</div>
               <div className="xpgain">+{firstTime ? step.xp : Math.round(step.xp / 4)} XP</div>
               <p className="lead">{step.line}</p>
+              {made && <p className="sub">{kids ? "Your piece is saved in your project folder." : "Your piece is in this course's project folder, ready for the final project."}</p>}
             </div>
           )}
         </div>

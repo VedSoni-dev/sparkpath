@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { BANDS, COURSES, courseBySlug, subjectById } from "@/content/catalog";
 import { lessonsFor } from "@/content/lessons/index";
 import { CAPSTONES } from "@/content/capstones";
+import { MAKES } from "@/content/makes";
+import { ProjectFolder } from "@/components/ProjectFolder";
 import { CourseMeter, CourseSidebar, CourseUnits } from "@/components/CourseUnits";
 import { CourseCard } from "@/components/CourseCard";
 import { Sparky } from "@/components/Sparky";
@@ -64,6 +66,7 @@ export default async function CoursePage({ params }: PageProps<"/learn/[course]"
                 <b>You&apos;ll finish by making {cap.name}.</b> {cap.hook}
               </p>
             )}
+            <ProjectFolder course={course.slug} courseTitle={course.title} total={lessons.filter((l) => MAKES[`${course.slug}/${l.slug}`]).length} kids={kids} />
             {lessons[0] && (
               <Link className="btn white" style={{ marginTop: 14 }} href={`/play/${course.slug}/${lessons[0].slug}`}>
                 Start course

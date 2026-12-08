@@ -53,7 +53,7 @@ for (const course of COURSES) {
  * one more worked example in a new setting, a check for understanding, then a summary.
  */
 /** Puts each quiz's right answer at a position picked from its question text, so answers spread evenly and never follow a pattern. */
-function placeAnswer(s: Step): Step {
+export function placeAnswer(s: Step): Step {
   if (s.type !== "quiz") return s;
   let h = 0;
   for (const ch of s.question) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
