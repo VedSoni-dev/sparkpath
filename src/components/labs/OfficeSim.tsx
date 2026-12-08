@@ -1,5 +1,7 @@
 "use client";
 
+import { Archive, FileText, Flag, Mail } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import type { MissionId } from "@/lib/types";
 import { MISSIONS } from "@/content/missions";
@@ -198,18 +200,18 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
   const m = mission ? MISSIONS[mission] : null;
 
   return (
-    <div>
+    <div className="labx">
       {m && <MissionBanner title={m.title} goal={m.goal} done={done} />}
       <div className="lab">
         <div className="appwin" style={{ minHeight: compact ? 420 : 520 }}>
           <div className="bar2">
-            <b>Acme Co.</b>
+            <span className="section-title"><span className="mail-av" aria-hidden style={{ width: 22, height: 22, borderRadius: 6, fontSize: 11, background: "#18181b" }}>A</span>Acme Co.</span>
             <div className="tabs" role="tablist" style={{ border: 0 }}>
               {(["Inbox", "Calendar", "Docs", "Drafts"] as const).map((x) => (
-                <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)} style={{ padding: "4px 10px" }}>
+                <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)}>
                   {x}
-                  {x === "Inbox" && ` (${inbox.length})`}
-                  {x === "Drafts" && w.drafts.length ? ` (${w.drafts.length})` : ""}
+                  {x === "Inbox" && <span className="count">{inbox.length}</span>}
+                  {x === "Drafts" && w.drafts.length > 0 && <span className="count">{w.drafts.length}</span>}
                 </button>
               ))}
             </div>
@@ -220,13 +222,17 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
               <ul className="list">
                 {w.emails.map((e) => (
                   <li key={e.id} className={`${e.archived ? "gone" : ""} ${e.flagged ? "flag" : ""} ${w.flash.includes(e.id) ? "flash" : ""}`}>
-                    <span aria-hidden style={{ width: 16 }}>{e.flagged ? "⚑" : ""}</span>
-                    <span style={{ flex: 1 }}>
-                      <b>{e.from}</b> <span className="pill">{e.org}</span>
-                      <span style={{ display: "block" }}>{e.subject}</span>
-                      <span className="sub" style={{ display: "block" }}>{e.body.slice(0, 80)}…</span>
+                    <span className="mail-av" aria-hidden style={{ background: avatarColor(e.from) }}>{initials(e.from)}</span>
+                    <span className="mail-main">
+                      <span className="mail-top">
+                        <b>{e.from}</b>
+                        <span className="pill">{e.org}</span>
+                      </span>
+                      <span className="mail-subj">{e.subject}</span>
+                      <span className="mail-prev">{e.body}</span>
                     </span>
-                    {e.archived && <span className="pill">archived</span>}
+                    {e.flagged && <Flag size={14} className="mail-flag" aria-label="Flagged" fill="currentColor" />}
+                    {e.archived && <span className="pill"><Archive size={11} aria-hidden style={{ verticalAlign: -1 }} /> Archived</span>}
                   </li>
                 ))}
               </ul>
@@ -240,26 +246,35 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
                     <Row key={t} t={t} events={w.events} />
                   ))}
                 </div>
-                <p className="sub" style={{ padding: "6px 10px" }}>Blue: your events. Yellow: Rosa&apos;s. Green: booked by the assistant.</p>
+                <div className="cal-legend">
+                  <span><i style={{ background: "#6366f1" }} /> Your events</span>
+                  <span><i style={{ background: "#e8890c" }} /> Rosa&apos;s</span>
+                  <span><i style={{ background: "var(--lx-ok)" }} /> Booked by the assistant</span>
+                </div>
               </div>
             )}
             {tab === "Docs" && (
               <ul className="list">
                 {w.docs.map((d) => (
                   <li key={d.id} className={d.fresh ? "flash" : ""} style={{ display: "block", cursor: "pointer" }} onClick={() => setOpenDoc(openDoc === d.id ? null : d.id)}>
-                    <b>📄 {d.title}</b> {d.fresh && <span className="pill on">new</span>}
-                    {openDoc === d.id && <pre style={{ whiteSpace: "pre-wrap", font: "14px/1.5 var(--text)", margin: "8px 0 0" }}>{d.body}</pre>}
+                    <span className="mail-top"><FileText size={15} aria-hidden style={{ color: "var(--lx-text-3)" }} /><b>{d.title}</b> {d.fresh && <span className="pill on">New</span>}</span>
+                    {openDoc === d.id && <pre className="doc-body">{d.body}</pre>}
                   </li>
                 ))}
               </ul>
             )}
             {tab === "Drafts" && (
               <ul className="list">
-                {!w.drafts.length && <li className="sub">No drafts yet.</li>}
+                {!w.drafts.length && (
+                  <li className="empty" style={{ border: 0 }}>
+                    <span className="ei" aria-hidden><Mail size={16} /></span>
+                    No drafts yet. Ask the assistant to draft a reply.
+                  </li>
+                )}
                 {w.drafts.map((d, i) => (
                   <li key={i} className="flash" style={{ display: "block" }}>
-                    <b>To: {d.to}</b> · {d.subject} <span className="pill">draft, not sent</span>
-                    <pre style={{ whiteSpace: "pre-wrap", font: "14px/1.5 var(--text)", margin: "8px 0 0" }}>{d.body}</pre>
+                    <span className="mail-top"><b>To {d.to}</b><span className="sub">{d.subject}</span><span className="pill">Draft, not sent</span></span>
+                    <pre className="draft-body">{d.body}</pre>
                   </li>
                 ))}
               </ul>
@@ -289,4 +304,14 @@ function Row({ t, events }: { t: number; events: Ev[] }) {
       ))}
     </>
   );
+}
+
+const PALETTE = ["#6366f1", "#0ea5e9", "#14b8a6", "#f59e0b", "#ec4899", "#8b5cf6", "#ef4444", "#22c55e"];
+function initials(name: string) {
+  return name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+}
+function avatarColor(name: string) {
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return PALETTE[h % PALETTE.length];
 }

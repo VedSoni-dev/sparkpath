@@ -4,10 +4,9 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { openPlan } from "@/lib/plan";
 import { Agent, type AgentEvent, type DemoPlanner, type ToolSpec } from "@/lib/agent";
 import { AnimatePresence, motion } from "motion/react";
-import { Ban, Bot, CornerDownRight, ShieldAlert, Sparkles, Wrench } from "lucide-react";
+import { Ban, Bot, CircleCheck, CornerDownRight, ShieldAlert, Sparkles, Target, Wrench } from "lucide-react";
 import { ChatBubble, ChatInput, Suggestions } from "../ui/chat";
 import { TextShimmer } from "../ui/typing";
-import { ShineBorder } from "../ui/shine-border";
 
 /** Mutable lab world in a ref, plus a re-render trigger. Tools always see the latest state. */
 export function useWorld<T>(init: () => T) {
@@ -106,9 +105,8 @@ export function AgentPanel({
 
   return (
     <div className={`appwin agentwin${agent.busy ? " busy" : ""}`} aria-label={title}>
-      {agent.busy && <ShineBorder width={2} duration={6} />}
       <div className="bar2 agent-head">
-        <span className="agent-av" aria-hidden><Bot size={18} /></span>
+        <span className="agent-av" aria-hidden><Bot size={14} /></span>
         <span className="agent-title">
           <b>{title}</b>
           <small>{agent.pending ? "waiting for you" : agent.busy ? "working" : "ready"}</small>
@@ -120,16 +118,16 @@ export function AgentPanel({
       <div ref={log} className="body agent-log" aria-live="polite">
         {!agent.events.length && (
           <div className="agent-empty">
-            <span className="agent-empty-ico" aria-hidden><Sparkles size={22} /></span>
+            <span className="agent-empty-ico" aria-hidden><Sparkles size={18} /></span>
             <p>Tell the assistant what you want done. You&apos;ll see every tool it uses.</p>
           </div>
         )}
         {agent.events.map((e, i) => {
           if (e.kind === "user") return <ChatBubble key={i} role="me">{e.text}</ChatBubble>;
-          if (e.kind === "assistant") return <ChatBubble key={i} role="bot" avatar={<Bot size={16} />}>{e.text}</ChatBubble>;
+          if (e.kind === "assistant") return <ChatBubble key={i} role="bot" avatar={<Bot size={13} />}>{e.text}</ChatBubble>;
           if (e.kind === "error")
             return (
-              <ChatBubble key={i} role="bot" avatar={<ShieldAlert size={16} />} className="err">
+              <ChatBubble key={i} role="bot" avatar={<ShieldAlert size={13} />} className="err">
                 {e.text}{" "}
                 {e.planUrl !== undefined && <button className="btn small go" onClick={() => openPlan(e.planUrl)}>Get a plan</button>}
               </ChatBubble>
@@ -176,18 +174,20 @@ export function AgentPanel({
         {agent.busy && !agent.pending && <div className="agent-working"><TextShimmer>Working on it...</TextShimmer></div>}
       </div>
       {suggestions.length > 0 && !agent.busy && <Suggestions items={suggestions} onPick={setText} className="agent-sugg" />}
-      <ChatInput value={text} onChange={setText} onSubmit={() => submit(text)} busy={agent.busy} glow={false} onStop={agent.stop} placeholder={placeholder} label="Message the assistant" />
+      <ChatInput value={text} onChange={setText} onSubmit={() => submit(text)} busy={agent.busy} glow={false} onStop={agent.stop} placeholder={placeholder} label="Message the assistant">
+        <span><kbd>↵</kbd> send · <kbd>⇧↵</kbd> new line</span>
+      </ChatInput>
     </div>
   );
 }
 
 export function MissionBanner({ title, goal, done }: { title: string; goal: string; done: boolean }) {
   return (
-    <div className={done ? "info" : "note"} style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12, background: done ? "var(--green-l)" : undefined, borderColor: done ? "#9bd8a1" : undefined }}>
-      <span className={`ico${done ? " done" : ""}`} aria-hidden>{done ? "✓" : "★"}</span>
+    <div className={`labx-mission${done ? " done" : ""}`} role="status">
+      <span className="mi" aria-hidden>{done ? <CircleCheck size={16} /> : <Target size={16} />}</span>
       <span>
         <b>{done ? "Mission complete: " : "Mission: "}{title}</b>
-        <span style={{ display: "block" }}>{goal}</span>
+        <span>{goal}</span>
       </span>
     </div>
   );

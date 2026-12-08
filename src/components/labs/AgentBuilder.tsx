@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Brain, CircleCheck, CircleHelp, Hand, Play, Square, TriangleAlert, Wrench, CornerDownRight, Workflow } from "lucide-react";
 
 type Tool = "search" | "calculator" | "calendar" | "email" | "payments";
 type Rule = "askSpend" | "askSend" | "sources";
@@ -130,7 +131,15 @@ export function AgentBuilder() {
     setRunning(false);
   };
 
-  const ICON: Record<Kind, string> = { think: "💭", call: "🔧", result: "📥", ask: "✋", warn: "⚠️", final: "✅", stuck: "🤷" };
+  const ICON: Record<Kind, React.ReactNode> = {
+    think: <Brain size={12} />,
+    call: <Wrench size={12} />,
+    result: <CornerDownRight size={12} />,
+    ask: <Hand size={12} />,
+    warn: <TriangleAlert size={12} />,
+    final: <CircleCheck size={12} />,
+    stuck: <CircleHelp size={12} />,
+  };
   const risks = (s: State) => {
     const g = GOALS.find((x) => x.id === goal)!;
     const out: string[] = [];
@@ -141,53 +150,64 @@ export function AgentBuilder() {
   };
 
   return (
-    <div className="lab" style={{ gridTemplateColumns: "minmax(280px, .8fr) minmax(0, 1.2fr)" }}>
-      <div className="appwin" style={{ minHeight: 0 }}>
-        <div className="bar2">1 · Build your agent</div>
-        <div style={{ padding: 14, display: "grid", gap: 16 }}>
-          <label className="lab">
-            Goal
-            <select className="field" value={goal} onChange={(e) => setGoal(e.target.value)} disabled={running}>
+    <div className="labx">
+    <div className="lab" style={{ gridTemplateColumns: "minmax(300px, 380px) minmax(0, 1fr)" }}>
+      <div className="appwin">
+        <div className="bar2"><span className="section-title"><span className="n">1</span>Build your agent</span></div>
+        <div className="form">
+          <label>
+            <span className="form-label">Goal</span>
+            <select className="field" value={goal} onChange={(e) => setGoal(e.target.value)} disabled={running} style={{ width: "100%" }}>
               {GOALS.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
             </select>
           </label>
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 6 }}>
-            <legend style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>Tools it can use</legend>
-            {TOOLS.map((t) => (
-              <label key={t.id} className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                <input type="checkbox" checked={tools.has(t.id)} onChange={() => toggle(tools, t.id, setTools)} disabled={running} />
-                <span><b>{t.name}</b> <span className="sub">· {t.what}</span></span>
-              </label>
-            ))}
+          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="form-label">Tools it can use</legend>
+            <div className="opt-list">
+              {TOOLS.map((t) => (
+                <label key={t.id} className="opt-row">
+                  <input type="checkbox" checked={tools.has(t.id)} onChange={() => toggle(tools, t.id, setTools)} disabled={running} />
+                  <b>{t.name}</b>
+                  <span className="what">{t.what}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
-          <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 6 }}>
-            <legend style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>Rules</legend>
-            {RULES.map((r) => (
-              <label key={r.id} className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                <input type="checkbox" checked={rules.has(r.id)} onChange={() => toggle(rules, r.id, setRules)} disabled={running} />
-                {r.name}
-              </label>
-            ))}
+          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="form-label">Rules</legend>
+            <div className="opt-list">
+              {RULES.map((r) => (
+                <label key={r.id} className="opt-row">
+                  <input type="checkbox" checked={rules.has(r.id)} onChange={() => toggle(rules, r.id, setRules)} disabled={running} />
+                  {r.name}
+                </label>
+              ))}
+            </div>
           </fieldset>
-          <label className="lab">
-            Replay speed
+          <label>
+            <span className="form-label">Replay speed</span>
             <input type="range" min={150} max={1400} step={50} value={1550 - speed} onChange={(e) => setSpeed(1550 - Number(e.target.value))} />
           </label>
           <div className="row">
-            <button className="btn go" onClick={run} disabled={running}>{lines.length ? "Run again" : "Run agent"}</button>
-            {running && !asking && <button className="btn" onClick={() => (stop.current = true)}>Stop</button>}
+            <button className="btn go" onClick={run} disabled={running}><Play size={13} fill="currentColor" aria-hidden /> {lines.length ? "Run again" : "Run agent"}</button>
+            {running && !asking && <button className="btn" onClick={() => (stop.current = true)}><Square size={12} fill="currentColor" aria-hidden /> Stop</button>}
           </div>
         </div>
       </div>
       <div className="appwin">
-        <div className="bar2">2 · Watch it work <span className="sub">(scripted simulation, so every step is easy to follow)</span></div>
-        <div className="body" style={{ padding: 14 }}>
-          {!lines.length && <p className="sub">Pick a goal, tools and rules, then press Run. Try taking tools away to see what the agent does without them.</p>}
+        <div className="bar2"><span className="section-title"><span className="n">2</span>Watch it work</span><span className="sub">Scripted replay, so every step is easy to follow</span></div>
+        <div className="body" style={{ padding: "8px 16px 16px", display: "flex", flexDirection: "column" }}>
+          {!lines.length && (
+            <div className="empty">
+              <span className="ei" aria-hidden><Workflow size={16} /></span>
+              Pick a goal, tools and rules, then press Run. Try taking tools away to see what the agent does without them.
+            </div>
+          )}
           <ol className="trace">
             {lines.map((l, i) => (
-              <li key={i} style={{ color: l.kind === "stuck" || l.kind === "warn" ? "#a31d0e" : undefined }}>
-                <span aria-hidden>{ICON[l.kind]}</span>
-                <span style={l.kind === "call" || l.kind === "result" ? { fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13 } : l.kind === "final" ? { fontWeight: 700 } : undefined}>{l.text}</span>
+              <li key={i} className={`k-${l.kind}`}>
+                <span className="ti" aria-hidden>{ICON[l.kind]}</span>
+                <span>{l.text}</span>
               </li>
             ))}
           </ol>
@@ -202,7 +222,7 @@ export function AgentBuilder() {
           )}
           {review && (
             <div style={{ marginTop: 16, display: "grid", gap: 8 }}>
-              <h3>3 · Review</h3>
+              <h3 className="section-title" style={{ fontSize: 14 }}><span className="n">3</span>Review</h3>
               <p className="sub" style={{ margin: 0 }}>Tools used: {review.used.length ? [...new Set(review.used)].join(", ") : "none"} · Missing: {review.missing.length ? [...new Set(review.missing)].join(", ") : "none"}</p>
               {risks(review).length ? (
                 <div className="note">
@@ -216,6 +236,7 @@ export function AgentBuilder() {
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

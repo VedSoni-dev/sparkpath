@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Eye, FileDiff } from "lucide-react";
 import type { MissionId } from "@/lib/types";
 import { MISSIONS } from "@/content/missions";
 import { lineDiff, params, type DemoPlanner, type ToolSpec } from "@/lib/agent";
@@ -155,15 +156,15 @@ document.getElementById("joke").addEventListener("click", () => {
   const doc = `<!doctype html><html><head><style>${w.files["style.css"]}</style></head><body>${w.files["index.html"]}<script>${w.files["script.js"]}<\/script></body></html>`;
 
   return (
-    <div>
+    <div className="labx">
       {m && <MissionBanner title={m.title} goal={m.goal} done={done} />}
       <div className="lab">
         <div className="appwin">
           <div className="bar2">
             <div className="tabs" role="tablist" style={{ border: 0 }}>
-              <button role="tab" aria-selected={view === "preview"} onClick={() => setView("preview")} style={{ padding: "4px 10px" }}>Preview</button>
+              <button role="tab" aria-selected={view === "preview"} onClick={() => setView("preview")}><Eye size={14} aria-hidden /> Preview</button>
               {NAMES.map((n) => (
-                <button key={n} role="tab" aria-selected={view === "code" && tab === n} onClick={() => { setView("code"); setTab(n); }} style={{ padding: "4px 10px", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13 }}>
+                <button key={n} role="tab" className="file" aria-selected={view === "code" && tab === n} onClick={() => { setView("code"); setTab(n); }}>
                   {n}
                 </button>
               ))}
@@ -172,8 +173,8 @@ document.getElementById("joke").addEventListener("click", () => {
           </div>
           {edit ? (
             <div className="body" style={{ display: "flex", flexDirection: "column" }}>
-              <div className="approve" style={{ margin: 10 }}>
-                <b>Review the change to {edit.file}</b>
+              <div className="approve" style={{ margin: 12 }}>
+                <b><FileDiff size={15} aria-hidden style={{ verticalAlign: -3, marginRight: 6 }} />Review the change to <code style={{ display: "inline", padding: "1px 5px" }}>{edit.file}</code></b>
                 <span>{edit.summary}</span>
                 <div className="row">
                   <button className="btn small ok" onClick={() => decide(true)}>Accept</button>

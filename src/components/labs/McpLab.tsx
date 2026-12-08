@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { CalendarDays, FileText, FolderOpen, Hash, MessagesSquare, Radio } from "lucide-react";
 import type { MissionId } from "@/lib/types";
 import { MISSIONS } from "@/content/missions";
 import { params, type DemoPlanner, type ToolSpec } from "@/lib/agent";
@@ -13,6 +14,13 @@ type World = {
   posts: { channel: string; text: string }[];
   files: { path: string; modified: string }[];
   events: { day: string; time: string; title: string }[];
+};
+
+const SRV_ICON: Record<string, React.ReactNode> = {
+  calendar: <CalendarDays size={16} />,
+  drive: <FileText size={16} />,
+  chat: <MessagesSquare size={16} />,
+  files: <FolderOpen size={16} />,
 };
 
 const SERVERS: { id: ServerId; name: string; what: string; tools: string[] }[] = [
@@ -169,45 +177,58 @@ export function McpLab({ mission, onDone, compact }: { mission?: MissionId; onDo
   const m = mission ? MISSIONS[mission] : null;
 
   return (
-    <div>
+    <div className="labx">
       {m && <MissionBanner title={m.title} goal={m.goal} done={done} />}
       <div className="lab">
-        <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
-          <div className="appwin" style={{ minHeight: 0 }}>
+        <div className="lab-stack">
+          <div className="appwin">
             <div className="bar2">
-              MCP servers
+              <span className="section-title"><Radio size={15} aria-hidden /> MCP servers</span>
+              <span className="sub">{Object.values(w.on).filter(Boolean).length} of {SERVERS.length} connected</span>
               <button className="btn small ghost" style={{ marginLeft: "auto" }} onClick={() => { reset(); agent.reset(); }}>Reset</button>
             </div>
             {SERVERS.map((s) => (
               <div key={s.id} className={`server${w.on[s.id] ? " on" : ""}`}>
-                <span className="row" style={{ flexWrap: "nowrap" }}>
-                  <span className="dot" />
-                  <span>
-                    <b>{s.name}</b> <span className="sub">· {s.what}</span>
-                    <span style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 3 }}>
-                      {s.tools.map((t) => <span key={t} className={`pill${w.on[s.id] ? " on" : ""}`}>{t}</span>)}
+                <span className="row" style={{ flexWrap: "nowrap", gap: 12 }}>
+                  <span className="srv-ico" aria-hidden>{SRV_ICON[s.id]}</span>
+                  <span className="srv-main">
+                    <span className="srv-name"><b>{s.name}</b><span>{s.what}</span></span>
+                    <span className="srv-tools">
+                      {s.tools.map((t) => <span key={t} className={`pill mono${w.on[s.id] ? " on" : ""}`}>{t}</span>)}
                     </span>
                   </span>
                 </span>
-                <button className={`btn small ${w.on[s.id] ? "" : "go"}`} onClick={() => toggle(s.id)} aria-pressed={w.on[s.id]}>
-                  {w.on[s.id] ? "Disconnect" : "Connect"}
-                </button>
+                <span className="row" style={{ flexWrap: "nowrap", gap: 10 }}>
+                  {w.on[s.id] && <span className="srv-state"><i aria-hidden /> Connected</span>}
+                  <button className={`btn small ${w.on[s.id] ? "ghost" : "go"}`} onClick={() => toggle(s.id)} aria-pressed={w.on[s.id]}>
+                    {w.on[s.id] ? "Disconnect" : "Connect"}
+                  </button>
+                </span>
               </div>
             ))}
           </div>
           {!compact && (
-            <div className="appwin" style={{ minHeight: 0 }}>
-              <div className="bar2">#team channel</div>
-              <ul className="list">{w.posts.map((p, i) => <li key={i} className={i ? "flash" : ""}>{p.text}</li>)}</ul>
+            <div className="appwin">
+              <div className="bar2"><span className="section-title"><Hash size={15} aria-hidden /> team</span><span className="sub">Chat channel</span></div>
+              <ul className="list chan">
+                {w.posts.map((p, i) => {
+                  const [who, ...rest] = p.text.split(": ");
+                  return (
+                    <li key={i} className={i ? "flash" : ""}>
+                      {rest.length ? <><span className="who">{who}</span>{rest.join(": ")}</> : p.text}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           )}
-          <div className="appwin" style={{ minHeight: 0 }}>
-            <div className="bar2">Protocol log <span className="sub">(what travels between the assistant and the servers)</span></div>
-            <pre className="diff" style={{ maxHeight: compact ? 160 : 240, overflow: "auto", margin: 0 }}>
-              {!w.log.length && <div className="sub">Connect a server to see the handshake.</div>}
+          <div className="appwin">
+            <div className="bar2"><span className="section-title">Protocol log</span><span className="sub">What travels between the assistant and the servers</span></div>
+            <pre className="protolog" style={{ maxHeight: compact ? 160 : 240, overflow: "auto" }}>
+              {!w.log.length && <div style={{ color: "var(--lx-text-3)" }}>Connect a server to see the handshake.</div>}
               {w.log.slice(-40).map((l, i) => (
-                <div key={i} className={l.dir === "→" ? "" : "add"}>
-                  {l.dir} [{l.server}] {l.body}
+                <div key={i} className={l.dir === "→" ? "" : "in"}>
+                  <span className="dir">{l.dir}</span><span className="srv">{l.server}</span>{l.body}
                 </div>
               ))}
             </pre>
