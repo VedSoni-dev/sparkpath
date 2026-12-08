@@ -133,7 +133,7 @@
 }
 
 /* ---------- home: starting columns ---------- */
-.starts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.starts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6); }
 .starts > div { border-top: 1px solid var(--ink); padding-top: var(--s-5); display: grid; align-content: start; }
 .starts h3 { font-size: 22px; }
 .starts p { font-size: 15px; color: var(--mute); margin: var(--s-2) 0 var(--s-4); min-height: 4.8em; }
@@ -141,6 +141,7 @@
 .starts li a { display: flex; justify-content: space-between; gap: var(--s-3); padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; transition: color .15s; }
 .starts li a:hover { color: var(--route); }
 .starts li span { color: var(--faint); font-size: 13px; }
+@media (max-width: 1180px) { .starts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .starts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); } }
 @media (max-width: 560px) { .starts { grid-template-columns: minmax(0, 1fr); } .starts p { min-height: 0; } }
 

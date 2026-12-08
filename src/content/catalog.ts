@@ -3,6 +3,7 @@ import { CAPSTONE_NAMES, capstoneTitle } from "./capstones/names";
 
 export const SUBJECTS: Subject[] = [
   { id: "kids", name: "Kids", color: "#f2553a", who: "Ages 5–17, in four age bands" },
+  { id: "everyday", name: "Everyday AI", color: "#a3472a", who: "Busy grown-ups and first-timers: your phone, your home, your posts, your little business" },
   { id: "fluency", name: "AI Fluency", color: "#2457e6", who: "Everyone, no tech needed" },
   { id: "work", name: "AI at Work", color: "#0f9fa8", who: "Office, freelance and small business" },
   { id: "creative", name: "Creative Studio", color: "#e0457b", who: "Artists, creators, anyone making things" },
@@ -67,6 +68,13 @@ export const COURSES: Course[] = [
   c("AI and Your Future", "kids", "Teens", "Jobs that are changing|Skills that matter|Projects for college apps|Using AI on applications honestly", "Chat Buddy", "teens"),
   c("Deepfakes, Scams and You", "kids", "Teens", "Spotting fakes|Blackmail and scam scripts|What to do and who to tell", "Real or AI?", "teens"),
   c("AI and Your Mind", "kids", "Teens", "Companion bots|When to talk to a real person|Healthy habits|Don't outsource your thinking", "Debate Mode", "teens"),
+  // Everyday AI
+  c("AI on Your Phone", "everyday", "Beginner", "Get set up in five minutes|Talk instead of type|Point your camera and ask|Translate on the spot|What to keep private", "Chat Buddy"),
+  c("Make Content That Sounds Like You", "everyday", "Beginner", "Find what you want to post about|A month of post ideas in one sitting|Captions in your own voice|Better photos and simple graphics|Short videos without the fear|Grow without faking it", "Picture Maker"),
+  c("Photos, Cards and Family Memories", "everyday", "Beginner", "Fix and clean up old photos|Invitations and greeting cards|A family slideshow with music|Write the story behind the picture|Edited or real: being honest", "Picture Maker"),
+  c("Run the House with AI", "everyday", "Beginner", "A week of meals in minutes|Family schedule and chores|Fix it from a photo|Compare before you buy|Forms, letters and fine print", "Chat Buddy"),
+  c("Start a Side Business with AI", "everyday", "Beginner", "Shape the idea|Name, look and price list|A simple page people can find|Talking to customers|Posts that bring orders|Money, rules and honesty", "Chat Buddy"),
+  c("Messages That Land", "everyday", "Beginner", "Notes to school and work|Hard conversations|Thank-yous, toasts and speeches|Still sounding like you|Writing to family in another language", "Prompt Makeover"),
   // Fluency
   c("AI 101", "fluency", "Beginner", "What AI actually is|Chatbots vs assistants vs agents|What AI is great and bad at|Tour of the big tools|Free vs paid plans|Your first 10 minutes", "Chat Buddy"),
   c("Prompting Essentials", "fluency", "Beginner", "Say the task clearly|Give context: who, why, for whom|Show an example|Ask for a format|Set limits: length, tone, reading level|Iterate: closer, but…|Build your own templates", "Prompt Makeover"),

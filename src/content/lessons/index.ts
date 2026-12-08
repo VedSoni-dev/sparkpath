@@ -29,12 +29,18 @@ import { GAMES_1 } from "./games-1";
 import { GAMES_2 } from "./games-2";
 import { GAMES_3 } from "./games-3";
 import { GAMES_4 } from "./games-4";
+import { EVERYDAY_1 } from "./everyday-1";
+import { EVERYDAY_2 } from "./everyday-2";
+import { EVERYDAY_3 } from "./everyday-3";
+import { EVERYDAY_4 } from "./everyday-4";
+import { EVERYDAY_5 } from "./everyday-5";
+import { EVERYDAY_6 } from "./everyday-6";
 import { COURSES } from "@/content/catalog";
 import { CAPSTONES, capstoneLesson } from "@/content/capstones";
 
 /** All playable lessons, keyed by course slug, merged from every content file and sorted by unit. */
 export const LESSONS: Record<string, Lesson[]> = {};
-for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, WORK_BUILD, FILL_KIDS_SOCIETY, FILL_CREATIVE_WORK, FILL_LIFE_EDU, FILL_BUILD, ENG_CONTEXT_MEMORY, ENG_LOOPS_GRAPHS, ENG_TOOLS_SANDBOX_GUARD, ENG_MULTI_EVALS_CUA, ENG_PROTOCOLS_PROD, FIELD_1, FIELD_2, FIELD_3, FIELD_4, FIELD_5, FIELD_6, FIELD_7, FIELD_8, FIELD_9, FIELD_10, GAMES_1, GAMES_2, GAMES_3, GAMES_4]) {
+for (const src of [PHASE1, KIDS_A, EXPLORERS, MAKERS_TEENS, FLUENCY, LIFE_MORE, WORK_BUILD, FILL_KIDS_SOCIETY, FILL_CREATIVE_WORK, FILL_LIFE_EDU, FILL_BUILD, ENG_CONTEXT_MEMORY, ENG_LOOPS_GRAPHS, ENG_TOOLS_SANDBOX_GUARD, ENG_MULTI_EVALS_CUA, ENG_PROTOCOLS_PROD, FIELD_1, FIELD_2, FIELD_3, FIELD_4, FIELD_5, FIELD_6, FIELD_7, FIELD_8, FIELD_9, FIELD_10, GAMES_1, GAMES_2, GAMES_3, GAMES_4, EVERYDAY_1, EVERYDAY_2, EVERYDAY_3, EVERYDAY_4, EVERYDAY_5, EVERYDAY_6]) {
   for (const [course, list] of Object.entries(src)) {
     const merged = [...(LESSONS[course] ?? []), ...list];
     const seen = new Set<string>();

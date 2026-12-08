@@ -11,8 +11,15 @@ import { CAP_ENG } from "./eng";
 import { CAP_FIELD_A } from "./field-a";
 import { CAP_FIELD_B } from "./field-b";
 
+import { CAP_EVERYDAY_1 } from "./everyday-1";
+import { CAP_EVERYDAY_2 } from "./everyday-2";
+import { CAP_EVERYDAY_3 } from "./everyday-3";
+import { CAP_EVERYDAY_4 } from "./everyday-4";
+import { CAP_EVERYDAY_5 } from "./everyday-5";
+import { CAP_EVERYDAY_6 } from "./everyday-6";
+
 /** Every course's final project, keyed by course slug. */
-export const CAPSTONES: Record<string, Capstone> = { ...CAP_GAMES, ...CAP_FLUENCY_HOW, ...CAP_KIDS_A, ...CAP_KIDS_B, ...CAP_WORK_CREATIVE, ...CAP_LIFE_EDU_SOCIETY, ...CAP_BUILD, ...CAP_ENG, ...CAP_FIELD_A, ...CAP_FIELD_B };
+export const CAPSTONES: Record<string, Capstone> = { ...CAP_GAMES, ...CAP_FLUENCY_HOW, ...CAP_KIDS_A, ...CAP_KIDS_B, ...CAP_WORK_CREATIVE, ...CAP_LIFE_EDU_SOCIETY, ...CAP_BUILD, ...CAP_ENG, ...CAP_FIELD_A, ...CAP_FIELD_B, ...CAP_EVERYDAY_1, ...CAP_EVERYDAY_2, ...CAP_EVERYDAY_3, ...CAP_EVERYDAY_4, ...CAP_EVERYDAY_5, ...CAP_EVERYDAY_6 };
 
 
 /** The capstone as the course's last lesson: brief, the staged build, recap. */

@@ -9,5 +9,12 @@ import { MAKES_B7 } from "./b7";
 import { MAKES_B8 } from "./b8";
 import { MAKES_B9 } from "./b9";
 
+import { MAKES_EVERYDAY_1 } from "./everyday-1";
+import { MAKES_EVERYDAY_2 } from "./everyday-2";
+import { MAKES_EVERYDAY_3 } from "./everyday-3";
+import { MAKES_EVERYDAY_4 } from "./everyday-4";
+import { MAKES_EVERYDAY_5 } from "./everyday-5";
+import { MAKES_EVERYDAY_6 } from "./everyday-6";
+
 /** Each lesson's piece, keyed course/lesson. */
-export const MAKES: Record<string, Piece> = { ...MAKES_B1, ...MAKES_B2, ...MAKES_B3, ...MAKES_B4, ...MAKES_B5, ...MAKES_B6, ...MAKES_B7, ...MAKES_B8, ...MAKES_B9 };
+export const MAKES: Record<string, Piece> = { ...MAKES_B1, ...MAKES_B2, ...MAKES_B3, ...MAKES_B4, ...MAKES_B5, ...MAKES_B6, ...MAKES_B7, ...MAKES_B8, ...MAKES_B9, ...MAKES_EVERYDAY_1, ...MAKES_EVERYDAY_2, ...MAKES_EVERYDAY_3, ...MAKES_EVERYDAY_4, ...MAKES_EVERYDAY_5, ...MAKES_EVERYDAY_6 };
