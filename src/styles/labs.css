@@ -1,0 +1,411 @@
+/* =====================================================================
+   Labs: the coding-agent labs (Office Sim, MCP Lab, Code Lab, Agent
+   Builder) and the labs index. Software kind: a precise, quiet tool.
+   Everything lab-specific is scoped to .labx and reads the site tokens
+   from base.css through the --lx-* aliases below. Magenta (--route) is
+   kept for focus, the active mission, links and the busy dot.
+   Contents
+     1. Shared primitives (also used by Studio and the lesson creator)
+     2. .labx tokens and type
+     3. Page frame (labs index and lab pages)
+     4. Controls: buttons, keys, fields, tabs
+     5. Mission picker and mission callout
+     6. Workspace: one app frame, both panes inside
+     7. Office: mail rows, docs, drafts, calendar
+     8. MCP: servers, channel, protocol log
+     9. Code: editor, diff, preview
+    10. Approvals and notes
+    11. Agent builder: form and trace
+    12. Agent panel and chat
+    13. Labs index cards
+    14. Kids mode
+    15. Small screens
+   ===================================================================== */
+
+/* ---------- 1. shared primitives ---------- */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line); font-size: var(--t-small);
+}
+.diff {
+  font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-x: auto; margin: 0; padding: var(--s-2) 0;
+  background: var(--bg); color: var(--ink-2);
+}
+.diff div { padding: 0 var(--s-3); }
+.diff .add { background: var(--green-l); color: var(--green); }
+.diff .del { background: var(--coral-l); color: var(--coral); }
+.approve {
+  display: grid; gap: var(--s-2); padding: var(--s-3); border-radius: var(--r);
+  border: 1px solid color-mix(in srgb, var(--sun) 45%, var(--line)); background: var(--sun-l);
+  animation: pop .25s var(--ease);
+}
+
+/* ---------- 2. .labx tokens and type ---------- */
+.labx {
+  --lx-bg: var(--bg);
+  --lx-panel: var(--panel);
+  --lx-subtle: var(--bg);
+  --lx-hover: var(--g-alt);
+  --lx-active: var(--card);
+  --lx-line: var(--line);
+  --lx-line-2: var(--line-2);
+  --lx-text: var(--ink);
+  --lx-text-2: var(--ink-2);
+  --lx-text-3: var(--mute);
+  --lx-accent: var(--route);
+  --lx-accent-soft: var(--accent-l);
+  --lx-ok: var(--green);
+  --lx-ok-soft: var(--green-l);
+  --lx-warn: color-mix(in srgb, var(--sun) 50%, var(--ink));
+  --lx-warn-soft: var(--sun-l);
+  --lx-bad: var(--coral);
+  --lx-bad-soft: var(--coral-l);
+  --lx-shadow: 0 0 0 1px var(--line), var(--elev-1);
+  --lx-pop: var(--elev-2);
+  --lx-display: var(--display);
+  --lx-font: var(--text);
+  --lx-mono: var(--mono);
+  font: 400 var(--t-small)/1.5 var(--lx-font); color: var(--lx-text);
+}
+.labx h1, .labx h2, .labx h3, .labx h4 { font-family: var(--lx-display); font-weight: 600; color: var(--lx-text); }
+.labx code, .labx pre, .labx .mono { font-family: var(--lx-mono); }
+.labx .sub { color: var(--lx-text-3); font-size: var(--t-label); }
+.labx b { font-weight: 600; }
+.labx .row { gap: var(--s-2); }
+.labx .scroll-x { overflow-x: auto; }
+
+/* ---------- 3. page frame ---------- */
+.labx-page { background: transparent; min-height: calc(100vh - var(--nav)); }
+.labx-head, .labx-body { max-width: calc(1280px + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
+.labx-head {
+  padding-block: var(--s-7) var(--s-5); display: flex; gap: var(--s-5);
+  align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+}
+.labx-head h1 { font-size: clamp(30px, 1.2vw + 22px, 40px); line-height: 1.08; letter-spacing: -0.03em; }
+.labx-head p { margin: var(--s-2) 0 0; color: var(--lx-text-3); font-size: var(--t-body); max-width: 64ch; }
+.labx-crumbs { display: flex; gap: var(--s-2); align-items: center; font-size: var(--t-label); color: var(--lx-text-3); margin-bottom: var(--s-3); }
+.labx-crumbs a { color: var(--lx-text-2); text-decoration: none; transition: color .15s var(--ease); }
+.labx-crumbs a:hover { color: var(--lx-accent); }
+.labx-tag {
+  display: inline-flex; align-items: center; gap: var(--s-2); font: 500 var(--t-label)/1.4 var(--lx-font); color: var(--lx-text-2);
+  padding: var(--s-1) var(--s-3); border-radius: 999px; border: 1px solid var(--lx-line-2); background: var(--lx-panel);
+}
+.labx-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--lx-ok); }
+.labx-body { padding-bottom: var(--s-8); }
+
+/* ---------- 4. controls ---------- */
+.labx .btn { min-height: 36px; padding: 0 var(--s-4); font-size: var(--t-small); border-radius: var(--r-sm); }
+.labx .btn.small { min-height: 32px; padding: 0 var(--s-3); font-size: var(--t-label); }
+.labx .btn:not(:disabled):hover { transform: none; background: var(--lx-hover); }
+.labx .btn.go:not(:disabled):hover { background: var(--ink-2); }
+.labx .btn.ok:not(:disabled):hover { background: color-mix(in srgb, var(--green) 85%, var(--ink)); border-color: color-mix(in srgb, var(--green) 85%, var(--ink)); }
+.labx .btn.ghost { color: var(--lx-text-2); }
+.labx .btn.ghost:not(:disabled):hover { color: var(--lx-text); background: var(--lx-hover); }
+.labx .btn[aria-pressed="true"] { background: transparent; color: var(--lx-text-2); border-color: var(--lx-line-2); }
+.labx .btn[aria-pressed="true"]:not(:disabled):hover { background: var(--lx-hover); color: var(--lx-text); }
+@media (pointer: coarse) { .labx .btn, .labx .btn.small { min-height: 44px; } }
+.labx :is(button, input, select, textarea, a):focus-visible { outline: 2px solid var(--lx-accent); outline-offset: 2px; }
+.labx kbd {
+  font: 500 12px/1.4 var(--lx-mono); color: var(--lx-text-3); padding: 0 var(--s-1); border-radius: 4px;
+  border: 1px solid var(--lx-line-2); background: var(--lx-panel);
+}
+.labx select.field, .labx input.field {
+  font: var(--t-small) var(--lx-font); min-height: 36px; padding: var(--s-1) var(--s-3); border-radius: var(--r-sm);
+}
+.labx input[type="range"] { accent-color: var(--lx-text); width: 100%; }
+
+/* tabs inside a window bar */
+.labx .tabs { display: flex; gap: 2px; border: 0; overflow-x: auto; }
+.labx .tabs button {
+  display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-3); border: 0; border-radius: var(--r-sm);
+  background: none; cursor: pointer; white-space: nowrap; font: 500 var(--t-label)/1.5 var(--lx-font); color: var(--lx-text-2);
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.labx .tabs button:hover { background: var(--lx-hover); color: var(--lx-text); }
+.labx .tabs button[aria-selected="true"] { background: var(--lx-active); color: var(--lx-text); }
+.labx .tabs button.file { font: 500 12px/1.5 var(--lx-mono); }
+.labx .count { font: 500 12px var(--lx-mono); color: var(--lx-text-3); }
+
+/* ---------- 5. mission picker and callout ---------- */
+.labx-seg-row { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); flex-wrap: wrap; }
+.labx-seg-label { font-size: var(--t-label); font-weight: 500; color: var(--lx-text-3); }
+.labx-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: var(--s-1); border-radius: var(--r); background: var(--lx-active); }
+.labx-seg button {
+  position: relative; border: 0; background: none; cursor: pointer; white-space: nowrap; padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-sm); font: 500 var(--t-label)/1.5 var(--lx-font); color: var(--lx-text-2); transition: color .15s var(--ease);
+}
+.labx-seg button:hover { color: var(--lx-text); }
+.labx-seg button[aria-pressed="true"] { color: var(--lx-accent); }
+.labx-seg .seg-pill { position: absolute; inset: 0; z-index: 0; border-radius: var(--r-sm); background: var(--lx-panel); box-shadow: 0 0 0 1px var(--lx-line), var(--elev-1); }
+.labx-seg button span { position: relative; z-index: 1; }
+
+.labx-mission {
+  display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); margin-bottom: var(--s-4);
+  border-radius: var(--r); background: var(--lx-panel); border: 1px solid var(--lx-line);
+}
+.labx-mission .mi { width: 28px; height: 28px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--lx-accent-soft); color: var(--lx-accent); }
+.labx-mission.done .mi { background: var(--lx-ok-soft); color: var(--lx-ok); }
+.labx-mission b { display: block; font-size: var(--t-small); }
+.labx-mission span { color: var(--lx-text-2); font-size: var(--t-small); }
+
+/* ---------- 6. workspace: one app frame ---------- */
+.labx .lab {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: 0; align-items: stretch;
+  height: clamp(520px, calc(100vh - 270px), 720px); overflow: hidden;
+  border: 1px solid var(--lx-line); border-radius: var(--r); background: var(--lx-panel); box-shadow: var(--lx-pop);
+}
+.labx .lab > * { min-height: 0; }
+.labx .lab > :first-child { overflow: auto; }
+.labx .lab > :last-child { border-left: 1px solid var(--lx-line); }
+/* min-height overrides the inline sizes the components set for the old stacked layout */
+.labx .appwin { display: flex; flex-direction: column; overflow: hidden; height: 100%; min-height: 0 !important; background: var(--lx-panel); }
+.labx .appwin .body { flex: 1; overflow: auto; }
+.labx .lab-stack { display: flex; flex-direction: column; }
+.labx .lab-stack > .appwin { height: auto; flex: none; }
+.labx .lab-stack > .appwin + .appwin { border-top: 1px solid var(--lx-line); }
+.labx .appwin .bar2 {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-3) 0 var(--s-4);
+  border-bottom: 1px solid var(--lx-line); background: var(--lx-panel); font: 600 var(--t-small)/1.3 var(--lx-font);
+}
+.labx .appwin .bar2 .sub { font-weight: 400; }
+.labx .section-title { display: flex; align-items: center; gap: var(--s-2); }
+.labx .section-title .n {
+  width: 20px; height: 20px; flex: none; border-radius: 6px; display: grid; place-items: center;
+  font: 600 12px var(--lx-mono); background: var(--lx-subtle); border: 1px solid var(--lx-line); color: var(--lx-text-2);
+}
+
+/* rows and badges */
+.labx .list li { align-items: center; padding: var(--s-3) var(--s-4); border-bottom-color: var(--lx-line); transition: background .15s var(--ease), opacity .2s var(--ease); }
+.labx .list li:hover { background: var(--lx-subtle); }
+.labx .list li.flag { box-shadow: inset 2px 0 0 var(--sun); }
+.labx .list li.gone { opacity: .45; }
+.labx .list li.flash { animation: rise .3s var(--ease); }
+.labx .pill {
+  display: inline-flex; align-items: center; gap: var(--s-1); white-space: nowrap; padding: 0 var(--s-2); border-radius: 999px;
+  font: 500 12px/1.6 var(--lx-font); background: var(--lx-subtle); color: var(--lx-text-2); border: 1px solid var(--lx-line);
+}
+.labx .pill.on { background: var(--lx-ok-soft); color: var(--lx-ok); border-color: color-mix(in srgb, var(--lx-ok) 22%, transparent); }
+.labx .pill.mono { font-family: var(--lx-mono); }
+
+/* ---------- 7. office ---------- */
+.labx .mail-av { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--lx-font); color: #fff; }
+.labx .mail-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.labx .mail-top { display: flex; align-items: center; gap: var(--s-2); }
+.labx .mail-top b { font-weight: 600; }
+.labx .mail-subj { color: var(--lx-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.labx .mail-prev { color: var(--lx-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--t-label); }
+.labx .mail-flag { color: var(--lx-warn); flex: none; }
+.labx .doc-body, .labx .draft-body {
+  white-space: pre-wrap; margin: var(--s-2) 0 0; padding: var(--s-3); border-radius: var(--r-sm);
+  font: var(--t-small)/1.6 var(--lx-font); color: var(--lx-text-2); background: var(--lx-subtle);
+}
+
+/* calendar: rows are 30px so the inline event heights (30px per half hour) line up */
+.labx .cal { display: grid; grid-template-columns: 48px repeat(5, minmax(72px, 1fr)); font-size: 12px; }
+.labx .cal > div { position: relative; min-height: 30px; padding: 2px var(--s-1); border-bottom: 1px solid var(--lx-line); border-right: 1px solid var(--lx-line); }
+.labx .cal .h { position: sticky; top: 0; z-index: 2; text-align: center; font-weight: 500; color: var(--lx-text-3); background: var(--lx-panel); }
+.labx .ev {
+  display: block; overflow: hidden; text-overflow: ellipsis; padding: 2px 6px; border-radius: 6px; font: 500 12px/1.35 var(--lx-font);
+  /* stripe colours match the legend swatches set inline in OfficeSim */
+  background: color-mix(in srgb, #0e7f96 10%, var(--lx-panel)); color: var(--lx-text); box-shadow: inset 2px 0 0 #0e7f96;
+}
+.labx .ev.p { background: var(--lx-warn-soft); box-shadow: inset 2px 0 0 #e8890c; }
+.labx .ev.new { background: var(--lx-ok-soft); color: var(--lx-ok); box-shadow: inset 2px 0 0 var(--lx-ok); animation: pop .3s var(--ease); }
+.labx .cal-legend { display: flex; flex-wrap: wrap; gap: var(--s-4); padding: var(--s-3) var(--s-4); font-size: var(--t-label); color: var(--lx-text-3); border-top: 1px solid var(--lx-line); }
+.labx .cal-legend span { display: inline-flex; gap: var(--s-2); align-items: center; }
+.labx .cal-legend i { width: 8px; height: 8px; border-radius: 2px; }
+
+/* ---------- 8. MCP ---------- */
+.labx .server { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--lx-line); }
+.labx .server:last-child { border-bottom: 0; }
+.labx .srv-ico {
+  width: 32px; height: 32px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center;
+  background: var(--lx-subtle); color: var(--lx-text-2); border: 1px solid var(--lx-line);
+}
+.labx .server.on .srv-ico { color: var(--lx-ok); background: var(--lx-ok-soft); border-color: color-mix(in srgb, var(--lx-ok) 22%, transparent); }
+.labx .srv-main { display: grid; gap: var(--s-1); min-width: 0; }
+.labx .srv-name { display: flex; align-items: center; gap: var(--s-2); }
+.labx .srv-name span { color: var(--lx-text-3); font-size: var(--t-label); }
+.labx .srv-tools { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.labx .srv-state { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-label); font-weight: 500; color: var(--lx-ok); white-space: nowrap; }
+.labx .srv-state i { width: 6px; height: 6px; border-radius: 50%; background: var(--lx-ok); }
+.labx .chan li { display: block; }
+.labx .chan .who { font-weight: 600; margin-right: var(--s-2); }
+.labx .protolog { font: 12px/1.65 var(--lx-mono); margin: 0; padding: var(--s-3) 0; background: var(--lx-subtle); color: var(--lx-text-2); }
+.labx .protolog div { padding: 0 var(--s-4); }
+.labx .protolog .in { color: var(--lx-ok); }
+.labx .protolog .dir { color: var(--lx-text-3); margin-right: var(--s-2); }
+.labx .protolog .srv { color: var(--lx-accent); margin-right: var(--s-2); }
+
+/* ---------- 9. code ---------- */
+.labx .code {
+  width: 100%; height: 100%; min-height: 0; border: 0; resize: none; tab-size: 2; padding: var(--s-4);
+  font: 13px/1.65 var(--lx-mono); background: var(--lx-panel); color: var(--lx-text);
+}
+.labx .code:focus, .labx .code:focus-visible { outline: none; }
+.labx .diff { font-size: 12px; line-height: 1.65; background: var(--lx-subtle); padding: var(--s-3) 0; }
+.labx .diff div { padding: 0 var(--s-4); }
+.labx iframe.preview { width: 100%; height: 100%; min-height: 0; border: 0; background: #fff; }
+
+/* ---------- 10. approvals and notes ---------- */
+.labx .approve {
+  margin: var(--s-1) 0; gap: var(--s-3); border-radius: var(--r); font-size: var(--t-label);
+  background: var(--lx-panel); border-color: color-mix(in srgb, var(--sun) 55%, var(--lx-line)); box-shadow: var(--elev-1);
+}
+.labx .approve code { display: block; font-size: 12px; padding: var(--s-2) var(--s-3); border-radius: 6px; background: var(--lx-subtle); color: var(--lx-text-2); }
+.labx .note, .labx .info { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); font-size: var(--t-small); }
+.labx .note { background: var(--lx-warn-soft); border: 1px solid color-mix(in srgb, var(--sun) 40%, var(--lx-line)); color: var(--lx-text); }
+.labx .info { background: var(--lx-ok-soft); border: 1px solid color-mix(in srgb, var(--lx-ok) 22%, transparent); color: var(--lx-ok); }
+
+/* ---------- 11. agent builder ---------- */
+.labx .form { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-4); }
+.labx .form-label { display: block; margin-bottom: var(--s-2); padding: 0; font-size: var(--t-label); font-weight: 500; color: var(--lx-text-2); }
+.labx .opt-list { display: grid; overflow: hidden; border-radius: var(--r); border: 1px solid var(--lx-line); }
+.labx .opt-row {
+  display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); min-height: 40px; cursor: pointer;
+  border-bottom: 1px solid var(--lx-line); font-size: var(--t-small); transition: background .15s var(--ease);
+}
+.labx .opt-row:last-child { border-bottom: 0; }
+.labx .opt-row:hover { background: var(--lx-subtle); }
+.labx .opt-row b { font-weight: 500; }
+.labx .opt-row .what { margin-left: auto; text-align: right; color: var(--lx-text-3); font-size: var(--t-label); }
+.labx .opt-row input[type="checkbox"] {
+  appearance: none; width: 16px; height: 16px; flex: none; margin: 0; display: grid; place-items: center; cursor: pointer;
+  border-radius: 4px; border: 1.5px solid var(--lx-line-2); background: var(--lx-panel);
+}
+.labx .opt-row input[type="checkbox"]:checked { background: var(--lx-text); border-color: var(--lx-text); }
+.labx .opt-row input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; }
+
+.labx .trace { list-style: none; margin: 0; padding: 0; font-size: var(--t-small); }
+.labx .trace li {
+  display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--lx-line); animation: pop .25s var(--ease) both;
+}
+.labx .trace .ti { width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; display: grid; place-items: center; background: var(--lx-subtle); color: var(--lx-text-2); }
+.labx .trace .k-call .ti { color: var(--lx-warn); background: var(--lx-warn-soft); }
+.labx .trace .k-result .ti { color: var(--cyan); background: color-mix(in srgb, var(--cyan) 10%, var(--lx-panel)); }
+.labx .trace .k-ask .ti { color: var(--lx-accent); background: var(--lx-accent-soft); }
+.labx .trace :is(.k-warn, .k-stuck) { color: var(--lx-bad); }
+.labx .trace :is(.k-warn, .k-stuck) .ti { color: var(--lx-bad); background: var(--lx-bad-soft); }
+.labx .trace .k-final { font-weight: 600; }
+.labx .trace .k-final .ti { color: var(--lx-ok); background: var(--lx-ok-soft); }
+.labx .trace :is(.k-call, .k-result) span:last-child { font: 12px/1.6 var(--lx-mono); color: var(--lx-text-2); }
+
+.labx .empty {
+  margin: auto; padding: var(--s-5); max-width: 34ch; display: grid; justify-items: center; gap: var(--s-2);
+  text-align: center; color: var(--lx-text-3); font-size: var(--t-small);
+}
+.labx .empty .ei, .labx .agent-empty-ico {
+  width: 36px; height: 36px; border-radius: var(--r-sm); display: grid; place-items: center;
+  background: var(--lx-subtle); border: 1px solid var(--lx-line); color: var(--lx-text-2);
+}
+
+/* ---------- 12. agent panel and chat ---------- */
+.labx .agentwin { position: relative; }
+.labx .agent-head { gap: var(--s-2); }
+.labx .agent-av { width: 24px; height: 24px; flex: none; border-radius: 6px; display: grid; place-items: center; color: #fff; background: var(--lx-text); }
+.labx .agent-title { display: flex; align-items: baseline; gap: var(--s-2); min-width: 0; }
+.labx .agent-title b { font-size: var(--t-small); }
+.labx .agent-title small { display: inline-flex; align-items: center; gap: var(--s-1); font-size: 12px; font-weight: 400; color: var(--lx-text-3); }
+.labx .agent-title small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lx-text-3); }
+.labx .agentwin.busy .agent-title small::before { background: var(--lx-accent); animation: lx-pulse 1s ease-in-out infinite; }
+@keyframes lx-pulse { 50% { opacity: .35; } }
+.labx .agent-log { display: flex; flex-direction: column; gap: var(--s-3); flex: 1; min-height: 0; padding: var(--s-4); background: var(--lx-panel); }
+.labx .agent-empty { margin: auto; display: grid; justify-items: center; gap: var(--s-3); max-width: 36ch; text-align: center; color: var(--lx-text-3); font-size: var(--t-small); }
+.labx .agent-empty p { margin: 0; }
+.labx .agent-working { margin-left: 30px; font-size: var(--t-label); --shimmer-base: var(--lx-text-3); --shimmer-hi: var(--lx-text); }
+.labx .agent-working .ui-shimmer { font-weight: 500; }
+
+.labx .ui-bubble-row { max-width: 100%; gap: var(--s-2); }
+.labx .ui-bubble-row.me { max-width: 86%; }
+.labx .ui-bubble { font-size: var(--t-small); line-height: 1.55; padding: var(--s-2) var(--s-3); border-radius: var(--r); }
+.labx .ui-bubble.me { background: var(--lx-active); color: var(--lx-text); box-shadow: none; }
+.labx .ui-bubble.bot { background: none; border: 0; box-shadow: none; padding: 2px 0; border-radius: 0; color: var(--lx-text); }
+.labx .ui-avatar { width: 22px; height: 22px; margin-top: 2px; align-self: flex-start; border: 0; border-radius: 6px; background: var(--lx-text); color: #fff; }
+.labx .ui-bubble-row.err .ui-bubble { color: var(--lx-bad); }
+.labx .ui-bubble-row.err .ui-avatar { background: var(--lx-bad); }
+
+.labx .tool-row {
+  align-self: flex-start; display: flex; align-items: flex-start; gap: var(--s-2); margin-left: 30px; max-width: calc(100% - 30px);
+  padding: var(--s-1) var(--s-2); border-radius: 6px; background: var(--lx-subtle); border: 1px solid var(--lx-line);
+  font: 12px/1.5 var(--lx-mono); color: var(--lx-text-2);
+}
+.labx .tool-row svg { flex: none; margin-top: 2px; color: var(--lx-text-3); }
+.labx .tool-row i { font-style: normal; color: var(--lx-text-3); margin-right: var(--s-1); }
+.labx .tool-row i::after { content: " ·"; }
+.labx .tool-row b { font-weight: 500; color: var(--lx-text); margin-right: var(--s-2); }
+.labx .tool-row code {
+  display: inline-block; max-width: 100%; vertical-align: bottom; padding: 0; background: none; border-radius: 0;
+  font-size: 12px; color: var(--lx-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.labx .tool-row.call svg { color: var(--lx-text-2); }
+.labx .tool-row.result { background: none; border-color: transparent; padding-top: 0; }
+.labx .tool-row.denied { background: var(--lx-bad-soft); border-color: color-mix(in srgb, var(--lx-bad) 22%, transparent); color: var(--lx-bad); }
+.labx .tool-row.denied svg, .labx .tool-row.denied b { color: var(--lx-bad); }
+
+.labx .agent-sugg { padding: var(--s-2) var(--s-3) 0; gap: var(--s-2); background: var(--lx-panel); }
+.labx .ui-suggest button {
+  font: 400 var(--t-label)/1.4 var(--lx-font); padding: var(--s-1) var(--s-3); border-radius: var(--r-sm); cursor: pointer; text-align: left;
+  border: 1px solid var(--lx-line-2); background: var(--lx-panel); color: var(--lx-text-2); transition: background .15s var(--ease), color .15s var(--ease);
+}
+.labx .ui-suggest button:hover { color: var(--lx-text); background: var(--lx-subtle); border-color: var(--lx-line-2); }
+.labx .ui-chat-input {
+  --ci-accent: var(--lx-accent); --ci-line: var(--lx-line-2); --ci-mute: var(--lx-text-3);
+  margin: var(--s-3); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); gap: var(--s-1); border-radius: var(--r);
+  border: 1px solid var(--lx-line-2); background: var(--lx-panel); box-shadow: var(--elev-1);
+}
+.labx .ui-chat-input:focus-within { border-color: var(--lx-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lx-accent) 16%, transparent); }
+.labx .ui-chat-input textarea { font: var(--t-small)/1.5 var(--lx-font); }
+.labx .ui-send { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--lx-text); color: #fff; box-shadow: none; }
+.labx .ui-send:disabled { background: var(--lx-active); color: var(--lx-text-3); }
+.labx .ui-send.stop { background: var(--lx-bad); box-shadow: none; }
+.labx .ui-chat-input-extra { align-items: center; color: var(--lx-text-3); font-size: 12px; }
+
+/* ---------- 13. labs index ---------- */
+.labx-grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.labx-card { display: block; text-decoration: none; color: inherit; border-radius: var(--r); }
+.labx-card .ui-magic-card {
+  height: 100%; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5);
+  border: 1px solid var(--lx-line); border-radius: var(--r); background: var(--lx-panel); box-shadow: var(--elev-1);
+  transition: transform .2s var(--ease), border-color .2s var(--ease);
+}
+/* no cursor glow in the quiet labs */
+.labx-card .ui-magic-card::before, .labx-card .ui-magic-card::after { display: none; }
+.labx-card:hover .ui-magic-card { transform: translateY(-2px); border-color: var(--lx-line-2); box-shadow: var(--elev-1); }
+.labx-card .lc-ico {
+  width: 36px; height: 36px; border-radius: var(--r-sm); display: grid; place-items: center;
+  background: var(--lx-subtle); border: 1px solid var(--lx-line); color: var(--lx-text);
+}
+.labx-card .lc-tag { font-size: var(--t-label); font-weight: 500; color: var(--lx-text-3); }
+.labx-card h3 { font-size: var(--t-h3); letter-spacing: -0.015em; }
+.labx-card p { margin: 0; color: var(--lx-text-3); font-size: var(--t-small); line-height: 1.55; }
+.labx-card .lc-go { display: inline-flex; align-items: center; gap: var(--s-1); margin-top: var(--s-1); font-size: var(--t-small); font-weight: 500; color: var(--lx-text); }
+.labx-card .lc-go svg { transition: transform .2s var(--ease); }
+.labx-card:hover .lc-go { color: var(--lx-accent); }
+.labx-card:hover .lc-go svg { transform: translateX(3px); }
+/* the studio card: the page's one dark surface */
+.labx-card.big { grid-column: span 2; }
+.labx-card.big .ui-magic-card { background: var(--g-dark); border-color: var(--g-dark); color: rgba(255, 255, 255, .86); }
+.labx-card.big:hover .ui-magic-card { border-color: var(--ink-2); }
+.labx-card.big h3, .labx-card.big .lc-go { color: #fff; }
+.labx-card.big p, .labx-card.big .lc-tag { color: rgba(255, 255, 255, .64); }
+.labx-card.big .lc-ico { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); color: #fff; }
+.labx-note { display: flex; gap: var(--s-2); align-items: center; margin: var(--s-5) 0 0; font-size: var(--t-label); color: var(--lx-text-3); }
+
+/* ---------- 14. kids mode ---------- */
+/* kids.css turns --route coral; the soft tint follows it instead of the magenta --accent-l. */
+html[data-mode="kids"] .labx { --lx-accent: var(--route); --lx-accent-soft: color-mix(in srgb, var(--route) 10%, var(--panel)); }
+html[data-mode="kids"] .labx .btn.small { border-radius: 999px; }
+html[data-mode="kids"] .labx .ui-bubble.me { background: var(--lx-accent-soft); }
+
+/* ---------- 15. small screens ---------- */
+@media (max-width: 960px) {
+  .labx .lab { grid-template-columns: minmax(0, 1fr) !important; height: auto; }
+  .labx .lab > :first-child { max-height: 520px; }
+  .labx .lab > :last-child { border-left: 0; border-top: 1px solid var(--lx-line); height: 560px; }
+  .labx-card.big { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .labx-head { padding-block: var(--s-6) var(--s-4); }
+}

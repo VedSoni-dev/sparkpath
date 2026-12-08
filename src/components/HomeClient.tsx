@@ -40,8 +40,8 @@ export function ContinuePath() {
     .flatMap((c) => (c ? lessonsFor(c.slug).map((l) => ({ c, l })) : []))
     .find(({ c, l }) => !p.done[lessonId(c.slug, l.slug)]);
   return (
-    <section className="band" style={{ background: "var(--blue-l)" }}>
-      <div className="wrap row" style={{ justifyContent: "space-between" }}>
+    <section className="band continue">
+      <div className="wrap continue-in">
         <div>
           <span className="sub">Your path: {p.profile.role}</span>
           <h2 style={{ marginTop: 4 }}>{next ? `Up next: ${next.l.title}` : "You finished every ready lesson on your path!"}</h2>

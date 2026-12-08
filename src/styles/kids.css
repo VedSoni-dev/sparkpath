@@ -1,0 +1,45 @@
+/* kids map */
+.islands { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.island {
+  position: relative; text-decoration: none; border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; aspect-ratio: 1.25;
+  display: grid; place-items: center; text-align: center; padding: 18px; font: 600 16px/1.1 var(--fun);
+  background: color-mix(in srgb, var(--c) 22%, #fff); border: 2px solid color-mix(in srgb, var(--c) 60%, #fff);
+  transition: transform .2s ease;
+}
+.island:hover { transform: translateY(-4px) rotate(-1deg); }
+.island.lit { background: var(--c); color: #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent); }
+.island small { display: block; font: 700 12px var(--text); margin-top: 4px; opacity: .85; }
+.kids h1, .kids h2, .kids h3 { font-family: var(--fun); font-weight: 600; }
+
+/* Mode visibility: standard pages and kids pages live side by side; the root attribute picks one. */
+html[data-mode="kids"] .std-only { display: none !important; }
+html:not([data-mode="kids"]) .kids-only { display: none !important; }
+
+/* ===== Kids mode: bright, round, friendly ===== */
+html[data-mode="kids"] {
+  --blue: #2457e6;
+  --blue-d: #1a43b8;
+  --blue-l: #e8eefd;
+  --route: #f2553a;
+  --display: var(--font-fredoka), var(--font-funnel-sans), system-ui, sans-serif;
+  --r: 14px;
+}
+html[data-mode="kids"] .top { background: var(--sun-l); border-bottom-color: #ecd38a; }
+html[data-mode="kids"] .btn { border-radius: 999px; }
+html[data-mode="kids"] .btn.go { background: var(--blue); border-color: var(--blue); }
+html[data-mode="kids"] .btn.go:hover { background: var(--blue-d); }
+html[data-mode="kids"] .mode-switch { background: #fff; }
+html[data-mode="kids"] h1, html[data-mode="kids"] h2, html[data-mode="kids"] h3 { font-weight: 600; letter-spacing: 0; }
+html[data-mode="kids"] .phead { background: #ffe7a6; }
+.kids-hero { background: linear-gradient(#bfe3ff, #e6f4ff); }
+.kids-hero .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (max-width: 640px) { .kids-hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+html:not([data-mode="kids"]) .coach { grid-template-columns: minmax(0, 1fr); margin-bottom: 18px; }
+html:not([data-mode="kids"]) .coach > .sparky { display: none; }
+html:not([data-mode="kids"]) .coach > .bubble { border: 0; background: none; padding: 0; border-radius: 0; }
+html:not([data-mode="kids"]) .coach h2 { font-size: clamp(24px, 3vw, 34px); }
+
+/* kids keep the bright, round look on top of the new system */
+html[data-mode="kids"] { --bg: #fffdf7; }
+html[data-mode="kids"] .top .acct-in { background: var(--blue); border-color: var(--blue); }
+html[data-mode="kids"] .kids-hero { padding-top: var(--s-8); padding-bottom: var(--s-8); }

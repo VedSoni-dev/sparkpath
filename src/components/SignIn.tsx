@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { refreshAccount } from "@/lib/account";
 import { loadEmbed } from "@/lib/plan";
+import { Award, BookOpen, FlaskConical, MessageSquareText } from "lucide-react";
 import { Sparky } from "./Sparky";
 
 type Status = { state: "claimed" } | { state: "sign_in"; embedUrl: string | null; claimUrl: string } | { state: "unreachable"; message: string };
@@ -13,10 +14,10 @@ const safeNext = (v: string | null) => (v && v.startsWith("/") && !v.startsWith(
 const getStatus = () => fetch("/api/publik/status", { credentials: "same-origin", cache: "no-store" }).then((r) => r.json() as Promise<Status>).catch(() => null);
 
 const PERKS = [
-  ["📚", "250 hands-on lessons", "Chatbots, pictures, agents, MCP and AI at work"],
-  ["🧪", "Live labs", "An office, an MCP playground, a code editor and an agent builder"],
-  ["✨", "Real AI inside lessons", "Chat, get feedback and make pictures as you learn"],
-  ["🏅", "Progress and certificates", "XP, streaks and a certificate for every course"],
+  [BookOpen, "Hundreds of hands-on lessons", "Chatbots, pictures, agents, MCP and AI at work"],
+  [FlaskConical, "Live labs", "An office, an MCP playground, a code editor and an agent builder"],
+  [MessageSquareText, "Real AI inside lessons", "Chat, get feedback and make pictures as you learn"],
+  [Award, "Progress and certificates", "XP, streaks and a certificate for every course"],
 ] as const;
 
 export function SignIn() {
@@ -65,9 +66,9 @@ export function SignIn() {
         <Link href="/learn" className="signin-back">← Keep browsing courses</Link>
       </div>
       <ul className="signin-perks">
-        {PERKS.map(([icon, title, text]) => (
+        {PERKS.map(([Icon, title, text]) => (
           <li key={title}>
-            <span aria-hidden>{icon}</span>
+            <span aria-hidden className="perk-ico"><Icon size={18} strokeWidth={1.75} /></span>
             <span>
               <b>{title}</b>
               {text}

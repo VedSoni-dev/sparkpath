@@ -14,10 +14,12 @@ AI chat steps, coding-agent labs and a browser Game Studio.
 ## Stack
 - Next.js 16.5 (App Router, Turbopack, cacheComponents), React 19.3, TypeScript. Read
   `node_modules/next/dist/docs/` before using a Next API you are unsure of (see AGENTS.md).
-- Styling: `src/app/globals.css` (CSS variables `--ink --line --panel --card --green --mute`, fonts
-  `--display --text`) plus Tailwind v4 utilities and the components in `src/components/ui/`
-  (21st.dev / shadcn-style, animated with `motion`). Prefer the existing variables and ui components
-  over new one-off styles.
+- Styling: the design system lives in `src/styles/` (base tokens, shell, site, lesson, labs, studio, kids),
+  imported in that order from `app/layout.tsx`; `globals.css` only loads Tailwind v4 utilities. It follows
+  the taste skill (Leonxlnx/taste-skill): warm neutral ground, near-black ink, one magenta accent
+  (`--route`), Funnel Display / Funnel Sans / Geist Mono, a 4px spacing scale (`--s-1`..`--s-10`), soft
+  radius, hairline borders, no violet, no gradient text, no glows, no emoji icons. Use the tokens in
+  `src/styles/base.css` and the components in `src/components/ui/` instead of one-off styles.
 - CodeMirror 6 for the studio editor.
 - AI goes through the publik API, server-side only: `src/app/api/{chat,agent,studio,game-ai,image,check,publik}`.
 - Dev: `npm run dev -- -p 3124`. With `PUBLIK_APP_TOKEN` empty the sign-in gate is off locally and AI

@@ -247,7 +247,7 @@ export function OfficeSim({ mission, onDone, compact }: { mission?: MissionId; o
                   ))}
                 </div>
                 <div className="cal-legend">
-                  <span><i style={{ background: "#6366f1" }} /> Your events</span>
+                  <span><i style={{ background: "#0e7f96" }} /> Your events</span>
                   <span><i style={{ background: "#e8890c" }} /> Rosa&apos;s</span>
                   <span><i style={{ background: "var(--lx-ok)" }} /> Booked by the assistant</span>
                 </div>
@@ -306,7 +306,7 @@ function Row({ t, events }: { t: number; events: Ev[] }) {
   );
 }
 
-const PALETTE = ["#6366f1", "#0ea5e9", "#14b8a6", "#f59e0b", "#ec4899", "#8b5cf6", "#ef4444", "#22c55e"];
+const PALETTE = ["#0e7f96", "#3b6e8f", "#2f8f6f", "#c98a1b", "#b8487a", "#7a6a55", "#c2502f", "#4f8a3a"];
 function initials(name: string) {
   return name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
 }

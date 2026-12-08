@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { modeStore, setKidsMode } from "@/lib/mode";
 import { useProgress } from "@/lib/progress";
 import { parentStore } from "@/lib/store";
@@ -11,14 +11,13 @@ import { Sparky } from "./Sparky";
 
 const STD = [
   ["/learn", "Courses"],
-  ["/studio", "Game Studio"],
+  ["/studio", "Studio"],
   ["/labs", "Labs"],
-  ["/start", "Find a path"],
+  ["/start", "Paths"],
   ["/teach", "Teachers"],
-  ["/me", "Progress"],
 ] as const;
 const KIDS = [
-  ["/learn?s=kids", "Kids courses"],
+  ["/learn?s=kids", "Courses"],
   ["/studio", "Make a game"],
   ["/me", "My stars"],
   ["/parents", "Grown-ups"],
@@ -33,6 +32,12 @@ export function TopNav() {
   const [open, setOpen] = useState(false);
   const links = kids ? KIDS : STD;
 
+  // The phone menu is a full-screen sheet; lock the page behind it.
+  useEffect(() => {
+    document.documentElement.classList.toggle("sheet-open", open);
+    return () => document.documentElement.classList.remove("sheet-open");
+  }, [open]);
+
   const toggle = () => {
     if (kids && ps.pin) {
       const pin = prompt("A grown-up set a PIN. Enter it to leave kids mode.");
@@ -44,19 +49,19 @@ export function TopNav() {
     window.scrollTo({ top: 0 });
   };
 
+  const active = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href.split("?")[0]}/`));
+
   return (
     <header className="top">
       <div className="wrap">
-        <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-        </button>
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
           {kids ? <Sparky size={30} /> : <Mark />}
-          Sparkpath
+          <span>Sparkpath</span>
         </Link>
-        <nav aria-label="Main" className={open ? "open" : ""}>
+
+        <nav aria-label="Main" className={open ? "open" : ""} id="main-nav">
           {links.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(false)}>
               {label}
             </Link>
           ))}
@@ -64,22 +69,37 @@ export function TopNav() {
             {kids ? "Leave kids mode" : "Kids mode"}
           </button>
         </nav>
-        <form
-          className="search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = new FormData(e.currentTarget).get("q")?.toString().trim();
-            router.push(q ? `/learn?q=${encodeURIComponent(q)}` : "/learn");
-          }}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-          <input name="q" type="search" placeholder={kids ? "Find a game" : "Search courses"} aria-label="Search courses" />
-        </form>
-        <span className="xpchip" aria-label="Your progress">
-          <b>{p.xp}</b> XP{p.streak.count > 0 && <span className="streak"> · {p.streak.count}-day streak</span>}
-        </span>
-        <AccountMenu />
+
+        <div className="top-tools">
+          <form
+            className="search"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = new FormData(e.currentTarget).get("q")?.toString().trim();
+              setOpen(false);
+              router.push(q ? `/learn?q=${encodeURIComponent(q)}` : "/learn");
+            }}
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            <input name="q" type="search" placeholder={kids ? "Find a game" : "Search courses"} aria-label="Search courses" />
+          </form>
+          <Link href="/me" className="xpchip" aria-label={`Your progress: ${p.xp} XP${p.streak.count > 0 ? `, ${p.streak.count}-day streak` : ""}`}>
+            <b className="num">{p.xp}</b>
+            <span>XP</span>
+            {p.streak.count > 0 && <span className="streak num">{p.streak.count}d</span>}
+          </Link>
+          <AccountMenu />
+          <button className="menu-btn" aria-label={open ? "Close menu" : "Menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((o) => !o)}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
+              {open ? (
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              ) : (
+                <path d="M3 7h14M3 13h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -88,7 +108,7 @@ export function TopNav() {
 /** The wordmark: a route through a waypoint, the same magenta line the home map uses. */
 function Mark() {
   return (
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
+    <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden>
       <path d="M3 21c5 0 4-9 10-9s5-8 10-8" fill="none" stroke="var(--route)" strokeWidth="3" strokeLinecap="round" />
       <circle cx="13" cy="12" r="3.4" fill="var(--bg)" stroke="var(--ink)" strokeWidth="2.2" />
     </svg>

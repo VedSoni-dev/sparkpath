@@ -72,7 +72,7 @@ function TemplatePicker({ onPick, onCancel }: { onPick: (t: TemplateId) => void;
         </div>
         <div className="studio-templates">
           {TEMPLATES.map((t) => (
-            <MagicCard key={t.id} className="studio-tpl" glow="#e85d04" onClick={() => onPick(t.id)}>
+            <MagicCard key={t.id} className="studio-tpl" glow="var(--route)" onClick={() => onPick(t.id)}>
               <b>{t.name}</b>
               <span>{t.blurb}</span>
               <span className="go">Start →</span>

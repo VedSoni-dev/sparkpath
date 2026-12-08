@@ -68,7 +68,7 @@ export default async function CoursePage({ params }: PageProps<"/learn/[course]"
             )}
             <ProjectFolder course={course.slug} courseTitle={course.title} total={lessons.filter((l) => MAKES[`${course.slug}/${l.slug}`]).length} kids={kids} />
             {lessons[0] && (
-              <Link className="btn white" style={{ marginTop: 14 }} href={`/play/${course.slug}/${lessons[0].slug}`}>
+              <Link className="btn route" style={{ marginTop: 20 }} href={`/play/${course.slug}/${lessons[0].slug}`}>
                 Start course
               </Link>
             )}
