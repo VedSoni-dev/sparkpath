@@ -4,6 +4,10 @@ import { openPlan } from "@/lib/plan";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Mood, Step } from "@/lib/types";
 import { Sparky } from "./Sparky";
+import { useBuddyMood } from "./Buddy";
+import { ChatBubble, ChatInput } from "./ui/chat";
+import { TypingIndicator } from "./ui/typing";
+import { Lightbulb, SkipForward } from "lucide-react";
 import { drawScene, sceneFromText, type Scene } from "./scene";
 
 export type Report = (state: "good" | "bad" | "pending", feedback?: string) => void;
@@ -20,7 +24,13 @@ export async function post<T>(url: string, body: unknown): Promise<T & { error?:
   }
 }
 
+/** A step's heading. Inside a lesson it also sets the talking buddy's face; elsewhere it shows Sparky inline. */
 export function Coach({ mood, children }: { mood: Mood; children: React.ReactNode }) {
+  const setMood = useBuddyMood();
+  useEffect(() => {
+    setMood?.(mood);
+  }, [setMood, mood]);
+  if (setMood) return <div className="coach docked">{children}</div>;
   return (
     <div className="coach">
       <Sparky mood={mood} />
@@ -201,46 +211,47 @@ export function ChatStep({ step, kids, report }: Props<"chat">) {
         <span className="sub">Your mission</span>
         <h3 style={{ marginTop: 4 }}>{step.goal}</h3>
       </Coach>
-      <div className="panel">
-        <div className="chatlog" aria-live="polite">
-          {log.length === 0 && <p className="sub" style={{ margin: "auto" }}>Chat Buddy is ready. Type below!</p>}
-          {log.map((m, i) => (
-            <div key={i} className={`msg ${m.role === "user" ? "me" : "bot"}`}>
-              {m.content}
+      <div className={`chat-card${busy ? " busy" : ""}${passed ? " passed" : ""}`}>
+        <div className="chat-head">
+          <span className="chat-av"><Sparky mood={busy ? "think" : passed ? "cheer" : "happy"} size={30} /></span>
+          <span>
+            <b>Chat Buddy</b>
+            <small>{busy ? "typing..." : "online"}</small>
+          </span>
+          {passed && <span className="chat-done">Goal reached</span>}
+        </div>
+        <div className="chat-log" aria-live="polite">
+          {log.length === 0 && (
+            <div className="chat-empty">
+              <Sparky mood="wave" size={64} />
+              <p>{kids ? "Say hi! I'm ready to chat." : "Chat Buddy is ready. Say hello, or tap \u201cGive me an idea.\u201d"}</p>
             </div>
+          )}
+          {log.map((m, i) => (
+            <ChatBubble key={i} role={m.role === "user" ? "me" : "bot"} avatar={<Sparky mood="happy" size={26} />}>
+              {m.content}
+            </ChatBubble>
           ))}
           {busy && (
-            <div className="msg bot typing" aria-label="Chat Buddy is typing">
-              <span /><span /><span />
-            </div>
+            <ChatBubble role="bot" avatar={<Sparky mood="think" size={26} />}>
+              <TypingIndicator label="Chat Buddy is typing" />
+            </ChatBubble>
           )}
           <div ref={end} />
         </div>
-        <form
-          className="composer"
-          onSubmit={(e) => {
-            e.preventDefault();
-            send();
-          }}
-        >
-          <input className="field" id="chat-input" value={text} onChange={(e) => setText(e.target.value)} placeholder={step.placeholder} maxLength={600} aria-label="Your message" autoComplete="off" />
-          <button className="btn go" disabled={busy || !text.trim()}>
-            Send
+        <ChatInput id="chat-input" value={text} onChange={setText} onSubmit={send} busy={busy} placeholder={step.placeholder} label="Your message" maxLength={600}>
+          <button type="button" className="ui-chip" onClick={() => setText(step.hint.replace(/^(Try something like|Try): ?/i, ""))}>
+            <Lightbulb size={14} /> Give me an idea
           </button>
-        </form>
+          {tries >= 2 && !passed && (
+            <button type="button" className="ui-chip" onClick={() => report("good", "Skipped for now. Come back and try again anytime!")}>
+              <SkipForward size={14} /> Skip for now
+            </button>
+          )}
+        </ChatInput>
       </div>
       {note && <p className="sub" style={{ marginTop: 10 }}>{note}</p>}
       {plan && <PlanNotice {...plan} />}
-      <div className="row" style={{ marginTop: 12 }}>
-        <button className="btn small ghost" onClick={() => setText(step.hint.replace(/^(Try something like|Try): ?/i, ""))}>
-          Give me an idea
-        </button>
-        {tries >= 2 && !passed && (
-          <button className="btn small ghost" onClick={() => report("good", "Skipped for now. Come back and try again anytime!")}>
-            Skip for now
-          </button>
-        )}
-      </div>
     </div>
   );
 }

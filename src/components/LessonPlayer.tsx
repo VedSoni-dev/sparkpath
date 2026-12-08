@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Lesson } from "@/lib/types";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Flame, X } from "lucide-react";
+import type { Lesson, Mood } from "@/lib/types";
+import { BuddyDock, BuddyMood, buddyLine, reaction } from "./Buddy";
 import { completeLesson } from "@/lib/progress";
 import { parentStore, usageStore } from "@/lib/store";
 import { Confetti } from "./Confetti";
@@ -45,7 +48,33 @@ export function LessonPlayer({
   const step = lesson.steps[i];
   const last = i === lesson.steps.length - 1;
 
-  const report: Report = useCallback((state, feedback) => setStatus({ state, feedback }), []);
+  // Combo streak: answers right on the first try in a row. A miss resets it.
+  const [streak, setStreak] = useState(0);
+  const missed = useRef(false);
+  const [coachMood, setCoachMood] = useState<Mood>("happy");
+  const [react, setReact] = useState<{ at: number; good: boolean; text: string } | null>(null);
+  const lastState = useRef<Status["state"]>("pending");
+  const streakRef = useRef(0);
+  const gradedAt = (n: number) => !QUIET.has(lesson.steps[n].type) && lesson.steps[n].type !== "celebrate";
+  const stepRef = useRef({ i: 0, graded: gradedAt(0) });
+  const report: Report = useCallback((state, feedback) => {
+    setStatus({ state, feedback });
+    const was = lastState.current;
+    lastState.current = state;
+    const { i: at, graded } = stepRef.current;
+    if (!graded || was === state) return;
+    if (state === "bad") {
+      missed.current = true;
+      streakRef.current = 0;
+      setStreak(0);
+      setReact({ at, good: false, text: reaction(false, 0, Date.now()) });
+    } else if (state === "good") {
+      const n = missed.current ? 0 : streakRef.current + 1;
+      streakRef.current = n;
+      setStreak(n);
+      setReact({ at, good: true, text: reaction(true, n, Date.now()) });
+    }
+  }, []);
   const ps = parentStore.use();
   const usage = usageStore.use();
   const [breakOk, setBreakOk] = useState(false);
@@ -61,6 +90,10 @@ export function LessonPlayer({
   const status: Status = blocked ? { state: "good", feedback: "A grown-up turned this activity off. You can keep going!" } : rawStatus;
   const overTime = kids && ps.minutes > 0 && usage.day === new Date().toISOString().slice(0, 10) && usage.minutes >= ps.minutes && !breakOk;
 
+  const live = react && react.at === i ? react : null;
+  const buddyMood: Mood = step.type === "celebrate" ? "cheer" : live ? (live.good ? "cheer" : "oops") : coachMood;
+  const line = live ? live.text : buddyLine(step, kids);
+
   useEffect(() => {
     if (step.type === "celebrate" && !saved.current) {
       saved.current = true;
@@ -70,7 +103,12 @@ export function LessonPlayer({
 
   const next = () => {
     setStatus({ state: "pending" });
-    setI((n) => Math.min(n + 1, lesson.steps.length - 1));
+    lastState.current = "pending";
+    missed.current = false;
+    setCoachMood("happy");
+    const n = Math.min(i + 1, lesson.steps.length - 1);
+    stepRef.current = { i: n, graded: gradedAt(n) };
+    setI(n);
     window.scrollTo({ top: 0 });
   };
 
@@ -93,10 +131,25 @@ export function LessonPlayer({
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
         </Link>
         <span className="title">{lesson.title}</span>
-        <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson progress">
-          <i style={{ width: `${Math.max(pct, 4)}%` }} />
+        <div className="bar lesson-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson progress">
+          <motion.i initial={false} animate={{ width: `${Math.max(pct, 4)}%` }} transition={{ type: "spring", stiffness: 120, damping: 18 }} />
         </div>
-        <span className="sub">
+        <AnimatePresence>
+          {streak >= 2 && (
+            <motion.span
+              key="streak"
+              className="streak-chip"
+              initial={{ scale: 0, rotate: -20 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0 }}
+              transition={{ type: "spring", stiffness: 500, damping: 18 }}
+              title={`${streak} right in a row`}
+            >
+              <Flame size={16} fill="currentColor" /> {streak}
+            </motion.span>
+          )}
+        </AnimatePresence>
+        <span className="sub step-count">
           {i + 1} / {lesson.steps.length}
         </span>
         {lesson.toolbox && (
@@ -108,8 +161,11 @@ export function LessonPlayer({
       </div>
       {lesson.toolbox && <Toolbox box={lesson.toolbox} kids={kids} open={tools} onClose={() => setTools(false)} />}
 
-      <main id="main" className={`stage${step.type === "mission" || step.type === "graph" ? " wide" : ""}`}>
-        <p className="sub" style={{ marginBottom: 14 }}>
+      <BuddyMood.Provider value={setCoachMood}>
+      <div className={`lesson-grid${step.type === "mission" || step.type === "graph" || step.type === "build" || step.type === "project" ? " wide" : ""}`}>
+      <BuddyDock mood={buddyMood} line={line} kids={kids} />
+      <main id="main" className="stage">
+        <p className="sub crumbs-lesson">
           {courseTitle} · {lesson.title}
         </p>
         {overTime && (
@@ -145,7 +201,6 @@ export function LessonPlayer({
           {step.type === "celebrate" && (
             <div className="celebrate">
               <Confetti />
-              <Sparky mood="cheer" size={140} />
               <h1>Lesson complete!</h1>
               <div className="badge">{step.badge}</div>
               <div className="xpgain">+{firstTime ? step.xp : Math.round(step.xp / 4)} XP</div>
@@ -156,24 +211,49 @@ export function LessonPlayer({
         </div>
         )}
       </main>
+      </div>
+      </BuddyMood.Provider>
 
       <div className={`footer-bar ${status.state === "good" && !QUIET.has(step.type) ? "good" : status.state === "bad" ? "bad" : ""}`}>
         <div className="feedback" aria-live="polite">
-          {(step.type === "tokens" || !QUIET.has(step.type)) && step.type !== "celebrate" && status.feedback}
+          <AnimatePresence mode="wait" initial={false}>
+            {(step.type === "tokens" || !QUIET.has(step.type)) && step.type !== "celebrate" && status.feedback && (
+              <motion.div
+                key={`${i}-${status.state}-${status.feedback}`}
+                className="fb-in"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ type: "spring", stiffness: 420, damping: 30 }}
+              >
+                {status.state !== "pending" && !QUIET.has(step.type) && (
+                  <span className="fb-ico" aria-hidden>
+                    {status.state === "good" ? <Check size={22} strokeWidth={3.2} /> : <X size={22} strokeWidth={3.2} />}
+                  </span>
+                )}
+                <span>
+                  {status.state !== "pending" && !QUIET.has(step.type) && !/^(not quite|nice|correct|yes)\b/i.test(status.feedback) && (
+                    <b className="fb-title">{status.state === "good" ? (live?.text ?? "Nice!") : "Not quite"}</b>
+                  )}
+                  <span className="fb-text">{status.feedback}</span>
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         {last ? (
           <div className="row">
-            <Link href={courseHref} className="btn">
+            <Link href={courseHref} className="btn btn3d">
               Back to course
             </Link>
             {nextHref && (
-              <Link href={nextHref} className="btn go">
+              <Link href={nextHref} className="btn btn3d go">
                 Next lesson
               </Link>
             )}
           </div>
         ) : (
-          <button className={`btn ${status.state === "good" ? "ok pulse" : "go"}`} disabled={status.state !== "good"} onClick={next}>
+          <button className={`btn btn3d ${status.state === "good" ? "ok" : "go"}`} disabled={status.state !== "good"} onClick={next}>
             Continue
           </button>
         )}

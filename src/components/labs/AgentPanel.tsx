@@ -3,6 +3,11 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { openPlan } from "@/lib/plan";
 import { Agent, type AgentEvent, type DemoPlanner, type ToolSpec } from "@/lib/agent";
+import { AnimatePresence, motion } from "motion/react";
+import { Ban, Bot, CornerDownRight, ShieldAlert, Sparkles, Wrench } from "lucide-react";
+import { ChatBubble, ChatInput, Suggestions } from "../ui/chat";
+import { TextShimmer } from "../ui/typing";
+import { ShineBorder } from "../ui/shine-border";
 
 /** Mutable lab world in a ref, plus a re-render trigger. Tools always see the latest state. */
 export function useWorld<T>(init: () => T) {
@@ -100,61 +105,78 @@ export function AgentPanel({
   };
 
   return (
-    <div className="appwin" aria-label={title}>
-      <div className="bar2">
-        <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--green)" }} />
-        {title}
+    <div className={`appwin agentwin${agent.busy ? " busy" : ""}`} aria-label={title}>
+      {agent.busy && <ShineBorder width={2} duration={6} />}
+      <div className="bar2 agent-head">
+        <span className="agent-av" aria-hidden><Bot size={18} /></span>
+        <span className="agent-title">
+          <b>{title}</b>
+          <small>{agent.pending ? "waiting for you" : agent.busy ? "working" : "ready"}</small>
+        </span>
         <button className="btn small ghost" style={{ marginLeft: "auto" }} onClick={agent.reset} disabled={agent.busy}>
           Clear
         </button>
       </div>
-      <div ref={log} className="body chatlog" style={{ maxHeight: 520, minHeight: 260 }} aria-live="polite">
-        {!agent.events.length && <p className="sub" style={{ margin: "auto", textAlign: "center" }}>Tell the assistant what you want done. You&apos;ll see every tool it uses.</p>}
+      <div ref={log} className="body agent-log" aria-live="polite">
+        {!agent.events.length && (
+          <div className="agent-empty">
+            <span className="agent-empty-ico" aria-hidden><Sparkles size={22} /></span>
+            <p>Tell the assistant what you want done. You&apos;ll see every tool it uses.</p>
+          </div>
+        )}
         {agent.events.map((e, i) => {
-          if (e.kind === "user") return <div key={i} className="msg me">{e.text}</div>;
-          if (e.kind === "assistant") return <div key={i} className="msg bot">{e.text}</div>;
+          if (e.kind === "user") return <ChatBubble key={i} role="me">{e.text}</ChatBubble>;
+          if (e.kind === "assistant") return <ChatBubble key={i} role="bot" avatar={<Bot size={16} />}>{e.text}</ChatBubble>;
           if (e.kind === "error")
             return (
-              <div key={i} className="msg bot" style={{ borderColor: "var(--coral)" }}>
+              <ChatBubble key={i} role="bot" avatar={<ShieldAlert size={16} />} className="err">
                 {e.text}{" "}
                 {e.planUrl !== undefined && <button className="btn small go" onClick={() => openPlan(e.planUrl)}>Get a plan</button>}
-              </div>
+              </ChatBubble>
             );
           if (!showTimeline) return null;
           if (e.kind === "call")
             return (
-              <div key={i} className="msg tool">
-                → {e.server ? `${e.server} · ` : ""}<b>{e.name}</b>({short(e.args, 90)})
-              </div>
+              <motion.div key={i} className="tool-row call" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}>
+                <Wrench size={13} aria-hidden />
+                <span>{e.server ? <i>{e.server}</i> : null}<b>{e.name}</b><code>{short(e.args, 90)}</code></span>
+              </motion.div>
             );
-          if (e.kind === "denied") return <div key={i} className="msg tool" style={{ background: "var(--coral-l)", borderColor: "#f2b8b0" }}>✕ You denied <b>{e.name}</b></div>;
-          return <div key={i} className="msg tool" style={{ opacity: .85 }}>← {short(e.result)}</div>;
+          if (e.kind === "denied")
+            return (
+              <motion.div key={i} className="tool-row denied" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}>
+                <Ban size={13} aria-hidden /> <span>You denied <b>{e.name}</b></span>
+              </motion.div>
+            );
+          return (
+            <motion.div key={i} className="tool-row result" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}>
+              <CornerDownRight size={13} aria-hidden /> <code>{short(e.result)}</code>
+            </motion.div>
+          );
         })}
-        {agent.pending && (
-          <div className="approve" role="alertdialog" aria-label="Approval needed">
-            <b>The assistant wants to run {agent.pending.name}</b>
-            <code style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{short(agent.pending.args, 400)}</code>
-            <div className="row">
-              <button className="btn small ok" onClick={() => agent.answer(true)}>Allow</button>
-              <button className="btn small danger" onClick={() => agent.answer(false)}>Deny</button>
-            </div>
-          </div>
-        )}
-        {agent.busy && !agent.pending && <div className="msg bot typing" aria-label="Working"><span /><span /><span /></div>}
+        <AnimatePresence>
+          {agent.pending && (
+            <motion.div
+              className="approve"
+              role="alertdialog"
+              aria-label="Approval needed"
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+            >
+              <b><ShieldAlert size={16} aria-hidden style={{ verticalAlign: -3, marginRight: 6 }} />The assistant wants to run {agent.pending.name}</b>
+              <code style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{short(agent.pending.args, 400)}</code>
+              <div className="row">
+                <button className="btn small ok" onClick={() => agent.answer(true)}>Allow</button>
+                <button className="btn small danger" onClick={() => agent.answer(false)}>Deny</button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {agent.busy && !agent.pending && <div className="agent-working"><TextShimmer>Working on it...</TextShimmer></div>}
       </div>
-      {suggestions.length > 0 && (
-        <div className="row" style={{ padding: "8px 12px 0", gap: 6 }}>
-          {suggestions.map((s) => (
-            <button key={s} className="btn small" style={{ fontWeight: 400, fontSize: 13, minHeight: 30, textAlign: "left" }} onClick={() => setText(s)}>
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
-      <form className="composer" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
-        <input className="field" value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} aria-label="Message the assistant" disabled={agent.busy} />
-        <button className="btn go" disabled={agent.busy || !text.trim()}>Send</button>
-      </form>
+      {suggestions.length > 0 && !agent.busy && <Suggestions items={suggestions} onPick={setText} className="agent-sugg" />}
+      <ChatInput value={text} onChange={setText} onSubmit={() => submit(text)} busy={agent.busy} glow={false} onStop={agent.stop} placeholder={placeholder} label="Message the assistant" />
     </div>
   );
 }

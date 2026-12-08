@@ -52,3 +52,6 @@ export const usageStore = makeStore<{ day: string; minutes: number }>("sparkpath
 /** Classes this learner has joined. The member key proves the seat is theirs when progress is reported. */
 export type Seat = { code: string; memberId: string; memberKey: string; name: string; className: string; assigned: string[] };
 export const seatStore = makeStore<{ seats: Seat[] }>("sparkpath:seats", { seats: [] });
+
+/** Talking buddy in lessons. `voice` null means the default: read aloud in kids mode, quiet otherwise. */
+export const buddyStore = makeStore<{ voice: boolean | null }>("sparkpath:buddy", { voice: null });

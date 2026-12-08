@@ -6,6 +6,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lineDiff, params, type DemoPlanner, type ToolSpec } from "@/lib/agent";
 import { useAgent, useWorld } from "@/components/labs/AgentPanel";
 import { openPlan } from "@/lib/plan";
+import { Bot } from "lucide-react";
+import { ChatBubble, ChatInput, Suggestions } from "../ui/chat";
+import { TextShimmer } from "../ui/typing";
+import { MagicCard } from "../ui/magic-card";
 import { modeStore } from "@/lib/mode";
 import { applyTweak, bundle, findTweaks, type Tweak } from "@/lib/studio/bundle";
 import { TEMPLATES, templateById, type Files, type TemplateId } from "@/lib/studio/templates";
@@ -60,6 +64,7 @@ function TemplatePicker({ onPick, onCancel }: { onPick: (t: TemplateId) => void;
       <div className="studio-pick-in">
         <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
           <div>
+            <span className="studio-kicker">Build real games with a coding agent</span>
             <h1>Game Studio</h1>
             <p className="lead">Pick a starter game. It runs right away, and the coding agent can change anything in it.</p>
           </div>
@@ -67,11 +72,11 @@ function TemplatePicker({ onPick, onCancel }: { onPick: (t: TemplateId) => void;
         </div>
         <div className="studio-templates">
           {TEMPLATES.map((t) => (
-            <button key={t.id} className="studio-tpl" onClick={() => onPick(t.id)}>
+            <MagicCard key={t.id} className="studio-tpl" glow="#e85d04" onClick={() => onPick(t.id)}>
               <b>{t.name}</b>
               <span>{t.blurb}</span>
               <span className="go">Start →</span>
-            </button>
+            </MagicCard>
           ))}
         </div>
       </div>
@@ -529,8 +534,8 @@ function AgentColumn({
           </div>
         )}
         {agent.events.map((e, i) => {
-          if (e.kind === "user") return <div key={i} className="msg me">{e.text}</div>;
-          if (e.kind === "assistant") return <div key={i} className="msg bot">{e.text}</div>;
+          if (e.kind === "user") return <ChatBubble key={i} role="me">{e.text}</ChatBubble>;
+          if (e.kind === "assistant") return <ChatBubble key={i} role="bot" avatar={<Bot size={15} />}>{e.text}</ChatBubble>;
           if (e.kind === "error")
             return (
               <div key={i} className="msg bot" style={{ borderColor: "var(--coral)" }}>
@@ -565,27 +570,22 @@ function AgentColumn({
             </div>
           </div>
         )}
-        {agent.busy && !pend && <div className="msg bot typing" aria-label="Working"><span /><span /><span /></div>}
+        {agent.busy && !pend && <div className="studio-working"><TextShimmer>Agent is working...</TextShimmer></div>}
       </div>
       {!agent.busy && (mission.length > 0 || (!agent.events.length && suggestions.length > 0)) && (
-        <div className="studio-sugg">
-          {(mission.length ? mission : suggestions).slice(0, 3).map((s) => (
-            <button key={s} onClick={() => setText(s)}>{s}</button>
-          ))}
-        </div>
+        <Suggestions items={(mission.length ? mission : suggestions).slice(0, 3)} onPick={setText} className="studio-sugg" />
       )}
-      <form className="studio-compose" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <textarea
-          value={text}
-          rows={3}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
-          placeholder="e.g. Add coins that fall sometimes. Catching one gives +5 points and a little flash."
-          aria-label="Message the coding agent"
-          disabled={agent.busy}
-        />
-        {agent.busy ? <button type="button" className="btn small danger" onClick={agent.stop}>Stop</button> : <button className="btn small go" disabled={!text.trim()}>Send</button>}
-      </form>
+      <ChatInput
+        className="studio-ci"
+        value={text}
+        onChange={setText}
+        onSubmit={submit}
+        onStop={agent.stop}
+        busy={agent.busy}
+        minRows={2}
+        placeholder="e.g. Add coins that fall sometimes. Catching one gives +5 points and a little flash."
+        label="Message the coding agent"
+      />
     </section>
   );
 }
