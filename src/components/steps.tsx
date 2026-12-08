@@ -122,18 +122,24 @@ export function CardStep({ step, kids, report }: Props<"card">) {
 export function QuizStep({ step, kids, report }: Props<"quiz">) {
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState<number | null>(null);
+  /** Wrong options crossed out after a miss, one per ask. */
+  const [out, setOut] = useState<number[]>([]);
+  const missedOnce = checked !== null && checked !== step.answer;
+  const canRuleOut = step.options.some((_, i) => i !== step.answer && i !== checked && !out.includes(i));
   return (
     <div>
       <Coach mood={checked === null ? "think" : checked === step.answer ? "cheer" : "oops"}>
         <h2>{step.question}</h2>
       </Coach>
       {step.options.map((o, i) => {
-        const cls = checked === i ? (i === step.answer ? "right" : "wrong") : pick === i ? "picked" : "";
+        const gone = out.includes(i);
+        const cls = gone ? "out" : checked === i ? (i === step.answer ? "right" : "wrong") : pick === i ? "picked" : "";
         return (
           <button
             key={i}
             className={`btn opt ${cls}`}
-            disabled={checked === step.answer}
+            disabled={checked === step.answer || gone}
+            aria-label={gone ? `${o} (ruled out)` : undefined}
             onClick={() => {
               setPick(i);
               setChecked(null);
@@ -156,6 +162,19 @@ export function QuizStep({ step, kids, report }: Props<"quiz">) {
           }}
         >
           Check
+        </button>
+      )}
+      {missedOnce && canRuleOut && (
+        <button
+          className="btn small ghost rule-out"
+          onClick={() => {
+            const wrong = step.options.map((_, i) => i).filter((i) => i !== step.answer && i !== checked && !out.includes(i));
+            const i = wrong[0];
+            setOut([...out, i]);
+            if (pick === i) setPick(null);
+          }}
+        >
+          {kids ? "Cross one out" : "Rule one out"}
         </button>
       )}
     </div>

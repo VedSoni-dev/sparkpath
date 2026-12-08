@@ -196,3 +196,15 @@ label.lab { display: grid; gap: var(--s-2); font-weight: 500; font-size: var(--t
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--route) 22%, transparent); } }
 .btn.ok.pulse { animation-name: pulseg; }
 @keyframes pulseg { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 22%, transparent); } }
+
+/* Screen-reader-only text */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Mastery levels: one magenta ramp, from outline to solid */
+.lvl-new { --lv-bg: var(--panel); --lv-bd: var(--line-2); --lv-fg: var(--mute); }
+.lvl-started { --lv-bg: var(--panel); --lv-bd: color-mix(in srgb, var(--route) 45%, var(--line-2)); --lv-fg: var(--ink-2); }
+.lvl-familiar { --lv-bg: var(--accent-l); --lv-bd: color-mix(in srgb, var(--route) 45%, transparent); --lv-fg: var(--accent-d); }
+.lvl-proficient { --lv-bg: color-mix(in srgb, var(--route) 45%, var(--panel)); --lv-bd: var(--route); --lv-fg: #fff; }
+.lvl-mastered { --lv-bg: var(--route); --lv-bd: var(--route); --lv-fg: #fff; }
+.lvl { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font: 500 13px var(--text); white-space: nowrap; background: var(--lv-bg); border: 1px solid var(--lv-bd); color: var(--lv-fg); }
+.lvl-proficient.lvl { color: var(--accent-d); background: var(--accent-l); border-color: var(--route); }

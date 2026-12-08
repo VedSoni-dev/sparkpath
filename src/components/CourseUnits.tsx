@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Course, Step } from "@/lib/types";
 import { lessonId, lessonsFor } from "@/content/lessons/index";
 import { useProgress } from "@/lib/progress";
+import { LEVELS, courseMastery, levelInfo, levelOf, nextBar, type Level } from "@/lib/mastery";
 
 const KIND: Partial<Record<Step["type"], string>> = {
   chat: "Live chat", makeover: "Prompt makeover", compare: "Side by side", picture: "Picture Maker", sort: "Sorting game",
@@ -44,20 +45,30 @@ export function CourseSidebar({ course }: { course: Course }) {
 export function CourseMeter({ course }: { course: Course }) {
   const p = useProgress();
   const lessons = lessonsFor(course.slug);
-  const done = lessons.filter((l) => p.done[lessonId(course.slug, l.slug)]).length;
-  const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
+  const ids = lessons.map((l) => lessonId(course.slug, l.slug));
+  const pct = courseMastery(p, ids);
   return (
-    <div style={{ display: "grid", gap: 8 }}>
+    <div className="mastery">
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <b>Course progress: {pct}%</b>
-        <span className="sub">{done} of {lessons.length || course.units.length} lessons</span>
+        <b>Course mastery: {pct}%</b>
+        <span className="sub">{lessons.filter((l) => p.done[lessonId(course.slug, l.slug)]).length} of {lessons.length || course.units.length} lessons done</span>
       </div>
-      <span className="meter big" aria-hidden>
+      <ol className="squares" aria-label="Lesson levels">
         {course.units.map((u, i) => {
           const l = lessons.find((x) => x.unit === i);
-          return <i key={u} className={l ? (p.done[lessonId(course.slug, l.slug)] ? "done" : "ready") : ""} style={{ borderColor: "#13242e40", background: l && p.done[lessonId(course.slug, l.slug)] ? "var(--route)" : "#ffffff80" }} />;
+          const lv: Level = l ? levelOf(p, lessonId(course.slug, l.slug)) : "new";
+          return (
+            <li key={u} className={`sq lvl-${lv}${l ? "" : " soon"}${l?.slug === "capstone" ? " cap" : ""}`} title={`${u}: ${l ? levelInfo(lv).label : "Coming soon"}`}>
+              <span className="sr-only">{u}: {l ? levelInfo(lv).label : "Coming soon"}</span>
+            </li>
+          );
         })}
-      </span>
+      </ol>
+      <ul className="levels-key" aria-hidden>
+        {LEVELS.filter((x) => x.id !== "new").map((x) => (
+          <li key={x.id}><i className={`sq lvl-${x.id}`} />{x.label}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -65,22 +76,25 @@ export function CourseMeter({ course }: { course: Course }) {
 export function CourseUnits({ course }: { course: Course; color?: string }) {
   const p = useProgress();
   const lessons = lessonsFor(course.slug);
+  const upNext = lessons.find((l) => !["proficient", "mastered"].includes(levelOf(p, lessonId(course.slug, l.slug))));
   return (
     <div>
       {course.units.map((u, i) => {
         const l = lessons.find((x) => x.unit === i);
         const done = l && p.done[lessonId(course.slug, l.slug)];
+        const lv: Level = l ? levelOf(p, lessonId(course.slug, l.slug)) : "new";
+        const isNext = !!l && l === upNext;
         const final = l?.slug === "capstone";
         const kinds = l ? [...(final ? [] : ["Worked examples"]), ...new Set(l.steps.map((s) => KIND[s.type]).filter(Boolean))] : [];
         return (
-          <section key={u} id={`unit-${i + 1}`} className={`unit${final ? " final" : ""}`}>
+          <section key={u} id={`unit-${i + 1}`} className={`unit${final ? " final" : ""}${isNext ? " next" : ""}`}>
             <div className="head">
               <div>
-                <span className="eyebrow">{final ? "Final project" : `Unit ${i + 1}`}</span>
+                <span className="eyebrow">{isNext ? "Up next for you" : final ? "Final project" : `Unit ${i + 1}`}</span>
                 <h3 style={{ marginTop: 2 }}>{u}</h3>
               </div>
               {l && (
-                <Link className={`btn small ${done ? "" : "go"}`} href={`/play/${course.slug}/${l.slug}`}>
+                <Link className={`btn small ${isNext ? "route" : done ? "" : "go"}`} href={`/play/${course.slug}/${l.slug}`}>
                   {done ? "Practice again" : "Start"}
                 </Link>
               )}
@@ -94,9 +108,13 @@ export function CourseUnits({ course }: { course: Course; color?: string }) {
                     {l.minutes} min{kinds.length ? ` · ${kinds.join(", ")}` : ""}
                   </span>
                 </span>
+                <span className={`lvl lvl-${lv}`}>{levelInfo(lv).label}</span>
               </Link>
             ) : (
               <span className="sub">Lesson coming soon.</span>
+            )}
+            {isNext && l && lv !== "mastered" && (
+              <p className="sub next-bar">{nextBar(lv, p.scores?.[lessonId(course.slug, l.slug)]?.total)}</p>
             )}
           </section>
         );

@@ -5,16 +5,22 @@ import { changed, reloaders } from "./local";
 
 export type Profile = { role: string; path: string[] };
 
+/** Best first-try result for a lesson: checks right on the first try, out of `total` checked steps. */
+export type Score = { first: number; total: number };
+
 export type Progress = {
   xp: number;
   streak: { count: number; last: string };
   done: Record<string, string>;
   badges: string[];
   profile: Profile | null;
+  /** Lessons opened, by first day opened. */
+  started: Record<string, string>;
+  scores: Record<string, Score>;
 };
 
 const KEY = "sparkpath:v1";
-const EMPTY: Progress = { xp: 0, streak: { count: 0, last: "" }, done: {}, badges: [], profile: null };
+const EMPTY: Progress = { xp: 0, streak: { count: 0, last: "" }, done: {}, badges: [], profile: null, started: {}, scores: {} };
 
 let cache: Progress | null = null;
 const listeners = new Set<() => void>();
@@ -67,7 +73,15 @@ export function useProgress(): Progress {
   );
 }
 
-export function completeLesson(id: string, xp: number, badge: string) {
+export const ratio = (s: Score | undefined) => (s ? (s.total ? s.first / s.total : 1) : 0);
+
+export function markStarted(id: string) {
+  const p = read();
+  if (p.started[id]) return;
+  write({ ...p, started: { ...p.started, [id]: today() } });
+}
+
+export function completeLesson(id: string, xp: number, badge: string, score?: Score) {
   const p = read();
   const t = today();
   const firstTime = !p.done[id];
@@ -81,6 +95,7 @@ export function completeLesson(id: string, xp: number, badge: string) {
     streak,
     done: { ...p.done, [id]: t },
     badges: p.badges.includes(badge) ? p.badges : [...p.badges, badge],
+    scores: score && (!p.scores[id] || ratio(score) >= ratio(p.scores[id])) ? { ...p.scores, [id]: score } : p.scores,
   });
   return firstTime;
 }

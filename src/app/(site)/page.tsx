@@ -65,7 +65,14 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <Link href={first ? `/play/${ROUTE[0].slug}/${first}` : "/learn"} className="btn route">Start the first lesson <span className="arr" aria-hidden>→</span></Link>
-                <Link href="/start" className="btn">Find my path</Link>
+              </div>
+              <div className="hero-roles">
+                <span className="sub">Or set up for</span>
+                <ul>
+                  <li><Link href="/start?role=learner"><b>Me</b><span>Learning at any age</span></Link></li>
+                  <li><Link href="/start?role=parent"><b>My kid</b><span>I&apos;m a parent</span></Link></li>
+                  <li><Link href="/start?role=teacher"><b>My class</b><span>I&apos;m a teacher</span></Link></li>
+                </ul>
               </div>
               <dl className="hero-facts">
                 <div><dt>Courses</dt><dd className="num">{COURSES.length}</dd></div>

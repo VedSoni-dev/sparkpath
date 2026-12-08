@@ -5,8 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Flame, X } from "lucide-react";
 import type { Lesson, Mood } from "@/lib/types";
-import { BuddyDock, BuddyMood, buddyLine, reaction } from "./Buddy";
-import { completeLesson } from "@/lib/progress";
+import { BuddyDock, BuddyMood, buddyLine, pick, reaction } from "./Buddy";
+import { completeLesson, markStarted, useProgress, type Score } from "@/lib/progress";
+import { useAccount } from "@/lib/account";
+import { QUIET, checkedCount, isChecked, levelInfo, levelOf, nextBar } from "@/lib/mastery";
+import { LessonTour } from "./LessonTour";
 import { parentStore, usageStore } from "@/lib/store";
 import { Confetti } from "./Confetti";
 import { Sparky } from "./Sparky";
@@ -21,8 +24,9 @@ import { CardStep, ChatStep, CompareStep, MakeoverStep, PictureStep, QuizStep, S
 
 type Status = { state: "good" | "bad" | "pending"; feedback?: string };
 
-/** Steps that just teach: no green "correct" footer. */
-const QUIET = new Set<string>(["card", "tokens", "goals", "example", "recap", "brief"]);
+/** Said when an answer comes right after a miss: the effort is the point. */
+const FIXED = ["You fixed it. That's how it sticks.", "Second try, and you got there.", "You stuck with it. Nice work.", "Missed it, then got it. That's learning."];
+const FIXED_KIDS = ["You fixed it! Great job not giving up.", "You tried again and got it!", "That's the way. Keep trying!"];
 
 export function LessonPlayer({
   lesson,
@@ -55,7 +59,12 @@ export function LessonPlayer({
   const [react, setReact] = useState<{ at: number; good: boolean; text: string } | null>(null);
   const lastState = useRef<Status["state"]>("pending");
   const streakRef = useRef(0);
-  const gradedAt = (n: number) => !QUIET.has(lesson.steps[n].type) && lesson.steps[n].type !== "celebrate";
+  const gradedAt = (n: number) => isChecked(lesson.steps[n]);
+  /** First result on each checked step: true if right on the first try. */
+  const firsts = useRef<Map<number, boolean>>(new Map());
+  const [score, setScore] = useState<Score | null>(null);
+  /** Per checked step at the end of the lesson: false if the first try missed. */
+  const [tries, setTries] = useState<boolean[]>([]);
   const stepRef = useRef({ i: 0, graded: gradedAt(0) });
   const report: Report = useCallback((state, feedback) => {
     setStatus({ state, feedback });
@@ -63,19 +72,24 @@ export function LessonPlayer({
     lastState.current = state;
     const { i: at, graded } = stepRef.current;
     if (!graded || was === state) return;
+    if (state !== "pending" && !firsts.current.has(at)) firsts.current.set(at, state === "good");
     if (state === "bad") {
       missed.current = true;
       streakRef.current = 0;
       setStreak(0);
       setReact({ at, good: false, text: reaction(false, 0, Date.now()) });
     } else if (state === "good") {
-      const n = missed.current ? 0 : streakRef.current + 1;
+      const fixed = missed.current;
+      const n = fixed ? 0 : streakRef.current + 1;
       streakRef.current = n;
       setStreak(n);
-      setReact({ at, good: true, text: reaction(true, n, Date.now()) });
+      setReact({ at, good: true, text: fixed ? pick(kids ? FIXED_KIDS : FIXED, Date.now()) : reaction(true, n, Date.now()) });
     }
-  }, []);
+  }, [kids]);
   const ps = parentStore.use();
+  const progress = useProgress();
+  const acct = useAccount();
+  useEffect(() => markStarted(id), [id]);
   const usage = usageStore.use();
   const [breakOk, setBreakOk] = useState(false);
   const blocked = kids && ((step.type === "chat" && !ps.liveChat) || (step.type === "picture" && !ps.pictures));
@@ -97,9 +111,14 @@ export function LessonPlayer({
   useEffect(() => {
     if (step.type === "celebrate" && !saved.current) {
       saved.current = true;
-      setFirstTime(completeLesson(id, step.xp, step.badge));
+      const total = checkedCount(lesson);
+      const missedCount = [...firsts.current.values()].filter((v) => !v).length;
+      const sc = { first: Math.max(0, total - missedCount), total };
+      setScore(sc);
+      setTries(lesson.steps.flatMap((s, n) => (isChecked(s) ? [firsts.current.get(n) !== false] : [])));
+      setFirstTime(completeLesson(id, step.xp, step.badge, sc));
     }
-  }, [step, id]);
+  }, [step, id, lesson]);
 
   const next = () => {
     setStatus({ state: "pending" });
@@ -159,6 +178,7 @@ export function LessonPlayer({
           </button>
         )}
       </div>
+      <LessonTour kids={kids} toolbox={!!lesson.toolbox} />
       {lesson.toolbox && <Toolbox box={lesson.toolbox} kids={kids} open={tools} onClose={() => setTools(false)} />}
 
       <BuddyMood.Provider value={setCoachMood}>
@@ -206,6 +226,31 @@ export function LessonPlayer({
               <div className="xpgain">+{firstTime ? step.xp : Math.round(step.xp / 4)} XP</div>
               <p className="lead">{step.line}</p>
               {made && <p className="sub">{kids ? "Your piece is saved in your project folder." : "Your piece is in this course's project folder, ready for the final project."}</p>}
+              {score && score.total > 0 && (
+                <div className="result">
+                  <div className="result-head">
+                    <span className={`lvl lvl-${levelOf(progress, id)}`}>{levelInfo(levelOf(progress, id)).label}</span>
+                    <b>{score.first} of {score.total} right on the first try</b>
+                  </div>
+                  <ol className="tries" aria-label="First tries">
+                    {tries.map((hit, n) => <li key={n} className={hit ? "hit" : "miss"}>{hit ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}</li>)}
+                  </ol>
+                  {levelOf(progress, id) !== "mastered" && (
+                    <p className="sub">
+                      {nextBar(levelOf(progress, id), score.total)} <a className="link" href={`/play/${id}`}>{kids ? "Play it again" : "Practice again"}</a>
+                    </p>
+                  )}
+                </div>
+              )}
+              {acct.loaded && acct.configured && !acct.signedIn && (
+                <div className="save-card">
+                  <div>
+                    <b>{kids ? "Ask a grown-up to save your stars" : "Keep this on every device"}</b>
+                    <p className="sub">{kids ? "Signing in keeps your stars and project folder safe." : "Sign in and your XP, streak, levels and project folder follow you."}</p>
+                  </div>
+                  <a className="btn go" href={`/signin?next=${encodeURIComponent(courseHref)}`}>Sign in to save</a>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -68,7 +68,9 @@ function localData(): Data {
   return d;
 }
 
-type Prog = { xp: number; streak: { count: number; last: string }; done: Record<string, string>; badges: string[]; profile: unknown };
+type Sc = { first: number; total: number };
+type Prog = { xp: number; streak: { count: number; last: string }; done: Record<string, string>; badges: string[]; profile: unknown; started?: Record<string, string>; scores?: Record<string, Sc> };
+const rate = (s: Sc) => (s.total ? s.first / s.total : 1);
 function mergeProgress(a: Partial<Prog> | undefined, b: Partial<Prog> | undefined): Prog | undefined {
   if (!a) return b as Prog | undefined;
   if (!b) return a as Prog;
@@ -82,7 +84,19 @@ function mergeProgress(a: Partial<Prog> | undefined, b: Partial<Prog> | undefine
     done,
     badges: [...new Set([...(b.badges ?? []), ...(a.badges ?? [])])],
     profile: a.profile ?? b.profile ?? null,
+    started: earliest(a.started, b.started),
+    scores: best(a.scores, b.scores),
   };
+}
+function earliest(a: Record<string, string> = {}, b: Record<string, string> = {}) {
+  const out = { ...b };
+  for (const [k, v] of Object.entries(a)) if (!out[k] || v < out[k]) out[k] = v;
+  return out;
+}
+function best(a: Record<string, Sc> = {}, b: Record<string, Sc> = {}) {
+  const out = { ...b };
+  for (const [k, v] of Object.entries(a)) if (!out[k] || rate(v) > rate(out[k])) out[k] = v;
+  return out;
 }
 function mergeDrafts(a: { list?: unknown[] } | undefined, b: { list?: unknown[] } | undefined) {
   if (!a || !b) return a ?? b;
