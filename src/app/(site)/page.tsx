@@ -26,7 +26,7 @@ const ROUTE: Omit<Stop, "lessons">[] = [
 const STOPS: Stop[] = ROUTE.map((s) => ({ ...s, lessons: count(s.slug) }));
 
 const STARTS = [
-  { who: "Everyday life", why: "Your phone, your home, your messages, your posts, maybe a little business on the side.", courses: ["ai-on-your-phone", "make-content-that-sounds-like-you", "start-a-side-business-with-ai"] },
+  { who: "Everyday life", why: "Your phone, your home, your messages and posts. For parents, grandparents and first-timers.", courses: ["ai-on-your-phone", "make-content-that-sounds-like-you", "start-a-side-business-with-ai"] },
   { who: "High school", why: "Homework help that still makes you smarter, and spotting what's fake.", courses: ["ai-for-school-honestly", "deepfakes-scams-and-you", "ai-and-your-future"] },
   { who: "College", why: "Research, writing and studying with AI without outsourcing your brain.", courses: ["learn-anything", "research-and-fact-checking", "writing-with-ai"] },
   { who: "First job", why: "The everyday AI skills teams expect: email, docs, meetings, automations.", courses: ["job-hunting", "monday-at-acme", "automations-without-code"] },

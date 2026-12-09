@@ -1,0 +1,426 @@
+import type { LessonExtra } from "@/lib/types";
+
+export const EXTRAS_EVERYDAY_11: Record<string, LessonExtra> = {
+  "write-your-life-story/get-the-memories-flowing": {
+    hook: "You've told the story of your first job a hundred times at the dinner table. What if someone asked you the questions that brought the rest back?",
+    goals: [
+      "Ask an AI assistant to interview you one question at a time",
+      "Tell it plainly not to add details you haven't given it",
+      "Skip any question you'd rather not answer, without explaining",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "The bakery on the corner",
+        context: "A first job",
+        setup: "Walter wanted to write down his first job, but every time he sat with a notebook he wrote two lines and stopped.",
+        steps: [
+          "He asked the AI to interview him about the bakery, one question at a time, and to add nothing he hadn't said.",
+          "It asked what time he started in the morning. He remembered: half past four, in the dark.",
+          "That led to the baker's dog, the smell of the ovens, and the day the flour delivery got stuck in the snow.",
+          "After twenty minutes he had a full page, all in his own answers.",
+        ],
+        takeaway: "Good questions bring back details a blank page never would.",
+      },
+      {
+        type: "example",
+        title: "Remembering the farmhouse kitchen",
+        context: "Growing up",
+        setup: "Bernadette wanted her grandkids to know about the farmhouse where she grew up with seven brothers and sisters.",
+        steps: [
+          "She asked the AI to take her through the house room by room, starting with the kitchen.",
+          "It asked who sat where at the table. She remembered her place, next to the stove, because she was the smallest.",
+          "When the AI said \"the kitchen must have smelled of fresh bread,\" she corrected it: it smelled of paraffin and wet dogs.",
+          "She told it again to ask, not assume, and it went back to questions.",
+        ],
+        takeaway: "Walking through a place room by room is a strong memory trigger. Correct the AI the moment it fills in for you.",
+      },
+      {
+        type: "example",
+        title: "A question that touched a sore spot",
+        context: "When a memory hurts",
+        setup: "Desmond was enjoying a session about his school days when the AI asked about his father.",
+        steps: [
+          "His father had left when Desmond was nine, and he didn't want that in the story yet.",
+          "He typed: \"Let's leave that one and move on to the football team.\"",
+          "The AI moved on without asking why.",
+          "He made a note to himself that he might come back to it later, or might not.",
+        ],
+        takeaway: "You're in charge of what goes in. Skipping a question is always allowed.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "Which first message will help you remember the most about your old school?",
+        options: [
+          "Interview me about my old village school, one question at a time, and add nothing I don't say",
+          "Write a warm, detailed story about my school days that my grandchildren will enjoy reading",
+          "Tell me what village schools were like in the 1950s so I can write about mine",
+        ],
+        answer: 0,
+        explain: "Questions draw out your own memories. The other two give you the AI's version of school, not yours.",
+      },
+      {
+        type: "sort",
+        title: "Your memory, or the AI filling a gap?",
+        bins: ["Your memory", "The AI filling a gap"],
+        items: [
+          { text: "\"The bakery opened at half past four. I told you that.\"", bin: 0 },
+          { text: "\"The warm glow of the ovens filled the little shop.\"", bin: 1 },
+          { text: "\"Your mother must have missed you terribly.\"", bin: 1 },
+          { text: "\"The baker's dog was called Biscuit.\"", bin: 0 },
+          { text: "\"It was a time when neighbours always helped each other.\"", bin: 1 },
+        ],
+      },
+    ],
+    recap: [
+      "Ask for an interview, one question at a time, about one time or place.",
+      "Tell the AI: don't add any detail I haven't given you; ask me instead.",
+      "Correct it right away when it guesses a feeling, a colour or a smell.",
+      "Skip any question you like. You don't have to explain.",
+    ],
+    vocab: [
+      { term: "Memory prompt", def: "A question or object that helps bring a memory back, like a smell, a song or a room." },
+      { term: "Invented detail", def: "Something the AI added to make a story sound fuller, which you never actually said." },
+      { term: "Memory list", def: "A simple running list of the memories you want in your story, one line each." },
+    ],
+    tryIt: "Pick one room from a house you grew up in, and ask the AI to interview you about it for ten minutes.",
+  },
+
+  "write-your-life-story/tell-it-out-loud": {
+    hook: "You tell a story beautifully out loud, then freeze when you try to type it. What if you just talked, and the phone wrote it down?",
+    goals: [
+      "Speak a memory into your phone and get it as text",
+      "Ask the AI to tidy punctuation without changing your words",
+      "Check names, places and dates in the transcript yourself",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "The walk to the mill",
+        context: "Telling a childhood story",
+        setup: "Harold's hands are stiff, so typing is slow. He talks his memories into his phone instead.",
+        steps: [
+          "He presses the microphone on his phone's keyboard and tells the story of walking to the mill with his friend Albert.",
+          "The text comes out as one long sentence with no full stops.",
+          "He asks the AI: fix the punctuation, keep my exact words, put [?] by anything unclear.",
+          "It returns his story in short paragraphs. Two [?] marks show where it wasn't sure. He fixes them himself.",
+        ],
+        takeaway: "Speaking gets the story out. A narrow 'tidy only' request keeps it sounding like you.",
+      },
+      {
+        type: "example",
+        title: "A recording for the grandkids",
+        context: "Keeping the voice",
+        setup: "Lillian lives far from her grandkids and wants them to hear her tell the story of the family's first car.",
+        steps: [
+          "She records herself with a voice recorder app, sitting in her favourite chair.",
+          "She also turns the recording into text, and asks the AI to tidy it into paragraphs.",
+          "She keeps both: the text for the printed story, and the sound file to send with it.",
+          "Her granddaughter writes back that she played it three times.",
+        ],
+        takeaway: "The recording is part of the story too. Keep it.",
+      },
+      {
+        type: "example",
+        title: "Lionel or Lyall?",
+        context: "When the transcript gets it wrong",
+        setup: "Rosalind told the story of her brother Lyall teaching her to ride a bike.",
+        steps: [
+          "The transcript said \"Lionel\" all the way through, and \"Morecambe\" had become \"more cam\".",
+          "The AI tidied the text but kept both mistakes, because it couldn't know.",
+          "Rosalind read it back slowly and fixed every name and place.",
+          "Next time she started by telling the AI the names she'd be using, spelled out.",
+        ],
+        takeaway: "Speech-to-text mishears names. Read those parts closely, and give the AI the spellings up front.",
+      },
+    ],
+    practice: [
+      {
+        type: "sort",
+        title: "Fine for the AI to change, or keep exactly as you said it?",
+        bins: ["Fine to change", "Keep as you said it"],
+        items: [
+          { text: "Adding full stops and commas", bin: 0 },
+          { text: "Your saying \"poor as church mice\"", bin: 1 },
+          { text: "Breaking it into paragraphs", bin: 0 },
+          { text: "The year you remember, \"1958 or 59\"", bin: 1 },
+          { text: "Removing \"um\" and repeated starts", bin: 0 },
+          { text: "Calling your mother \"Mam\"", bin: 1 },
+        ],
+      },
+      {
+        type: "makeover",
+        task: "Rewrite the request so the AI tidies this memory without changing your voice.",
+        weak: "Make this read nicely: we got the telly in 1953 for the coronation and the whole street come round to watch it",
+        weakReply: "In 1953, our family proudly acquired our first television set, just in time for the coronation. Neighbours from all along the street gathered in our modest front room to share the historic occasion.",
+        check: "The request limits the AI to small fixes like punctuation or capitals and asks it to keep the learner's own words or way of speaking. Lenient: either instruction is enough if it is clear.",
+        hint: "Say: punctuation only, keep my words exactly.",
+      },
+    ],
+    recap: [
+      "Talk your memories into the phone; it's often easier than typing.",
+      "Ask the AI to fix punctuation and paragraphs only, and mark unclear words with [?].",
+      "Your sayings and the way you talk stay in.",
+      "Check every name, place and date in the transcript yourself.",
+      "Keep the voice recording as well as the text.",
+    ],
+    vocab: [
+      { term: "Speech-to-text", def: "A phone feature that types out what you say. Often a microphone button on the keyboard." },
+      { term: "Transcript", def: "The written-out text of something that was spoken." },
+      { term: "Voice memo", def: "A sound recording you make on your phone, which you can keep and share." },
+    ],
+    tryIt: "Tell one short story into your phone today, then ask the AI to fix the punctuation and keep your words.",
+  },
+
+  "write-your-life-story/shape-it-into-chapters": {
+    hook: "You've got thirty memories in a notebook and no idea where to start. Could they fall into five or six chapters that tell your life in order?",
+    goals: [
+      "Ask the AI for a few ways to group your memories into chapters",
+      "Pick the grouping that fits your life, and give chapters working titles",
+      "Turn gaps into questions to check, not paragraphs to invent",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Two ways to tell the same life",
+        context: "Choosing a shape",
+        setup: "Clifford had a memory list of about forty lines: the farm, the army, three jobs, two houses, four children.",
+        steps: [
+          "He asked the AI for two different ways to group them into chapters, using only his list.",
+          "One plan went by decade. The other went by the houses he'd lived in.",
+          "The houses felt right to him, because each move was a turning point.",
+          "He renamed the chapters himself: 'The farm at Hollins Lane', 'The flat above the chemist', 'Our house on Pear Tree Road'.",
+        ],
+        takeaway: "The AI can show you options. You choose the one that matches how you remember your life.",
+      },
+      {
+        type: "example",
+        title: "The missing years",
+        context: "Finding gaps",
+        setup: "Mei-Ling put her memories in order and asked the AI to list the gaps as questions.",
+        steps: [
+          "It asked: \"What happened between finishing nursing school and moving to Leeds?\"",
+          "She'd forgotten those two years at a hospital in the north altogether.",
+          "Another question asked when her father's shop closed. She wasn't sure, so she wrote \"around 1970, ask Wing\".",
+          "Her brother Wing found the date on an old letter.",
+        ],
+        takeaway: "Gaps turned into questions bring back forgotten years. Unsure dates get marked and checked with family.",
+      },
+      {
+        type: "example",
+        title: "The outline that added a chapter",
+        context: "When the AI over-reaches",
+        setup: "Augusto asked for a chapter outline from his notes about emigrating and starting a restaurant.",
+        steps: [
+          "The outline included 'Chapter 3: Learning English at night school'.",
+          "He never went to night school. He learned English from customers and the radio.",
+          "He told the AI to use only his notes, and to list anything it wanted to add as a question.",
+          "The new outline had a question instead: \"How did you learn English?\" He answered it, and it became one of his best chapters.",
+        ],
+        takeaway: "Read every chapter title against your own notes. Anything you didn't say becomes a question.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "The AI's outline includes a chapter called \"A carefree childhood.\" Your childhood was hard. What's best?",
+        options: [
+          "Keep the title, since it's gentler and the family may prefer a happier story",
+          "Retitle it in your own words, so the outline matches what you lived through",
+          "Ask the AI for a few more cheerful titles and pick whichever sounds nicest",
+        ],
+        answer: 1,
+        explain: "Your chapter titles should say what happened to you, in your words. You can tell a hard time gently without pretending.",
+      },
+      {
+        type: "chat",
+        goal: "Give the AI six to ten of your memories, one line each, and ask it to suggest two different ways to group them into chapters, using only what you gave.",
+        check: "The learner lists several memories or life events and asks for chapters, groupings or an order. Lenient: any request to organize counts.",
+        placeholder: "My memories: born on the farm, the school bus, leaving at 17, the army, meeting Joan, our first house, the children, the garage I ran. Two ways to group these into chapters, please.",
+        hint: "One line per memory. Ask for two options to choose from.",
+      },
+    ],
+    recap: [
+      "Group memories by time, place or theme. Ask the AI for options, then choose.",
+      "Give chapters working titles in your own words.",
+      "Ask the AI to list gaps as questions, never to fill them.",
+      "Mark unsure dates as 'around' and check them with family or a record.",
+    ],
+    vocab: [
+      { term: "Chapter outline", def: "A list of your chapters in order, with a line or two on what each covers." },
+      { term: "Working title", def: "A temporary chapter name you can change later." },
+      { term: "Gap", def: "A stretch of your life the story doesn't cover yet." },
+    ],
+    tryIt: "Write ten memories on one line each, and ask the AI for two different ways to turn them into chapters.",
+  },
+
+  "write-your-life-story/old-photos-and-the-stories-behind-them": {
+    hook: "There's a photo in the shoebox of a woman in a hat that nobody can name. Could the right caption stop that happening to the rest?",
+    goals: [
+      "Photograph old prints clearly with your phone's camera",
+      "Write captions that say who, where, roughly when and what happened",
+      "Treat the AI's guesses about a photo as questions for the family",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Ice cream at the seaside",
+        context: "A family holiday photo",
+        setup: "Gwen found a small square photo of herself and her sister on a beach.",
+        steps: [
+          "She took a photo of it by the window in daylight, holding the phone straight over it.",
+          "She told the AI: that's me on the left, my sister Peggy, Whitley Bay, around 1963.",
+          "It asked what happened that day. She remembered Peggy dropping her ice cream in the sand.",
+          "The caption used only her facts, with 'around 1963' left as she said it.",
+        ],
+        takeaway: "You bring the facts. The AI's questions draw out the little story that makes the caption worth reading.",
+      },
+      {
+        type: "example",
+        title: "Who is the man by the tractor?",
+        context: "A face nobody knows",
+        setup: "Kofi had a photo of his father's farm with a man he didn't recognise standing by the tractor.",
+        steps: [
+          "He asked the AI to describe the photo and suggest questions to ask the family, without guessing who anyone was.",
+          "It pointed out the man's work overalls and a painted sign on the barn.",
+          "Kofi sent the photo and those two clues to his older cousin.",
+          "She knew straight away: the farmhand who lived with them for a summer.",
+        ],
+        takeaway: "The AI is good at noticing details. The people who were there are the ones who can name the faces.",
+      },
+      {
+        type: "example",
+        title: "A confident wrong date",
+        context: "When the AI guesses",
+        setup: "Edna asked the AI what year a wedding photo was taken.",
+        steps: [
+          "It said \"the late 1940s, based on the dress and the car,\" sounding very sure.",
+          "The back of the print had a stamp from the photo shop dated 1953.",
+          "Her parents had married in a borrowed dress, and the car belonged to an uncle who kept cars for years.",
+          "She wrote 1953 and noted where the date came from.",
+        ],
+        takeaway: "A guess from clothes and cars is only a guess. The back of the print, a certificate or family memory wins.",
+      },
+    ],
+    practice: [
+      {
+        type: "makeover",
+        task: "Rewrite this so the AI writes an honest caption for your photo.",
+        weak: "What's happening in this old photo? Write a nice caption.",
+        weakReply: "A proud family poses on the steps of their new home on a bright spring morning in the 1960s, celebrating a fresh start together.",
+        check: "The request gives at least one real fact (who, where, or roughly when) and asks the AI to use only the learner's facts or to mark what's unknown. Lenient: one fact and either instruction.",
+        hint: "Name who's in it and roughly when. Ask it to leave unknowns as questions.",
+      },
+      {
+        type: "sort",
+        title: "A fact for the caption, or a guess to check?",
+        bins: ["Fact you can use", "Guess to check"],
+        items: [
+          { text: "Your own memory: \"That's me, aged six\"", bin: 0 },
+          { text: "The AI: \"probably taken in the 1950s\"", bin: 1 },
+          { text: "A date stamped on the back of the print", bin: 0 },
+          { text: "The AI: \"this looks like a christening\"", bin: 1 },
+          { text: "Your cousin confirms it was Uncle Ray", bin: 0 },
+        ],
+      },
+    ],
+    recap: [
+      "Photograph prints in daylight, phone held straight above them.",
+      "A good caption says who, where, roughly when, and one thing that happened.",
+      "The AI can describe details and suggest questions, but it doesn't know your family.",
+      "Check dates and faces with relatives, the back of the print or a certificate.",
+      "Ask before sharing photos of living people, especially children.",
+    ],
+    vocab: [
+      { term: "Caption", def: "The few lines under a photo saying who, where, when and what happened." },
+      { term: "Clue", def: "A detail in a photo, like a sign or a car, that hints at a place or time but doesn't prove it." },
+      { term: "Print", def: "A paper photograph, as opposed to one stored on a phone." },
+    ],
+    tryIt: "Pick three old photos, photograph them by a window, and write a caption for each with the AI's help.",
+  },
+
+  "write-your-life-story/share-it-with-the-family": {
+    hook: "Your first chapter is done. Who should read it first, how will it reach them, and is there anything in it someone else should see before it goes out?",
+    goals: [
+      "Choose who your story is for and the best way to reach them",
+      "Ask living people before sharing their hard moments",
+      "Keep security-question details out of anything public",
+    ],
+    examples: [
+      {
+        type: "example",
+        title: "Paper for some, phones for others",
+        context: "A family spread across countries",
+        setup: "Joaquín's children live nearby, but two grandkids live overseas and read everything on their phones.",
+        steps: [
+          "He told the AI who would get it, where they lived, and how each liked to read.",
+          "It suggested printed copies for his children and a family email with the chapter attached for the grandkids.",
+          "It drafted a short note asking everyone to send corrections and their own memories of the same years.",
+          "His grandson wrote back with a story about him that Joaquín had forgotten.",
+        ],
+        takeaway: "Match the format to the reader. A note inviting corrections turns sharing into a conversation.",
+      },
+      {
+        type: "example",
+        title: "My sister's hard year",
+        context: "Someone else's private story",
+        setup: "Shirley's chapter on the seventies included her sister's divorce and the year she lived with them.",
+        steps: [
+          "Before sharing, she printed that page and showed it to her sister.",
+          "Her sister was happy to have the year with them included, but not the reasons for the divorce.",
+          "Shirley asked the AI to suggest how to cut those lines while keeping the rest of the chapter flowing.",
+          "She made the cuts herself, using her own words.",
+        ],
+        takeaway: "Other people's hard moments are theirs. Asking first keeps the story honest and the family close.",
+      },
+      {
+        type: "example",
+        title: "The public post that needed trimming",
+        context: "Sharing beyond the family",
+        setup: "Bert wanted to post an extract about his first job in a local history group online.",
+        steps: [
+          "The extract mentioned his full birth date, his mother's maiden name and his first school.",
+          "He asked the AI to point out any details that are common bank security answers.",
+          "It flagged all three. He took them out of the public version.",
+          "The family copy kept them, since it was only going to his children.",
+        ],
+        takeaway: "Keep a family version and a public version. Security-question details stay off anything public.",
+      },
+    ],
+    practice: [
+      {
+        type: "quiz",
+        question: "You want to post a chapter in a public online group. Which detail is the most important to take out first?",
+        options: [
+          "Your mother's maiden name and the town where you were born",
+          "The name of the street where you went to the Saturday dances",
+          "The make of the car your father drove in the 1950s",
+        ],
+        answer: 0,
+        explain: "Mother's maiden name and birthplace are common bank security answers, so they stay out of anything public.",
+      },
+      {
+        type: "chat",
+        goal: "Ask the AI to read a paragraph of your story and point out anything that mentions other living people's private matters, or details often used as security answers, so you can decide what to change.",
+        check: "The learner shares a paragraph or describes their story and asks the AI to flag private, sensitive or security-related details before sharing. Lenient: any request to check before sharing counts.",
+        placeholder: "Before I share this with my cousins, flag anything about other people's private lives or details that banks use as security answers: [my paragraph]",
+        hint: "Ask it to flag, not to cut. You decide what changes.",
+      },
+    ],
+    recap: [
+      "Decide who the story is for, and match the format to how they like to read.",
+      "Show living people the parts about their hard moments before sharing.",
+      "Keep it in the family: print, family email, private album or reading aloud on a call.",
+      "Take security-question details out of anything public.",
+      "Send it with a note inviting corrections and other people's memories.",
+    ],
+    vocab: [
+      { term: "Security question", def: "A question a bank or website asks to check it's you, like your mother's maiden name." },
+      { term: "Family version", def: "The full copy of your story that only goes to the people you choose." },
+      { term: "Private shared album", def: "A photo collection that only invited people can see." },
+    ],
+    tryIt: "Write down the three people who should read your first chapter, and how each one likes to receive things.",
+  },
+};

@@ -3,7 +3,7 @@ import { CAPSTONE_NAMES, capstoneTitle } from "./capstones/names";
 
 export const SUBJECTS: Subject[] = [
   { id: "kids", name: "Kids", color: "#f2553a", who: "Ages 5–17, in four age bands" },
-  { id: "everyday", name: "Everyday AI", color: "#a3472a", who: "Busy grown-ups and first-timers: your phone, your home, your posts, your little business" },
+  { id: "everyday", name: "Everyday AI", color: "#a3472a", who: "Busy grown-ups and first-timers: parents, grandparents, your phone, your home, your posts" },
   { id: "fluency", name: "AI Fluency", color: "#2457e6", who: "Everyone, no tech needed" },
   { id: "work", name: "AI at Work", color: "#0f9fa8", who: "Office, freelance and small business" },
   { id: "creative", name: "Creative Studio", color: "#e0457b", who: "Artists, creators, anyone making things" },
@@ -75,6 +75,12 @@ export const COURSES: Course[] = [
   c("Run the House with AI", "everyday", "Beginner", "A week of meals in minutes|Family schedule and chores|Fix it from a photo|Compare before you buy|Forms, letters and fine print", "Chat Buddy"),
   c("Start a Side Business with AI", "everyday", "Beginner", "Shape the idea|Name, look and price list|A simple page people can find|Talking to customers|Posts that bring orders|Money, rules and honesty", "Chat Buddy"),
   c("Messages That Land", "everyday", "Beginner", "Notes to school and work|Hard conversations|Thank-yous, toasts and speeches|Still sounding like you|Writing to family in another language", "Prompt Makeover"),
+  c("Fix It, Build It, Keep It Running", "everyday", "Beginner", "Diagnose it from a photo or sound|Plan a weekend project|Car care without the runaround|Read the manual for you|Know when to call a pro", "Chat Buddy"),
+  c("Coach, Plan and Play", "everyday", "Beginner", "A weekend everyone wants|Coach a kids' team|Road trips and family travel|Homework help without doing it|Bedtime stories and made-up games", "Chat Buddy"),
+  c("Make Time for Your Hobbies", "everyday", "Beginner", "Learn a new skill fast|Plans and cut lists for a build|Gear research without the rabbit hole|Practice plans that stick|Share what you made", "Tutor Mode"),
+  c("Stay Close to the Grandkids", "everyday", "Beginner", "Video calls that work|Talk about what they love|Games and stories from far away|Voice notes, photos and little surprises|Keep up with their world", "Chat Buddy"),
+  c("Write Your Life Story", "everyday", "Beginner", "Get the memories flowing|Tell it out loud|Shape it into chapters|Old photos and the stories behind them|Share it with the family", "Prompt Makeover"),
+  c("Independent Living with AI", "everyday", "Beginner", "Read anything: letters, labels, menus|Medicines and appointments straight|Getting around and travel|Learn something new at any age|Check before you click or pay", "Safe or Not?"),
   // Fluency
   c("AI 101", "fluency", "Beginner", "What AI actually is|Chatbots vs assistants vs agents|What AI is great and bad at|Tour of the big tools|Free vs paid plans|Your first 10 minutes", "Chat Buddy"),
   c("Prompting Essentials", "fluency", "Beginner", "Say the task clearly|Give context: who, why, for whom|Show an example|Ask for a format|Set limits: length, tone, reading level|Iterate: closer, but…|Build your own templates", "Prompt Makeover"),

@@ -26,6 +26,8 @@ const AGES: Path[] = [
 const GOALS: Path[] = [
   { id: "Everyday life", label: "Everyday life", note: "Your phone, home, messages and photos", path: ["ai-on-your-phone", "messages-that-land", "run-the-house-with-ai", "photos-cards-and-family-memories"] },
   { id: "Posting and selling", label: "Post and sell", note: "Social posts and a little business", path: ["ai-on-your-phone", "make-content-that-sounds-like-you", "start-a-side-business-with-ai", "privacy-and-safety"] },
+  { id: "Fixing and family plans", label: "Fix, plan and play", note: "Repairs, weekends, coaching, hobbies", path: ["ai-on-your-phone", "fix-it-build-it-keep-it-running", "coach-plan-and-play", "make-time-for-your-hobbies"] },
+  { id: "Grandparent", label: "For grandparents", note: "Grandkids, your story, doing it yourself", path: ["ai-for-seniors", "independent-living-with-ai", "stay-close-to-the-grandkids", "write-your-life-story"] },
   { id: "New to AI", label: "Start from zero", note: "What AI is and how to use it well", path: ["ai-101", "prompting-essentials", "research-and-fact-checking", "privacy-and-safety"] },
   { id: "College student", label: "Study and research", note: "Papers, writing, learning faster", path: ["prompting-essentials", "learn-anything", "research-and-fact-checking", "writing-with-ai"] },
   { id: "AI at work", label: "Get more done at work", note: "Email, docs, meetings, connectors", path: ["ai-101", "prompting-essentials", "core-work-skills", "connectors-and-mcp-for-non-coders"] },
